@@ -9,11 +9,8 @@ public class ScoreSystem {
     private int belongingCollected = 0;
     private GameStateSelector gameState;
 
-    /** Points player gets after rescuing a child*/
     private int rescuedChildrenScore = 10;
-    /** Points player gets after picking up a belonging*/
     private int belongingScore = 20;
-    /**Amount of children in the map*/
     private int childrenInMap = 10;
 
     /**
