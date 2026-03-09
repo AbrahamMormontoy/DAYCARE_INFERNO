@@ -36,7 +36,7 @@ public class Reward {
 
     /** 
      * Collision bounds for the reward
-     * @return bouding rectangle representing the reward
+     * @return bouding rectangle representing the reward for the bounds
      */
     public Rectangle getBounds() {
         return new Rectangle(x, y, size, size);
