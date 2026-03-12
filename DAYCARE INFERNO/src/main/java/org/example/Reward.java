@@ -5,7 +5,6 @@ import java.awt.*;
 /**
  * Reward system for the game in the map
 */
-
 public class Reward {
     /** 
      * Rewards cayegory, either a kid or a belonging

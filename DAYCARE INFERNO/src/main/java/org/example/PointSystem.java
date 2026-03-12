@@ -3,7 +3,7 @@ package org.example;
 /**
  * Score system of the rewards
  * */
-public class ScoreSystem {
+public class PointSystem {
     private int totalScore = 0;
     private int kidsRescued = 0;
     private int belongingCollected = 0;
