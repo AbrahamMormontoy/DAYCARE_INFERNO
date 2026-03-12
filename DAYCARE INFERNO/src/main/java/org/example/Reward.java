@@ -1,0 +1,94 @@
+package org.example;
+
+import java.awt.*;
+
+/**
+ * Reward system for the game in the map
+*/
+public class Reward {
+    /** 
+     * Rewards cayegory, either a kid or a belonging
+     */
+    public enum RewardType {
+        KID,
+        BELONGING
+    }
+
+    private int x;
+    private int y;
+    private RewardType type;
+    private boolean collected;
+    private int size = 15;
+
+    /***
+     * Constructor for the reward in the map
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param type the type of the reward
+     */
+    public Reward(int x, int y, RewardType type) {
+        this.x = x;
+        this.y = y;
+        this.type = type;
+        this.collected = false;
+    }
+
+    /** 
+     * Collision bounds for the reward
+     * @return bouding rectangle representing the reward for the bounds
+     */
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, size, size);
+    }
+
+    /**
+     * Draw the reward on the map
+     * @param g the graphics object to draw on
+     */
+    public void draw(Graphics g) {
+        if (!collected) {
+            if (type == RewardType.KID) {
+                g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
+            } else {
+                g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
+            }
+            g.fillRect(x, y, size, size);
+        }
+    }
+
+    /**
+     * set the reward as collected or not
+     * @param collected true or false if collected or not
+     */
+    public void setCollected(boolean collected) {
+        this.collected = collected;
+    }
+
+    /** 
+     * @return x coordinate of the reward
+     */
+    public int getX() {
+        return x;
+    }
+
+    /** 
+     * @return y coordinate of the reward
+     */
+    public int getY() {
+        return y;
+    }
+
+    /** 
+     * @return the type of the reward
+     */
+    public RewardType getType() {
+        return type;
+    }
+
+    /** 
+     * @return if reward was collected or not
+     */
+    public boolean isCollected() {
+        return collected;
+    }
+}

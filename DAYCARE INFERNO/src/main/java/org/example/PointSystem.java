@@ -3,17 +3,14 @@ package org.example;
 /**
  * Score system of the rewards
  * */
-public class ScoreSystem {
+public class PointSystem {
     private int totalScore = 0;
     private int kidsRescued = 0;
     private int belongingCollected = 0;
     private GameStateSelector gameState;
 
-    /** Points player gets after rescuing a child*/
     private int rescuedChildrenScore = 10;
-    /** Points player gets after picking up a belonging*/
     private int belongingScore = 20;
-    /**Amount of children in the map*/
     private int childrenInMap = 10;
 
     /**

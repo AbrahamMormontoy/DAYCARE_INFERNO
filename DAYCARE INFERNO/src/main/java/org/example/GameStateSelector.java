@@ -6,6 +6,18 @@ package org.example;
  * */
 
 public class GameStateSelector {
+
+    /**
+    * Enumerator of the 5 possible Game States
+    * */
+    public enum GameStates {
+        MainMenu,
+        GameOver,
+        GameRunning,
+        GamePaused,
+        GameWon
+    }
+
     private GameStates currentGameState;
 
     /**
