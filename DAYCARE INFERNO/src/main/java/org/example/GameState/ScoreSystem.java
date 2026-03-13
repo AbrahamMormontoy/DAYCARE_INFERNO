@@ -1,17 +1,25 @@
-package org.example;
+package org.example.GameState;
 
 /**
  * Score system of the rewards
  * */
-public class PointSystem {
+public class ScoreSystem {
     private int totalScore = 0;
     private int kidsRescued = 0;
     private int belongingCollected = 0;
     private GameStateSelector gameState;
 
-    private int rescuedChildrenScore = 10;
-    private int belongingScore = 20;
+    private int CHILD_SCORE = 10;
+    private int BELONGING_SCORE = 20;
     private int childrenInMap = 10;
+
+    /**
+     * Constructor for the score system
+     * @param gameState state of the game for the conditions of winning and losing
+     */
+    public ScoreSystem(GameStateSelector gameState) {
+        this.gameState = gameState;
+    }
 
     /**
      * Checks if all the kids in the maps were rescued
@@ -30,7 +38,7 @@ public class PointSystem {
      * */
     public void rewardForKid() {
         kidsRescued++;
-        totalScore = totalScore + rescuedChildrenScore;
+        totalScore = totalScore + CHILD_SCORE;
         checkWinning();
     }
 
@@ -41,7 +49,7 @@ public class PointSystem {
      * */
     public void rewardForBelonging() {
         belongingCollected++;
-        totalScore = totalScore + belongingScore;
+        totalScore = totalScore + BELONGING_SCORE;
     }
 
     /**
@@ -52,4 +60,19 @@ public class PointSystem {
         return totalScore;
     }
 
+    /**
+     * Gets the number of kids rescued
+     * @return the number of kids rescued
+     */
+    public int getKidsRescued() {
+        return kidsRescued;
+    }
+
+    /**
+     * Gets the number of belongings collected
+     * @return the number of belongings collected
+     */
+    public int getBelongingCollected() {
+        return belongingCollected;
+    }
 }

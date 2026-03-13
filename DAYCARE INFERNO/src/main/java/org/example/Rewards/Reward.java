@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Rewards;
 
 import java.awt.*;
 
@@ -18,24 +18,25 @@ public class Reward {
     private int y;
     private RewardType type;
     private boolean collected;
-    private int size = 15;
+    private int size;
 
     /***
      * Constructor for the reward in the map
      * @param x the x coordinate
      * @param y the y coordinate
      * @param type the type of the reward
+     * @param size the size of the reward
      */
-    public Reward(int x, int y, RewardType type) {
+    public Reward(int x, int y, RewardType type, int size) {
         this.x = x;
         this.y = y;
         this.type = type;
         this.collected = false;
+        this.size = size; 
     }
-
     /** 
      * Collision bounds for the reward
-     * @return bouding rectangle representing the reward for the bounds
+     * @return rectangle representing the bounds of the reward
      */
     public Rectangle getBounds() {
         return new Rectangle(x, y, size, size);

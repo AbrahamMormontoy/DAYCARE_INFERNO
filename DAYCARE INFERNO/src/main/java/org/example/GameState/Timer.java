@@ -1,11 +1,11 @@
-package org.example;
+package org.example.GameState;
 
 /**
  * Timer for the game that checks the game over
  */
 public class Timer {
     private long startTime;
-    private long maxTime = 300;
+    private long maxTime = 60;
     private GameStateSelector gameState;
 
     /**

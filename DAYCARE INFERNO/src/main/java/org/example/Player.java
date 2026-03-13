@@ -1,5 +1,7 @@
 package org.example;
 
+import java.awt.Rectangle;
+
 /**
  * Represents the player character in the game.
  *
@@ -137,4 +139,13 @@ public class Player extends MovingEntity {
     public boolean isAlive() {
         return alive;
     }
+
+    /**
+     * Player bounds for collision detection.
+     * @return a Rectangle representing player bounds
+     */
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, 20, 20); 
+    }
+
 }
