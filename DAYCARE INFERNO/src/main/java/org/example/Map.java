@@ -27,6 +27,7 @@ public class Map extends JPanel {
     private GameStateSelector gameState;
     private ScoreSystem scoreSystem;
     private Timer gameTimer;
+    private boolean paused = false;
 
 
     /**
@@ -51,7 +52,7 @@ public class Map extends JPanel {
          * This updates the game state, time, reward collisions and checks for win and lose every 100 milliseconds
          */
         new javax.swing.Timer(100, e -> {
-            if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning) {
+            if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !paused) {
                 gameTimer.update();
                 rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
                 RewardCollisions();
@@ -96,16 +97,23 @@ public class Map extends JPanel {
             }
         }
 
+        // Draw player
         g2d.setColor(Color.BLUE);
         g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
+        // Draw time and score
         g2d.setColor(Color.BLACK);
-        g2d.setFont(new Font("Sans", Font.PLAIN, 18));
+        g2d.setFont(new Font("Sans", Font.BOLD, 18));
         g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 600);
         g2d.drawString("Score " + scoreSystem.getTotalScore(), 30, 650);
         g2d.drawString("Children Rescued " + scoreSystem.getKidsRescued(), 30, 700);
         g2d.drawString("Belongings Collected " + scoreSystem.getBelongingCollected(), 30, 750);
         
+        // Draw pause message
+        if (paused) {
+            g2d.setFont(new Font("Sans", Font.BOLD, 18));
+            g2d.drawString("Game Paused", PANEL_SIZE / 2 - 50, PANEL_SIZE / 2);
+        }
     }
 
     /**
@@ -114,7 +122,7 @@ public class Map extends JPanel {
      * @param y the y value to move the player
      */
     public void movePlayer(int x, int y) {
-        if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning) {
+        if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning || paused) {
             return;
         }
 
@@ -176,5 +184,18 @@ public class Map extends JPanel {
             JOptionPane.showMessageDialog(this, "Lose Game");
             System.exit(0);
         }
+    }
+    public void togglePause() {
+        if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning) {
+            return;
+        }
+
+        paused = !paused;
+        if (paused) {
+            gameTimer.pause();
+        } else {
+            gameTimer.resume(); 
+        }
+        repaint();
     }
 }

@@ -8,14 +8,25 @@ public class Timer {
     private long maxTime = 60;
     private GameStateSelector gameState;
 
+    private boolean paused = false;
+    private long pauseStartTime = 0;
+    private long totalPausedTime = 0;
+
     /**
      * Creates a timer and starts it
      * @param gameState check the game state for game over conditions
     */
     public Timer(GameStateSelector gameState) {
         this.gameState = gameState;
-        startTime = System.currentTimeMillis() / 1000;
+        this.startTime = System.currentTimeMillis();
     }
+
+    public long elapsedActiveSeconds() {
+        long now = paused ? pauseStartTime : System.currentTimeMillis();
+        long activeMillis = now - startTime - totalPausedTime;
+        return activeMillis / 1000;
+    }
+
 
     /**
      * Get the current time in seconds
@@ -29,8 +40,7 @@ public class Timer {
      * Update the timer and check for game over conditions
      */
     public void update() {
-        long elapsedTime = getCurrentTimeSeconds() - startTime;
-        if (elapsedTime >= maxTime) {
+        if (elapsedActiveSeconds() >= maxTime) {
             gameState.setCurrentGameStateGameOver();
         }
     }
@@ -40,8 +50,26 @@ public class Timer {
      * @return the remaining time in seconds
      */
     public long getRemainingTime() {
-        long timeLeft = maxTime - (getCurrentTimeSeconds() - startTime);
-        return timeLeft;
+        long timeLeft = maxTime - elapsedActiveSeconds();
+        return Math.max(0, timeLeft);
+    }
+
+    public void pause() {
+        if (paused) {
+            return;
+        }
+        paused = true;
+        pauseStartTime = System.currentTimeMillis();
+    }
+
+    public void resume() {
+        if (!paused) {
+            return;
+        }
+        totalPausedTime += (System.currentTimeMillis() - pauseStartTime);
+        paused = false;
+        pauseStartTime = 0;
+        
     }
 }
 
