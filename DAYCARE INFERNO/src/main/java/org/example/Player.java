@@ -29,14 +29,16 @@ public class Player extends MovingEntity {
     /** Indicates whether the player is still alive */
     private boolean alive;
 
+
     /**
      * Creates a new player at the specified starting position.
      *
      * @param x the starting x-coordinate of the player
      * @param y the starting y-coordinate of the player
+     * @param size the size of the player
      */
-    public Player(int x, int y) {
-        super(x, y);
+    public Player(int x, int y, int size) {
+        super(x, y, size);
         score = 0;
         childrenCollected = 0;
         stunned = false;
@@ -145,7 +147,7 @@ public class Player extends MovingEntity {
      * @return a Rectangle representing player bounds
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, 20, 20); 
+        return new Rectangle(x, y, size, size); 
     }
 
 }

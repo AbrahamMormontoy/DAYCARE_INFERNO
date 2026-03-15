@@ -3,13 +3,13 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 import org.example.GameState.GameStateSelector;
+import org.example.Map;
 
 /**
  * Handles the keyboard input for the game. Listens for key presses and releases.
  */
 public class keyboardHandler extends KeyAdapter  {
     private Map map;
-    private GameStateSelector gameState;
     private int step;
     
     /**
@@ -29,6 +29,9 @@ public class keyboardHandler extends KeyAdapter  {
     @Override
     public void keyPressed(KeyEvent e) {
         switch (e.getKeyCode()) {
+            case KeyEvent.VK_ESCAPE:
+                map.togglePause();
+                break;
             case KeyEvent.VK_UP:
             case KeyEvent.VK_W:
                 map.movePlayer(0, -step);

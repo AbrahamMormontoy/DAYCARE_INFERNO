@@ -22,8 +22,8 @@ public class Enemy extends MovingEntity {
      * @param y the initial y-coordinate of the enemy
      * @param speed the movement speed of the enemy
      */
-    public Enemy(int x, int y, int speed) {
-        super(x, y);
+    public Enemy(int x, int y, int speed, int size) {
+        super(x, y, size);
         this.speed = speed;
     }
 
