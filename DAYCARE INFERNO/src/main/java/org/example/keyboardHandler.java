@@ -2,8 +2,6 @@ package org.example;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
-import org.example.GameState.GameStateSelector;
-import org.example.Map;
 
 /**
  * Handles the keyboard input for the game. Listens for key presses and releases.
