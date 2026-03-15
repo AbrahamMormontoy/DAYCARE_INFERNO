@@ -26,6 +26,13 @@ public class RoomData {
     }
 
     private void BuildLevelZero(){
+
+        // BOTTOM OF MAP WALL FOR SCORE AREA
+
+        walls.add(new Rectangle(sq, size - sq * 8, size - sq * 2, sq * 7));
+
+        // OTHER WALLS
+
         walls.add(new Rectangle(0, 0, size, sq));
         walls.add(new Rectangle(0, sq, sq, size - sq));
         walls.add(new Rectangle(0, size - sq, size, sq));
@@ -47,7 +54,41 @@ public class RoomData {
         walls.add(new Rectangle(0, sq * 27, sq * 11, sq));
         walls.add(new Rectangle(sq * 13, sq * 27, sq, sq * 12));
         walls.add(new Rectangle(0, sq * 39, sq * 14, sq));
-        walls.add(new Rectangle(sq * 17, sq * 37, sq * 15, sq));
+        walls.add(new Rectangle(sq * 17, sq * 37, sq * 16, sq));
+
+        walls.add(new Rectangle(sq * 21, sq * 32, sq * 12, sq));
+        walls.add(new Rectangle(sq * 21, sq * 17, sq * 6, sq));
+        walls.add(new Rectangle(sq * 30, sq * 17, sq * 6, sq));
+        walls.add(new Rectangle(sq * 36, sq * 8, sq, sq * 10));
+        walls.add(new Rectangle(sq * 36, sq * 4, sq, sq));
+        walls.add(new Rectangle(sq * 40, sq * 8, sq, sq * 15));
+        walls.add(new Rectangle(sq * 48, sq * 4, sq, sq * 15));
+
+        walls.add(new Rectangle(sq * 48, sq * 9, sq * 6, sq));
+        walls.add(new Rectangle(sq * 57, sq * 9, sq * 6, sq));
+        walls.add(new Rectangle(sq * 48, sq * 19, sq * 6, sq));
+        walls.add(new Rectangle(sq * 57, sq * 19, sq * 6, sq));
+
+        walls.add(new Rectangle(sq * 40, sq * 26, sq, sq * 10));
+        walls.add(new Rectangle(sq * 40, sq * 36, sq * 10, sq));
+        walls.add(new Rectangle(sq * 53, sq * 36, sq * 10, sq));
+        walls.add(new Rectangle(sq * 36, sq * 21, sq, sq * 28));
+        walls.add(new Rectangle(sq * 32, sq * 21, sq, sq * 6));
+        walls.add(new Rectangle(sq * 22, sq * 21, sq * 3, sq));
+        walls.add(new Rectangle(sq * 28, sq * 21, sq * 4, sq));
+        walls.add(new Rectangle(sq * 32, sq * 30, sq, sq * 2));
+
+        // bottom loop-around
+        walls.add(new Rectangle(sq * 4, sq * 43, sq * 20, sq));
+        walls.add(new Rectangle(sq * 4, sq * 43, sq, sq * 10));
+        walls.add(new Rectangle(sq * 4, sq * 52, sq * 8, sq));
+        walls.add(new Rectangle(sq * 15, sq * 52, sq * 45, sq));
+        walls.add(new Rectangle(sq * 59, sq * 40, sq, sq * 12));
+
+        walls.add(new Rectangle(sq * 46, sq * 40, sq * 13, sq));
+        walls.add(new Rectangle(sq * 37, sq * 40, sq * 6, sq));
+        walls.add(new Rectangle(sq * 25, sq * 48, sq * 11, sq));
+        walls.add(new Rectangle(sq * 24, sq * 41, sq, sq * 8));
 
     }
 }

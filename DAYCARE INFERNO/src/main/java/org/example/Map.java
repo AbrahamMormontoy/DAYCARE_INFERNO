@@ -14,7 +14,7 @@ import java.util.ArrayList;
 
 public class Map extends JPanel {
 
-    private static final int PANEL_SIZE = 800;
+    private static final int PANEL_SIZE = 768;
     private static final int GRID_SIZE = 64;
     private static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
     private static final int STEP = SQUARE_SIZE;
@@ -70,14 +70,6 @@ public class Map extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        /*int width = getWidth();
-        int height = getHeight();
-        int sqHeight = height / 64;
-        int sqWidth = width / 64;
-
-        super.paintComponent(g);
-        RoomData room = new RoomData(width);*/
-
         Graphics2D g2d = (Graphics2D) g;
 
         g2d.setColor(Color.BLACK);
@@ -99,12 +91,12 @@ public class Map extends JPanel {
         g2d.setColor(Color.BLUE);
         g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
-        g2d.setColor(Color.BLACK);
+        g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Sans", Font.PLAIN, 18));
-        g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 600);
-        g2d.drawString("Score " + scoreSystem.getTotalScore(), 30, 650);
-        g2d.drawString("Children Rescued " + scoreSystem.getKidsRescued(), 30, 700);
-        g2d.drawString("Belongings Collected " + scoreSystem.getBelongingCollected(), 30, 750);
+        g2d.drawString("TIME REMAINING: " + gameTimer.getRemainingTime() + "s", 30, 700);
+        g2d.drawString("SCORE: " + scoreSystem.getTotalScore(), 30, 750);
+        g2d.drawString("CHILDREN RESCUED: " + scoreSystem.getKidsRescued(), 414, 700);
+        g2d.drawString("BELONGINGS COLLECTED: " + scoreSystem.getBelongingCollected(), 414, 750);
         
     }
 
