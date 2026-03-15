@@ -54,6 +54,9 @@ public class Timer {
         return Math.max(0, timeLeft);
     }
 
+    /**
+     * Pause the timer
+     */
     public void pause() {
         if (paused) {
             return;
@@ -62,6 +65,9 @@ public class Timer {
         pauseStartTime = System.currentTimeMillis();
     }
 
+    /**
+     * Resume the timer
+     */
     public void resume() {
         if (!paused) {
             return;
@@ -69,7 +75,6 @@ public class Timer {
         totalPausedTime += (System.currentTimeMillis() - pauseStartTime);
         paused = false;
         pauseStartTime = 0;
-        
     }
 }
 

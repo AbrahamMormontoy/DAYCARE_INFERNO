@@ -185,6 +185,10 @@ public class Map extends JPanel {
             System.exit(0);
         }
     }
+
+    /**
+     * Toggles the pause state of the game
+     */
     public void togglePause() {
         if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning) {
             return;
