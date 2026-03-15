@@ -5,7 +5,6 @@ import javax.swing.*;
 import org.example.GameState.ScoreSystem;
 import org.example.Rewards.Reward;
 import org.example.Rewards.RewardManager;
-import org.example.keyboardHandler;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.Timer;
 

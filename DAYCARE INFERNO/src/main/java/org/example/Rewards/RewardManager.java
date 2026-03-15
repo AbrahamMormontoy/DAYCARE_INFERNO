@@ -2,7 +2,6 @@ package org.example.Rewards;
 import java.util.ArrayList;
 import java.util.Random;
 import java.awt.Rectangle;
-import org.example.Rewards.Reward.RewardType;
 
 /**
  * Manager for spawning and storing rewards in the map
