@@ -2,11 +2,11 @@ package org.example;
 
 /**
  * Represents debris (collapsed furniture) on the game map.
- * 
+ *
  * Debris is a stationary obstacle that the player can step on.
  * When the player collides with debris, the player receives a penalty
  * (loses score and becomes stunned).
- * 
+ *
  * This class extends StationaryEntity because debris does not move
  * and remains at a fixed position on the map.
  */
@@ -37,7 +37,6 @@ public class Debris extends StationaryEntity {
      * @param player the player affected by the debris
      */
     public void applyEffect(Player player) {
-
         if (checkCollision(player) && !player.isStunned()) {
             player.hitDebris();
         }

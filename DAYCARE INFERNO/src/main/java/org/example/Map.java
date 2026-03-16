@@ -1,15 +1,14 @@
 package org.example;
 
 import javax.swing.*;
-
-import org.example.GameState.ScoreSystem;
-import org.example.Rewards.Reward;
-import org.example.Rewards.RewardManager;
-import org.example.GameState.GameStateSelector;
-import org.example.GameState.Timer;
-
 import java.awt.*;
 import java.util.ArrayList;
+
+import org.example.GameState.ScoreSystem;
+import org.example.GameState.GameStateSelector;
+import org.example.GameState.Timer;
+import org.example.Rewards.Reward;
+import org.example.Rewards.RewardManager;
 
 public class Map extends JPanel {
 
@@ -28,32 +27,40 @@ public class Map extends JPanel {
     private Timer gameTimer;
     private boolean paused = false;
 
+    private ArrayList<Enemy> enemies;
+    private ArrayList<Debris> debrisList;
 
     /**
-     * Constructor for the Map class. Initializes the game components, sets up the game state, and starts the game loop.
+     * Constructor for the Map class.
+     * Initializes the game components and starts the game loop.
      */
     public Map() {
         roomData = new RoomData(PANEL_SIZE);
+
         player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
         rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls());
         gameState = new GameStateSelector();
         scoreSystem = new ScoreSystem(gameState);
         gameTimer = new Timer(gameState);
-        
-        /** Sets the dimensions of the panel, the focus of the panel and the key listener */
+
+        enemies = new ArrayList<>();
+        debrisList = new ArrayList<>();
+
+        initializeEnemies();
+        initializeDebris();
+
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
         addKeyListener(new keyboardHandler(this, STEP));
 
         gameState.setCurrentGameStateRunning();
 
-        /**
-         * This updates the game state, time, reward collisions and checks for win and lose every 100 milliseconds
-         */
         new javax.swing.Timer(100, e -> {
             if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !paused) {
                 gameTimer.update();
                 rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+                updateEnemies();
+                checkDebrisCollisions();
                 RewardCollisions();
                 loseGameScreen();
                 winGameScreen();
@@ -61,9 +68,30 @@ public class Map extends JPanel {
             repaint();
         }).start();
     }
- 
+
     /**
-     * Paint component to draw the game elements on the panel: rewards, player, walls, time and score (at this point)
+     * Creates fire enemies on the map.
+     */
+    private void initializeEnemies() {
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE));
+    }
+
+    /**
+     * Creates debris on the map.
+     */
+    private void initializeDebris() {
+        debrisList.add(new Debris(SQUARE_SIZE * 8, SQUARE_SIZE * 8));
+        debrisList.add(new Debris(SQUARE_SIZE * 12, SQUARE_SIZE * 18));
+        debrisList.add(new Debris(SQUARE_SIZE * 25, SQUARE_SIZE * 10));
+        debrisList.add(new Debris(SQUARE_SIZE * 35, SQUARE_SIZE * 22));
+    }
+
+    /**
+     * Paints all game elements.
+     *
      * @param g the Graphics object used for drawing
      */
     @Override
@@ -73,45 +101,60 @@ public class Map extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
 
         g2d.setColor(Color.BLACK);
-        for  (int i = 1; i <= GRID_SIZE; i++) {
+        for (int i = 1; i <= GRID_SIZE; i++) {
             g2d.drawLine(0, i * SQUARE_SIZE, PANEL_SIZE, i * SQUARE_SIZE);
             g2d.drawLine(i * SQUARE_SIZE, 0, i * SQUARE_SIZE, PANEL_SIZE);
         }
 
+        // Draw walls
+        g2d.setColor(Color.BLACK);
         for (Rectangle wall : roomData.getWalls()) {
             g2d.fill(wall);
         }
 
+        // Draw rewards
         for (Reward reward : rewardManager.getRewards()) {
             if (!reward.isCollected()) {
                 reward.draw(g2d);
             }
         }
 
+        // Draw debris
+        g2d.setColor(Color.GRAY);
+        for (Debris debris : debrisList) {
+            g2d.fillRect(debris.getX(), debris.getY(), SQUARE_SIZE, SQUARE_SIZE);
+        }
+
+        // Draw enemies
+        g2d.setColor(Color.RED);
+        for (Enemy enemy : enemies) {
+            g2d.fillRect(enemy.getX(), enemy.getY(), enemy.getSize(), enemy.getSize());
+        }
+
         // Draw player
         g2d.setColor(Color.BLUE);
         g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
-        // Draw time and score
+        // Draw HUD
         g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Sans", Font.BOLD, 18));
         g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 700);
-        g2d.drawString("Score " + scoreSystem.getTotalScore(), 30, 750);
-        g2d.drawString("Children Rescued " + scoreSystem.getKidsRescued(), 414, 700);
-        g2d.drawString("Belongings Collected " + scoreSystem.getBelongingCollected(), 414, 750);
-        
-        // Draw pause message
+        g2d.drawString("Score: " + scoreSystem.getTotalScore(), 30, 750);
+        g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 700);
+        g2d.drawString("Belongings Collected: " + scoreSystem.getBelongingCollected(), 414, 750);
+
         if (paused) {
             g2d.setColor(Color.BLACK);
             g2d.setFont(new Font("Sans", Font.BOLD, 24));
-            g2d.drawString("Game Paused", PANEL_SIZE / 2 - 50, PANEL_SIZE / 2);
+            g2d.drawString("Game Paused", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
         }
     }
 
     /**
-     * Method to move the player using the keyboard input and x and y values in the panel. This checks for collision with walls and the height and width limits
-     * @param x the x value to move the player
-     * @param y the y value to move the player
+     * Moves the player based on keyboard input.
+     *
+     * @param x the x movement amount
+     * @param y the y movement amount
      */
     public void movePlayer(int x, int y) {
         if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning || paused) {
@@ -129,18 +172,37 @@ public class Map extends JPanel {
             }
         }
 
-        if (nextX < 0 || nextY < 0 || nextX + PLAYER_WIDTH > PANEL_SIZE || nextY + PLAYER_HEIGHT > PANEL_SIZE) return;
+        if (nextX < 0 || nextY < 0 || nextX + PLAYER_WIDTH > PANEL_SIZE || nextY + PLAYER_HEIGHT > PANEL_SIZE) {
+            return;
+        }
 
         player.setPosition(nextX, nextY);
         RewardCollisions();
+        checkDebrisCollisions();
         repaint();
     }
 
+    /**
+     * Updates all enemies.
+     */
+    private void updateEnemies() {
+        for (Enemy enemy : enemies) {
+            enemy.update(player, gameState);
+        }
+    }
 
     /**
-    * Checks for collisions between the player and rewards.
-    * If a collision is detected reward is marked as collected and it checks the type of reward
-    */
+     * Checks player collisions with debris.
+     */
+    private void checkDebrisCollisions() {
+        for (Debris debris : debrisList) {
+            debris.applyEffect(player);
+        }
+    }
+
+    /**
+     * Checks for collisions between the player and rewards.
+     */
     public void RewardCollisions() {
         Rectangle playerBounds = player.getBounds();
         ArrayList<Reward> rewards = rewardManager.getRewards();
@@ -148,18 +210,20 @@ public class Map extends JPanel {
         for (Reward reward : rewards) {
             if (!reward.isCollected() && reward.getBounds().intersects(playerBounds)) {
                 reward.setCollected(true);
+
                 if (reward.getType() == Reward.RewardType.KID) {
-                    scoreSystem.rewardForKid();
+                    player.collectChild(scoreSystem);
                 } else if (reward.getType() == Reward.RewardType.BELONGING) {
-                    scoreSystem.rewardForBelonging();
+                    player.collectBelonging(scoreSystem);
                 }
             }
         }
+
         winGameScreen();
     }
 
     /**
-     * Checks if the game state is Game Won and displays a message using JOptionPane
+     * Displays the win screen if the game is won.
      */
     public void winGameScreen() {
         if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon) {
@@ -169,7 +233,7 @@ public class Map extends JPanel {
     }
 
     /**
-     * Checks if the game state is Game Over and displays a message using JOptionPane
+     * Displays the lose screen if the game is over.
      */
     public void loseGameScreen() {
         if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver) {
@@ -179,7 +243,7 @@ public class Map extends JPanel {
     }
 
     /**
-     * Toggles the pause state of the game
+     * Toggles the pause state of the game.
      */
     public void togglePause() {
         if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning) {
@@ -190,7 +254,7 @@ public class Map extends JPanel {
         if (paused) {
             gameTimer.pause();
         } else {
-            gameTimer.resume(); 
+            gameTimer.resume();
         }
         repaint();
     }

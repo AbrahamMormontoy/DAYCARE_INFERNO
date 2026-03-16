@@ -1,6 +1,8 @@
 package org.example;
 
 import java.awt.Rectangle;
+import org.example.GameState.ScoreSystem;
+import org.example.GameState.GameStateSelector;
 
 /**
  * Represents the player character in the game.
@@ -9,8 +11,8 @@ import java.awt.Rectangle;
  * is to rescue children, collect optional personal belongings for bonus
  * points, and avoid hazards such as debris and enemies.
  *
- * The player keeps track of score, number of rescued children, and status
- * conditions such as being stunned or alive.
+ * The player keeps track of local score penalties, number of rescued children,
+ * and status conditions such as being stunned or alive.
  *
  * This class extends MovingEntity because the player can move
  * around the game map.
@@ -28,7 +30,6 @@ public class Player extends MovingEntity {
 
     /** Indicates whether the player is still alive */
     private boolean alive;
-
 
     /**
      * Creates a new player at the specified starting position.
@@ -67,24 +68,28 @@ public class Player extends MovingEntity {
 
     /**
      * Called when the player rescues a child.
-     * Increases the number of rescued children and adds 10 points.
+     * Updates both the local player count and the shared score system.
+     *
+     * @param scoreSystem the score system
      */
-    public void collectChild() {
-        childrenCollected++;
-        score += 10;
-    }
+    public void collectChild(ScoreSystem scoreSystem) {
+    childrenCollected++;
+    scoreSystem.rewardForKid();
+}
 
     /**
      * Called when the player collects a personal belonging.
-     * Adds 20 bonus points to the player's score.
+     * Updates both the local player score and the shared score system.
+     *
+     * @param scoreSystem the score system
      */
-    public void collectBelonging() {
-        score += 20;
-    }
+    public void collectBelonging(ScoreSystem scoreSystem) {
+    scoreSystem.rewardForBelonging();
+}
 
     /**
      * Called when the player steps on debris.
-     * Reduces the player's score and causes a stun effect.
+     * Reduces the player's local score and causes a stun effect.
      */
     public void hitDebris() {
         score -= 5;
@@ -93,10 +98,13 @@ public class Player extends MovingEntity {
 
     /**
      * Called when the player is caught by an enemy.
-     * Sets the player as not alive, resulting in game over.
+     * Sets the player as not alive and updates the game state to game over.
+     *
+     * @param gameStateSelector the game state selector
      */
-    public void hitFire() {
+    public void hitFire(GameStateSelector gameStateSelector) {
         alive = false;
+        gameStateSelector.setCurrentGameStateGameOver();
     }
 
     /**
@@ -144,10 +152,10 @@ public class Player extends MovingEntity {
 
     /**
      * Player bounds for collision detection.
+     *
      * @return a Rectangle representing player bounds
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, size, size); 
+        return new Rectangle(x, y, size, size);
     }
-
 }
