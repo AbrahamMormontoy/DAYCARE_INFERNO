@@ -18,14 +18,19 @@ public class Map extends JPanel {
     private static final int STEP = SQUARE_SIZE;
     private static final int PLAYER_WIDTH = SQUARE_SIZE;
     private static final int PLAYER_HEIGHT = SQUARE_SIZE;
+    private static final int STUN_DURATION = 3;
+
 
     private RoomData roomData;
+    private EnemyManager enemyManager;
     private Player player;
     private RewardManager rewardManager;
     private GameStateSelector gameState;
     private ScoreSystem scoreSystem;
     private Timer gameTimer;
     private boolean paused = false;
+    private boolean stunned = false;
+    private long stunTime = 0;
 
     private ArrayList<Enemy> enemies;
     private ArrayList<Debris> debrisList;
@@ -38,16 +43,21 @@ public class Map extends JPanel {
         roomData = new RoomData(PANEL_SIZE);
 
         player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
-        rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls());
+        
+        enemies = new ArrayList<>();
+        debrisList = new ArrayList<>();
+
+        rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), debrisList);
+        enemyManager = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
+
+        debrisList = enemyManager.getDebris();
+        
         gameState = new GameStateSelector();
         scoreSystem = new ScoreSystem(gameState);
         gameTimer = new Timer(gameState);
 
-        enemies = new ArrayList<>();
-        debrisList = new ArrayList<>();
 
         initializeEnemies();
-        initializeDebris();
 
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
@@ -60,7 +70,7 @@ public class Map extends JPanel {
                 gameTimer.update();
                 rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
                 updateEnemies();
-                checkDebrisCollisions();
+                DebrisCollisions();
                 RewardCollisions();
                 loseGameScreen();
                 winGameScreen();
@@ -73,19 +83,21 @@ public class Map extends JPanel {
      * Creates fire enemies on the map.
      */
     private void initializeEnemies() {
-        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, 2, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, 2, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE));
     }
 
     /**
      * Creates debris on the map.
      */
-    private void initializeDebris() {
+    /*private void initializeDebris() {
         debrisList.add(new Debris(SQUARE_SIZE * 8, SQUARE_SIZE * 8));
         debrisList.add(new Debris(SQUARE_SIZE * 12, SQUARE_SIZE * 18));
         debrisList.add(new Debris(SQUARE_SIZE * 25, SQUARE_SIZE * 10));
         debrisList.add(new Debris(SQUARE_SIZE * 35, SQUARE_SIZE * 22));
-    }
+    }*/
 
     /**
      * Paints all game elements.
@@ -135,7 +147,9 @@ public class Map extends JPanel {
         // Draw debris
         g2d.setColor(Color.GRAY);
         for (Debris debris : debrisList) {
-            g2d.fillRect(debris.getX(), debris.getY(), SQUARE_SIZE, SQUARE_SIZE);
+            if (!debris.isHit()) {
+                g2d.fillRect(debris.getX(), debris.getY(), SQUARE_SIZE, SQUARE_SIZE);
+            }
         }
 
         // Draw enemies
@@ -156,6 +170,12 @@ public class Map extends JPanel {
         g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 700);
         g2d.drawString("Belongings Collected: " + scoreSystem.getBelongingCollected(), 414, 750);
 
+        if (stunned) {
+            g2d.setColor(Color.BLACK);
+            g2d.setFont(new Font("Sans", Font.BOLD, 24));
+            g2d.drawString("Stunned", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);    
+        }
+
         if (paused) {
             g2d.setColor(Color.BLACK);
             g2d.setFont(new Font("Sans", Font.BOLD, 24));
@@ -171,6 +191,10 @@ public class Map extends JPanel {
      */
     public void movePlayer(int x, int y) {
         if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning || paused) {
+            return;
+        }
+
+        if (gameTimer.elapsedActiveSeconds() < stunTime) {
             return;
         }
 
@@ -191,11 +215,7 @@ public class Map extends JPanel {
 
         player.setPosition(nextX, nextY);
         RewardCollisions();
-        checkDebrisCollisions();
-        if (roomData.getExit().contains(player.getX(), player.getY())) {
-            scoreSystem.checkWinning();
-            winGameScreen();
-        }
+        DebrisCollisions();
         repaint();
     }
 
@@ -206,14 +226,28 @@ public class Map extends JPanel {
         for (Enemy enemy : enemies) {
             enemy.update(player, gameState, roomData.getWalls());
         }
+        if (stunned && gameTimer.elapsedActiveSeconds() >= stunTime) {
+            stunned = false;
+        }
+        if (stunned && gameTimer.elapsedActiveSeconds() >= stunTime) {
+            stunned = false;
+        }
     }
 
     /**
      * Checks player collisions with debris.
      */
-    private void checkDebrisCollisions() {
+    public void DebrisCollisions() {
+        Rectangle playerBounds = player.getBounds();
+        ArrayList<Debris> debrisList = enemyManager.getDebris();
+
         for (Debris debris : debrisList) {
-            debris.applyEffect(player);
+            if (!debris.isHit() && debris.getBounds().intersects(playerBounds)) {
+                debris.setHit(true);
+                player.hitDebris(scoreSystem);
+                stunTime = gameTimer.elapsedActiveSeconds() + STUN_DURATION;
+                stunned = true;
+            }
         }
     }
 

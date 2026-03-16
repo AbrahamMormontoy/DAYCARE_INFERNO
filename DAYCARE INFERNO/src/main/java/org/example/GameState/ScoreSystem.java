@@ -7,6 +7,7 @@ public class ScoreSystem {
     private int totalScore = 0;
     private int kidsRescued = 0;
     private int belongingCollected = 0;
+    private int debrisHit = 0;
     private GameStateSelector gameState;
 
     private int CHILD_SCORE = 10;
@@ -51,6 +52,11 @@ public class ScoreSystem {
         totalScore = totalScore + BELONGING_SCORE;
     }
 
+    public void penaltyForDebris() {
+        debrisHit++;
+        totalScore = totalScore - 10;
+    }
+
     /**
      * Gets the player total score
      * @return the total Score
@@ -73,5 +79,9 @@ public class ScoreSystem {
      */
     public int getBelongingCollected() {
         return belongingCollected;
+    }
+
+    public int getDebrisHit() {
+        return debrisHit;
     }
 }
