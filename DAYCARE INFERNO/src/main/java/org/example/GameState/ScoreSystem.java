@@ -81,6 +81,10 @@ public class ScoreSystem {
         return belongingCollected;
     }
 
+    /**
+     * Gets the number of debris hit
+     * @return the number of debris hit
+     */
     public int getDebrisHit() {
         return debrisHit;
     }

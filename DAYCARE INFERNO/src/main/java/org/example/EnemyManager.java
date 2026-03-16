@@ -19,6 +19,13 @@ public class EnemyManager {
     private ArrayList<Rectangle> walls;
     private ArrayList<Reward> rewards;
 
+     /**
+     * Constructor for the debris, storage and spawning system included
+     * @param mapWidth the width of the map to spawn the rewards
+     * @param mapHeight the height of the map to spawn the rewards
+     * @param cellSize the size of each cell in the grid
+     * @param walls the list of walls in the map 
+     */
     public EnemyManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Reward> rewards) {
         debrisList = new ArrayList<>();
         this.random = new Random();
@@ -30,6 +37,11 @@ public class EnemyManager {
         spawnDebris(mapWidth, mapHeight);
     }
 
+    /**
+     * Spawns 10 debris in the map randomly, also makes sures that the debris do not spawn on top of a wall or another debris or a reward
+     * @param mapWidth given by the map class to set the width boundaries
+     * @param mapHeight given by the map class to set the height boundaries
+     */
     public void spawnDebris(int mapWidth, int mapHeight) {
         for (int i = 0; i < amountOfDebris; i++) {
             int x = randomX();
@@ -37,7 +49,7 @@ public class EnemyManager {
             debris = new Debris(x, y, cellSize);
             boolean invalidPosition = false;
 
-            /** Checks if the child spawns on a wall */
+            /** Checks if the debris spawns on a wall */
             for (Rectangle wall : walls) {
                 if (debris.getBounds().intersects(wall)) {
                     invalidPosition = true;
@@ -45,7 +57,7 @@ public class EnemyManager {
                 }
             } 
 
-            /** Checks if the child spawns on another reward */
+            /** Checks if the debris spawns on another debris */
             if (!invalidPosition) {
                 for (Debris debri : debrisList) {
                     if (debris.getBounds().intersects(debri.getBounds())) {
@@ -55,6 +67,7 @@ public class EnemyManager {
                 }
             }
 
+            /** Checks if the debris spawns on a reward */
             if (!invalidPosition) {
                 for (Reward reward : rewards) {
                      if (debris.getBounds().intersects(reward.getBounds())) {
@@ -64,7 +77,7 @@ public class EnemyManager {
                 }
             }
 
-            /** If the position is valid, add the child to the list of rewards */
+            /** If the position is valid, add the debris to the list of debris */
             if (!invalidPosition) {
                 debrisList.add(debris);
             } else {
@@ -74,8 +87,8 @@ public class EnemyManager {
     }
 
         /**
-     * Get the rewards in the map in a ArrayList
-     * @return ArrayList of rewards in the map
+     * Get the debris in the map in a ArrayList
+     * @return ArrayList of debris in the map
      */
     public ArrayList<Debris> getDebris() {
         return debrisList;
