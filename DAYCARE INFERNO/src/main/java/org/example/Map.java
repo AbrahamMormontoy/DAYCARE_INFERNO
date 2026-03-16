@@ -39,7 +39,7 @@ public class Map extends JPanel {
      * Constructor for the Map class.
      * Initializes the game components and starts the game loop.
      */
-    public Map() {
+    public Map(GameStateSelector currentGameState) {
         roomData = new RoomData(PANEL_SIZE);
 
         player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
@@ -52,12 +52,12 @@ public class Map extends JPanel {
 
         debrisList = enemyManager.getDebris();
         
-        gameState = new GameStateSelector();
+        gameState = currentGameState;
         scoreSystem = new ScoreSystem(gameState);
         gameTimer = new Timer(gameState);
 
 
-        initializeEnemies();
+        //initializeEnemies();
 
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
@@ -161,8 +161,8 @@ public class Map extends JPanel {
 
         // Draw player
         r.drawPlayer(g2d, player.getX(), player.getY());
-        //g2d.setColor(Color.BLUE);
-        //g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
+        g2d.setColor(Color.BLUE);
+        g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
         // Draw HUD
         g2d.setColor(Color.WHITE);
