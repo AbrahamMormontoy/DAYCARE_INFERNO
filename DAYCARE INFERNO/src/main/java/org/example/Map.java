@@ -109,6 +109,7 @@ public class Map extends JPanel {
         super.paintComponent(g);
 
         Graphics2D g2d = (Graphics2D) g;
+        Render r = new Render();
 
         g2d.setColor(Color.BLACK);
         for (int i = 1; i <= GRID_SIZE; i++) {
@@ -159,8 +160,9 @@ public class Map extends JPanel {
         }
 
         // Draw player
-        g2d.setColor(Color.BLUE);
-        g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
+        r.drawPlayer(g2d, player.getX(), player.getY());
+        //g2d.setColor(Color.BLUE);
+        //g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
         // Draw HUD
         g2d.setColor(Color.WHITE);
