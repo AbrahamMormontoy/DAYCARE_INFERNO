@@ -2,6 +2,7 @@ package org.example.Rewards;
 import java.util.ArrayList;
 import java.util.Random;
 import java.awt.Rectangle;
+import org.example.Debris;
 
 /**
  * Manager for spawning and storing rewards in the map
@@ -20,6 +21,7 @@ public class RewardManager {
     private int mapHeight;
     private int cellSize;
     private ArrayList<Rectangle> walls;
+    private ArrayList<Debris> debrisList;
 
     /**
      * Constructor for the reward, storage and spawning system included
@@ -28,7 +30,7 @@ public class RewardManager {
      * @param cellSize the size of each cell in the grid
      * @param walls the list of walls in the map 
      */
-    public RewardManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls) {
+    public RewardManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Debris> debrisList) {
         rewards = new ArrayList<>();
         this.random = new Random();
         lastSpawnTime = System.currentTimeMillis();
@@ -36,6 +38,7 @@ public class RewardManager {
         this.mapHeight = mapHeight;
         this.cellSize = cellSize;
         this.walls = walls;
+        this.debrisList = debrisList;
         spawnChildren(mapWidth, mapHeight);
     }
 
@@ -68,6 +71,16 @@ public class RewardManager {
                     }
                 }
             }
+
+            if (!invalidPosition) {
+                for (Debris debris : debrisList) {
+                    if (children.getBounds().intersects(debris.getBounds())) {
+                        invalidPosition = true;
+                        break;
+                    }
+                }
+            }
+
             /** If the position is valid, add the child to the list of rewards */
             if (!invalidPosition) {
                 rewards.add(children);
