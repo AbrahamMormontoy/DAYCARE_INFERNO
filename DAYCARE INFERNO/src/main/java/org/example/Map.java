@@ -43,7 +43,7 @@ public class Map extends JPanel {
     public Map(GameStateSelector currentGameState) {
         roomData = new RoomData(PANEL_SIZE);
 
-        player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
+        player = new Player(SQUARE_SIZE * 55, SQUARE_SIZE * 14, SQUARE_SIZE);
         
         enemies = new ArrayList<>();
         debrisList = new ArrayList<>();
