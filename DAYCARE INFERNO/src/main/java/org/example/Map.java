@@ -9,7 +9,6 @@ import org.example.GameState.GameStateSelector;
 import org.example.GameState.Timer;
 import org.example.Rewards.Reward;
 import org.example.Rewards.RewardManager;
-import org.example.EnemyManager;
 
 public class Map extends JPanel {
 
