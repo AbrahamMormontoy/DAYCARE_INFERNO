@@ -8,6 +8,7 @@ public class RoomData {
     private final int size;
     private ArrayList<Rectangle> walls;
     private ArrayList<Rectangle> rooms;
+    private Rectangle exit;
 
     /**
      * RoomData Constructor, sets up an ArrayList of Rooms and Walls and defines the
@@ -17,6 +18,7 @@ public class RoomData {
     public RoomData(int size) {
         this.walls = new  ArrayList<Rectangle>();
         this.rooms = new ArrayList<Rectangle>();
+        this.exit = new Rectangle(0,0,0,0);
         this.size = size;
         this.sq = size / 64;
         BuildLevelZero();
@@ -36,6 +38,14 @@ public class RoomData {
      */
     public ArrayList<Rectangle> getRooms() {
         return rooms;
+    }
+
+    /**
+     * Basic getter for exit
+     * @return exit rectangle
+     */
+    public Rectangle getExit() {
+        return exit;
     }
 
     /**
@@ -121,8 +131,9 @@ public class RoomData {
         rooms.add(new Rectangle(sq * 37, sq * 41, sq * 22, sq * 11));
         rooms.add(new Rectangle(sq * 25, sq * 38, sq * 11, sq * 10));
 
+        // LEVEL ZERO EXIT
 
-
+        exit = new Rectangle(sq, sq, sq * 3, sq);
 
     }
 }

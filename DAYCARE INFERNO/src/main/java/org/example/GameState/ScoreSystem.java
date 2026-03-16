@@ -39,7 +39,6 @@ public class ScoreSystem {
     public void rewardForKid() {
         kidsRescued++;
         totalScore = totalScore + CHILD_SCORE;
-        checkWinning();
     }
 
     /**

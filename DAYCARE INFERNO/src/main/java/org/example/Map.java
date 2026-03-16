@@ -73,10 +73,10 @@ public class Map extends JPanel {
      * Creates fire enemies on the map.
      */
     private void initializeEnemies() {
-        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP / 4, SQUARE_SIZE));
     }
 
     /**
@@ -129,6 +129,10 @@ public class Map extends JPanel {
             g2d.fill(room);
         }
         g2d.setComposite(AlphaComposite.SrcOver);
+
+        // Draw exit
+        g2d.setColor(Color.ORANGE);
+        g2d.fillRect(roomData.getExit().x, roomData.getExit().y, roomData.getExit().width, roomData.getExit().height);
 
         // Draw debris
         g2d.setColor(Color.GRAY);
@@ -190,6 +194,10 @@ public class Map extends JPanel {
         player.setPosition(nextX, nextY);
         RewardCollisions();
         checkDebrisCollisions();
+        if (roomData.getExit().contains(player.getX(), player.getY())) {
+            scoreSystem.checkWinning();
+            winGameScreen();
+        }
         repaint();
     }
 
@@ -244,7 +252,7 @@ public class Map extends JPanel {
     }
 
     /**
-     * Displays the lose screen if the game is over.
+     * Displays the loss screen if the game is over.
      */
     public void loseGameScreen() {
         if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver) {
