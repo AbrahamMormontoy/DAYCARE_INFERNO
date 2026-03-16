@@ -19,6 +19,8 @@ public class Map extends JPanel {
     private static final int STEP = SQUARE_SIZE;
     private static final int PLAYER_WIDTH = SQUARE_SIZE;
     private static final int PLAYER_HEIGHT = SQUARE_SIZE;
+    private static final int STUN_DURATION = 3;
+
 
     private RoomData roomData;
     private EnemyManager enemyManager;
@@ -28,6 +30,8 @@ public class Map extends JPanel {
     private ScoreSystem scoreSystem;
     private Timer gameTimer;
     private boolean paused = false;
+    private boolean stunned = false;
+    private long stunTime = 0;
 
     private ArrayList<Enemy> enemies;
     private ArrayList<Debris> debrisList;
@@ -142,6 +146,12 @@ public class Map extends JPanel {
         g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 700);
         g2d.drawString("Belongings Collected: " + scoreSystem.getBelongingCollected(), 414, 750);
 
+        if (stunned) {
+            g2d.setColor(Color.BLACK);
+            g2d.setFont(new Font("Sans", Font.BOLD, 24));
+            g2d.drawString("Stunned", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);    
+        }
+
         if (paused) {
             g2d.setColor(Color.BLACK);
             g2d.setFont(new Font("Sans", Font.BOLD, 24));
@@ -157,6 +167,10 @@ public class Map extends JPanel {
      */
     public void movePlayer(int x, int y) {
         if (gameState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning || paused) {
+            return;
+        }
+
+        if (gameTimer.elapsedActiveSeconds() < stunTime) {
             return;
         }
 
@@ -188,6 +202,9 @@ public class Map extends JPanel {
         for (Enemy enemy : enemies) {
             enemy.update(player, gameState);
         }
+        if (stunned && gameTimer.elapsedActiveSeconds() >= stunTime) {
+            stunned = false;
+        }
     }
 
     /**
@@ -201,6 +218,8 @@ public class Map extends JPanel {
             if (!debris.isHit() && debris.getBounds().intersects(playerBounds)) {
                 debris.setHit(true);
                 player.hitDebris(scoreSystem);
+                stunTime = gameTimer.elapsedActiveSeconds() + STUN_DURATION;
+                stunned = true;
             }
         }
     }
