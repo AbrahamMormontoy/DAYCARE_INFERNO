@@ -283,7 +283,7 @@ public class Map extends JPanel {
      * Displays the loss screen if the game is over.
      */
     public void loseGameScreen() {
-        if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver) {
+        if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver || scoreSystem.getTotalScore() < 0) {
             JOptionPane.showMessageDialog(this, "Lose Game");
             System.exit(0);
         }
