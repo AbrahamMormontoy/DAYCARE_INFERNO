@@ -1,11 +1,12 @@
 package org.example;
 
-import javax.swing.*;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.awt.Graphics;
 import java.io.File;
-import javax.imageio.ImageIO;
 import java.io.IOException;
+
+import javax.imageio.ImageIO;
+import javax.swing.JFrame;
 
 public class Render extends JFrame {
     private BufferedImage playerFront;
@@ -19,18 +20,17 @@ public class Render extends JFrame {
     private BufferedImage enemyRight;
 
     public Render(){
+        loadSprites();
     }
 
     public void loadSprites(){
-        playerFront = loadImg("assets/DWSpriteSheet.png");
-        //playerFront = cropImg("/assets/DWSpriteSheet.png",0,0,49,58);
+        playerFront = loadImg("assets/DWFront.png");
+        //playerFront = cropImg("/assets/DWFront.png",0,0,49,58);
     }
 
     public BufferedImage cropImg(String s, int x, int y, int w, int h){
         BufferedImage img = loadImg(s);
-        BufferedImage cImg = null;
-
-        cImg = img.getSubimage(x, y, w, h);
+        BufferedImage cImg = img.getSubimage(x, y, w, h);
 
         return cImg;
     }
@@ -44,8 +44,9 @@ public class Render extends JFrame {
     return img;
     }
 
-    public void drawPlayer(Graphics g){
-        g.drawImage(playerFront,0,0,50,50,null);
+    public void drawPlayer(Graphics2D g, int x, int y){
+        //Graphics2D g2d = (Graphics2D) g;
+        g.drawImage(playerFront,x,y,12,12,null);
     }
 
 }
