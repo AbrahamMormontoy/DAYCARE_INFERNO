@@ -119,6 +119,17 @@ public class Map extends JPanel {
             }
         }
 
+        // Draw rooms
+        Color brown = new Color(150, 75, 0);
+        float alpha = 0.5f; // 50% opacity
+        AlphaComposite ac = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha);
+        g2d.setComposite(ac);
+        g2d.setColor(brown);
+        for (Rectangle room : roomData.getRooms()) {
+            g2d.fill(room);
+        }
+        g2d.setComposite(AlphaComposite.SrcOver);
+
         // Draw debris
         g2d.setColor(Color.GRAY);
         for (Debris debris : debrisList) {

@@ -11,6 +11,7 @@ public class RoomData {
 
     public RoomData(int size) {
         this.walls = new  ArrayList<Rectangle>();
+        this.rooms = new ArrayList<Rectangle>();
         this.size = size;
         this.sq = size / 64;
         BuildLevelZero();
@@ -50,7 +51,7 @@ public class RoomData {
         walls.add(new Rectangle(sq * 40, sq * 4, sq * 8, sq));
 
         walls.add(new Rectangle(sq * 17, sq * 27, sq, sq * 10));
-        walls.add(new Rectangle(0, sq * 27, sq * 11, sq));
+        walls.add(new Rectangle(0, sq * 27, sq * 10, sq));
         walls.add(new Rectangle(sq * 13, sq * 27, sq, sq * 12));
         walls.add(new Rectangle(0, sq * 39, sq * 14, sq));
         walls.add(new Rectangle(sq * 17, sq * 37, sq * 16, sq));
@@ -88,6 +89,23 @@ public class RoomData {
         walls.add(new Rectangle(sq * 37, sq * 40, sq * 6, sq));
         walls.add(new Rectangle(sq * 25, sq * 48, sq * 11, sq));
         walls.add(new Rectangle(sq * 24, sq * 41, sq, sq * 8));
+
+        // LEVEL ZERO ROOMS
+
+        rooms.add(new Rectangle(sq * 5, sq * 9, sq * 12, sq * 14));
+        rooms.add(new Rectangle(sq * 22, sq * 5, sq * 14, sq * 12));
+        rooms.add(new Rectangle(sq * 22, sq * 22, sq * 10, sq * 10));
+        rooms.add(new Rectangle(sq * 41, sq * 5, sq * 7, sq * 31));
+        rooms.add(new Rectangle(sq * 48, sq * 20, sq * 15, sq * 16));
+        rooms.add(new Rectangle(sq * 49, sq * 10, sq * 14, sq * 9));
+        rooms.add(new Rectangle(sq * 49, sq * 1, sq * 14, sq * 8));
+        rooms.add(new Rectangle(sq * 1, sq * 28, sq * 12, sq * 11));
+        rooms.add(new Rectangle(sq * 5, sq * 44, sq * 19, sq * 8));
+        rooms.add(new Rectangle(sq * 37, sq * 41, sq * 22, sq * 11));
+        rooms.add(new Rectangle(sq * 25, sq * 38, sq * 11, sq * 10));
+
+
+
 
     }
 }
