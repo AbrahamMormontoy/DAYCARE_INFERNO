@@ -16,15 +16,19 @@ public abstract class StationaryEntity {
     /** The y-coordinate of the entity on the map */
     protected int y;
 
+    protected int size;
+
     /**
      * Constructs a stationary entity at the specified position.
      *
      * @param x the x-coordinate of the entity
      * @param y the y-coordinate of the entity
+     * @param size the size of the entity
      */
-    public StationaryEntity(int x, int y) {
+    public StationaryEntity(int x, int y, int size) {
         this.x = x;
         this.y = y;
+        this.size = size;
     }
 
     /**
@@ -43,5 +47,14 @@ public abstract class StationaryEntity {
      */
     public int getY() {
         return y;
+    }
+
+    /**
+     * Returns the size of the entity.
+     *
+     * @return the size
+     */
+    public int getSize() {
+        return size;
     }
 }

@@ -1,4 +1,5 @@
 package org.example;
+import java.awt.Rectangle;
 
 /**
  * Represents debris (collapsed furniture) on the game map.
@@ -16,9 +17,14 @@ public class Debris extends StationaryEntity {
      * Creates a debris object at the specified position.
      * @param x the x-coordinate of the debris
      * @param y the y-coordinate of the debris
+     * @param size the size of the debris
      */
-    public Debris(int x, int y) {
-        super(x, y);
+
+    boolean hit; // Indicates whether the debris has been hit by the player
+
+    public Debris(int x, int y, int size) {
+        super(x, y, size);
+        this.hit = false; // Initialize hit status to false
     }
 
     /**
@@ -36,9 +42,22 @@ public class Debris extends StationaryEntity {
      * the player receives a debris penalty.
      * @param player the player affected by the debris
      */
-    public void applyEffect(Player player) {
+    /*public void applyEffect(Player player) {
         if (checkCollision(player) && !player.isStunned()) {
             player.hitDebris();
         }
+    }*/
+
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, size, size);
+    }
+
+    public void setHit(boolean hit) {
+        this.hit = hit;
+        
+    }
+
+    public boolean isHit() {
+        return hit;
     }
 }

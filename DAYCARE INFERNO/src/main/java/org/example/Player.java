@@ -85,15 +85,15 @@ public class Player extends MovingEntity {
      */
     public void collectBelonging(ScoreSystem scoreSystem) {
     scoreSystem.rewardForBelonging();
-}
+    }
 
     /**
      * Called when the player steps on debris.
      * Reduces the player's local score and causes a stun effect.
      */
-    public void hitDebris() {
-        score -= 5;
+    public void hitDebris(ScoreSystem scoreSystem) {
         stunned = true;
+        scoreSystem.penaltyForDebris();
     }
 
     /**
