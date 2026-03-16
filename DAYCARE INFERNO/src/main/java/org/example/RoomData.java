@@ -9,22 +9,39 @@ public class RoomData {
     private ArrayList<Rectangle> walls;
     private ArrayList<Rectangle> rooms;
 
+    /**
+     * RoomData Constructor, sets up an ArrayList of Rooms and Walls and defines the
+     * size of a single 'square' game tile.
+     * @param size
+     */
     public RoomData(int size) {
         this.walls = new  ArrayList<Rectangle>();
         this.rooms = new ArrayList<Rectangle>();
         this.size = size;
         this.sq = size / 64;
         BuildLevelZero();
-
     }
 
+    /**
+     * Basic getter for walls
+     * @return ArrayList of all Walls in the current level
+     */
     public ArrayList<Rectangle> getWalls() {
         return walls;
     }
+
+    /**
+     * Basic getter for rooms
+     * @return ArrayList of all Rooms in the current level
+     */
     public ArrayList<Rectangle> getRooms() {
         return rooms;
     }
 
+    /**
+     * Builds the basic 'Level Zero', the default level.
+     * Hard-coded rooms and walls
+      */
     private void BuildLevelZero(){
 
         // BOTTOM OF MAP WALL FOR SCORE AREA
@@ -98,8 +115,8 @@ public class RoomData {
         rooms.add(new Rectangle(sq * 41, sq * 5, sq * 7, sq * 31));
         rooms.add(new Rectangle(sq * 48, sq * 20, sq * 15, sq * 16));
         rooms.add(new Rectangle(sq * 49, sq * 10, sq * 14, sq * 9));
-        rooms.add(new Rectangle(sq * 49, sq * 1, sq * 14, sq * 8));
-        rooms.add(new Rectangle(sq * 1, sq * 28, sq * 12, sq * 11));
+        rooms.add(new Rectangle(sq * 49, sq, sq * 14, sq * 8));
+        rooms.add(new Rectangle(sq, sq * 28, sq * 12, sq * 11));
         rooms.add(new Rectangle(sq * 5, sq * 44, sq * 19, sq * 8));
         rooms.add(new Rectangle(sq * 37, sq * 41, sq * 22, sq * 11));
         rooms.add(new Rectangle(sq * 25, sq * 38, sq * 11, sq * 10));
