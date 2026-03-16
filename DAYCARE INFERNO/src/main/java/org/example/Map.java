@@ -31,6 +31,7 @@ public class Map extends JPanel {
     private boolean paused = false;
     private boolean stunned = false;
     private long stunTime = 0;
+    private javax.swing.Timer gameLoopTimer;
 
     private ArrayList<Enemy> enemies;
     private ArrayList<Debris> debrisList;
@@ -64,8 +65,10 @@ public class Map extends JPanel {
         addKeyListener(new keyboardHandler(this, STEP));
 
         gameState.setCurrentGameStateRunning();
+    }
 
-        new javax.swing.Timer(100, e -> {
+    public int StartGame() {
+        gameLoopTimer = new javax.swing.Timer(100, e -> {
             if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !paused) {
                 gameTimer.update();
                 rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
@@ -75,8 +78,16 @@ public class Map extends JPanel {
                 loseGameScreen();
                 winGameScreen();
             }
+
+            if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver ||
+                    gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon) {
+                gameLoopTimer.stop();
+            }
+
             repaint();
-        }).start();
+        });
+        gameLoopTimer.start();
+        return 0;
     }
 
     /**
@@ -91,6 +102,7 @@ public class Map extends JPanel {
 
     /**
      * Creates debris on the map.
+     * @deprecated
      */
     /*private void initializeDebris() {
         debrisList.add(new Debris(SQUARE_SIZE * 8, SQUARE_SIZE * 8));
@@ -161,8 +173,8 @@ public class Map extends JPanel {
 
         // Draw player
         r.drawPlayer(g2d, player.getX(), player.getY());
-        g2d.setColor(Color.BLUE);
-        g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
+        //g2d.setColor(Color.BLUE);
+        //g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
         // Draw HUD
         g2d.setColor(Color.WHITE);
@@ -282,21 +294,19 @@ public class Map extends JPanel {
     /**
      * Displays the win screen if the game is won.
      */
-    public void winGameScreen() {
-        if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon) {
-            JOptionPane.showMessageDialog(this, "Won Game");
-            System.exit(0);
-        }
+    public boolean winGameScreen() {
+        /*JOptionPane.showMessageDialog(this, "Won Game");
+            System.exit(0);*/
+        return gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon;
     }
 
     /**
      * Displays the loss screen if the game is over.
      */
-    public void loseGameScreen() {
-        if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver) {
-            JOptionPane.showMessageDialog(this, "Lose Game");
-            System.exit(0);
-        }
+    public boolean loseGameScreen() {
+        /*JOptionPane.showMessageDialog(this, "Lose Game");
+            System.exit(0);*/
+        return gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver;
     }
 
     /**
