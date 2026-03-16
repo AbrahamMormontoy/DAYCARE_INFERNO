@@ -1,6 +1,8 @@
 package org.example;
 
 import org.example.GameState.GameStateSelector;
+import java.util.List;
+import java.awt.Rectangle;
 
 /**
  * Represents an enemy (fire/living flare) in the game.
@@ -35,18 +37,31 @@ public class Enemy extends MovingEntity {
      *
      * @param player the player being chased
      */
-    public void chasePlayer(Player player) {
+    public void chasePlayer(Player player, List<Rectangle> walls) {
+        int nextX = x;
+        int nextY = y;
+        
         if (player.getX() > this.x) {
-            x += speed;
+            nextX += speed;
         } else if (player.getX() < this.x) {
-            x -= speed;
+            nextX-= speed;
         }
 
         if (player.getY() > this.y) {
-            y += speed;
+            nextY += speed;
         } else if (player.getY() < this.y) {
-            y -= speed;
+            nextY -= speed;
         }
+
+
+        Rectangle nextbound = new Rectangle(nextX, nextY, size, size);
+            for (Rectangle wall: walls){
+                if(wall.intersects(nextbound)){
+                    return;
+                }
+            }
+        x = nextX;
+        y = nextY;
     }
 
     /**
@@ -66,8 +81,8 @@ public class Enemy extends MovingEntity {
      * @param player the player being chased
      * @param gameStateSelector the game state selector
      */
-    public void update(Player player, GameStateSelector gameStateSelector) {
-        chasePlayer(player);
+    public void update(Player player, GameStateSelector gameStateSelector, List<Rectangle> walls) {
+        chasePlayer(player, walls);
 
         if (caughtPlayer(player)) {
             player.hitFire(gameStateSelector);
