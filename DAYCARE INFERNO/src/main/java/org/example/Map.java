@@ -57,7 +57,7 @@ public class Map extends JPanel {
         gameTimer = new Timer(gameState);
 
 
-        //initializeEnemies();
+        initializeEnemies();
 
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
