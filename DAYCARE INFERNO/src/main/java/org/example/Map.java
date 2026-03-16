@@ -42,7 +42,7 @@ public class Map extends JPanel {
     public Map() {
         roomData = new RoomData(PANEL_SIZE);
 
-        player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
+        player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE * 3);
         
         enemies = new ArrayList<>();
         debrisList = new ArrayList<>();
@@ -216,6 +216,10 @@ public class Map extends JPanel {
         player.setPosition(nextX, nextY);
         RewardCollisions();
         DebrisCollisions();
+        if (roomData.getExit().contains(player.getX(), player.getY())) {
+            scoreSystem.checkWinning();
+            winGameScreen();
+        }
         repaint();
     }
 
