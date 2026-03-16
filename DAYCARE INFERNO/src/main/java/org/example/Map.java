@@ -295,8 +295,6 @@ public class Map extends JPanel {
      * Displays the win screen if the game is won.
      */
     public boolean winGameScreen() {
-        /*JOptionPane.showMessageDialog(this, "Won Game");
-            System.exit(0);*/
         return gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon;
     }
 
@@ -304,8 +302,6 @@ public class Map extends JPanel {
      * Displays the loss screen if the game is over.
      */
     public boolean loseGameScreen() {
-        /*JOptionPane.showMessageDialog(this, "Lose Game");
-            System.exit(0);*/
         return gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver;
     }
 

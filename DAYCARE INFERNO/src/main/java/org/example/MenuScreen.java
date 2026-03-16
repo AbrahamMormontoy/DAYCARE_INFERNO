@@ -14,16 +14,12 @@ public class MenuScreen extends JPanel {
 
     private Image backgroundImage;
 
-    public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame) {
+    public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay) {
         setLayout(null);
-        setPreferredSize(new Dimension(800, 600));
+        setPreferredSize(new Dimension(768, 768));
 
         String bgPath = (mode == MenuMode.GameOver) ? "assets/GameOver.png" : "assets/WinScreen.png";
         backgroundImage = new ImageIcon(bgPath).getImage();
-
-        System.out.println("Working dir: " + System.getProperty("user.dir"));
-        System.out.println("Background image width: " + backgroundImage.getWidth(null));
-        System.out.println("Background image height: " + backgroundImage.getHeight(null));
 
         ImageIcon replayIcon = new ImageIcon("assets/ReplayButton.png");
         ImageIcon quitIcon = new ImageIcon("assets/QuitButton.png");
@@ -40,11 +36,34 @@ public class MenuScreen extends JPanel {
             btn.setOpaque(false);
         }
 
-        replayButton.setBounds(150, 400, replayIcon.getIconWidth(), replayIcon.getIconHeight());
-        menuButton.setBounds(350, 400, menuIcon.getIconWidth(), menuIcon.getIconHeight());
-        quitButton.setBounds(550, 400, quitIcon.getIconWidth(), quitIcon.getIconHeight());
+        int panelWidth = getPreferredSize().width;
+        int panelHeight = getPreferredSize().height;
+        int quarterDown = panelHeight / 4;
+        int buttonY = 400 + quarterDown;
 
-        replayButton.addActionListener(e -> gameState.setCurrentGameStateRunning());
+        int replayW = replayIcon.getIconWidth() * 3;
+        int replayH = replayIcon.getIconHeight() * 3;
+        int menuW = menuIcon.getIconWidth() * 3;
+        int menuH = menuIcon.getIconHeight() * 3;
+        int quitW = quitIcon.getIconWidth() * 3;
+        int quitH = quitIcon.getIconHeight() * 3;
+
+        int totalButtonWidth = replayW + menuW + quitW;
+        int gap = (panelWidth - totalButtonWidth) / 4;
+
+        int replayX = gap;
+        int menuX = replayX + replayW + gap;
+        int quitX = menuX + menuW + gap;
+
+        replayButton.setBounds(replayX, buttonY, replayW, replayH);
+        menuButton.setBounds(menuX, buttonY, menuW, menuH);
+        quitButton.setBounds(quitX, buttonY, quitW, quitH);
+
+        replayButton.setIcon(new ImageIcon(replayIcon.getImage().getScaledInstance(replayW, replayH, Image.SCALE_SMOOTH)));
+        menuButton.setIcon(new ImageIcon(menuIcon.getImage().getScaledInstance(menuW, menuH, Image.SCALE_SMOOTH)));
+        quitButton.setIcon(new ImageIcon(quitIcon.getImage().getScaledInstance(quitW, quitH, Image.SCALE_SMOOTH)));
+
+        replayButton.addActionListener(e -> onReplay.run());
         menuButton.addActionListener(e -> gameState.setCurrentGameStateMainMenu());
         quitButton.addActionListener(e -> parentFrame.dispose());
 
@@ -56,7 +75,6 @@ public class MenuScreen extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        System.out.println("MenuScreen paintComponent called");
         if (backgroundImage != null) {
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
         }
