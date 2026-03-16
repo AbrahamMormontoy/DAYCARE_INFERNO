@@ -42,7 +42,7 @@ public class Map extends JPanel {
     public Map() {
         roomData = new RoomData(PANEL_SIZE);
 
-        player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE * 3);
+        player = new Player(SQUARE_SIZE * 2, SQUARE_SIZE * 2, SQUARE_SIZE);
         
         enemies = new ArrayList<>();
         debrisList = new ArrayList<>();
@@ -57,7 +57,7 @@ public class Map extends JPanel {
         gameTimer = new Timer(gameState);
 
 
-        initializeEnemies();
+        //initializeEnemies();
 
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
