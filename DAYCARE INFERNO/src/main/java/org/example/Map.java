@@ -90,16 +90,6 @@ public class Map extends JPanel {
     }
 
     /**
-     * Creates debris on the map.
-     */
-    /*private void initializeDebris() {
-        debrisList.add(new Debris(SQUARE_SIZE * 8, SQUARE_SIZE * 8));
-        debrisList.add(new Debris(SQUARE_SIZE * 12, SQUARE_SIZE * 18));
-        debrisList.add(new Debris(SQUARE_SIZE * 25, SQUARE_SIZE * 10));
-        debrisList.add(new Debris(SQUARE_SIZE * 35, SQUARE_SIZE * 22));
-    }*/
-
-    /**
      * Paints all game elements.
      *
      * @param g the Graphics object used for drawing
