@@ -15,13 +15,11 @@ public class Main {
         frame.setResizable(false);
         frame.setVisible(true);
 
-        // Track which screen is currently being shown
         final boolean[] showingGame = {false};
         final boolean[] showingMenu = {false};
         final boolean[] showingStart = {false};
         final boolean[] showingHowToPlay = {false};
 
-        // Show start screen initially
         showingStart[0] = true;
         SwingUtilities.invokeLater(() -> {
             StartScreen startScreen = new StartScreen(gameState, frame,
