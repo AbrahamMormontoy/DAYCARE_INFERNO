@@ -245,9 +245,9 @@ public class Map extends JPanel {
      * Updates all enemies.
      */
     private void updateEnemies() {
-        for (Enemy enemy : enemies) {
-            enemy.update(player, gameState, roomData.getWalls());
-        }
+    for (Enemy enemy : enemies) {
+        enemy.update(player, gameState, roomData.getWalls());
+    }
         if (stunned && gameTimer.elapsedActiveSeconds() >= stunTime) {
             stunned = false;
         }
