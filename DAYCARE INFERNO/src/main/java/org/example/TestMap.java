@@ -15,6 +15,14 @@ public class TestMap {
         frame.setResizable(false);
         frame.setVisible(true);
 
+        // Track which screen is currently being shown
+        final boolean[] showingGame = {false};
+        final boolean[] showingMenu = {false};
+        final boolean[] showingStart = {false};
+        final boolean[] showingHowToPlay = {false};
+
+        // Show start screen initially
+        showingStart[0] = true;
         SwingUtilities.invokeLater(() -> {
             StartScreen startScreen = new StartScreen(gameState, frame,
                     () -> gameState.setCurrentGameStateRunning());
@@ -27,7 +35,11 @@ public class TestMap {
         while (true) {
             GameStateSelector.GameStates state = gameState.getCurrentGameState();
 
-            if (state == GameStateSelector.GameStates.GameRunning) {
+            if (state == GameStateSelector.GameStates.GameRunning && !showingGame[0]) {
+                showingGame[0] = true;
+                showingMenu[0] = false;
+                showingStart[0] = false;
+                showingHowToPlay[0] = false;
                 SwingUtilities.invokeLater(() -> {
                     frame.getContentPane().removeAll();
                     Map panel = new Map(gameState);
@@ -38,13 +50,16 @@ public class TestMap {
                     panel.requestFocusInWindow();
                     panel.StartGame();
                 });
-            } else if (state == GameStateSelector.GameStates.GameOver ||
-                    state == GameStateSelector.GameStates.GameWon) {
 
+            } else if ((state == GameStateSelector.GameStates.GameOver ||
+                    state == GameStateSelector.GameStates.GameWon) && !showingMenu[0]) {
+                showingMenu[0] = true;
+                showingGame[0] = false;
+                showingStart[0] = false;
+                showingHowToPlay[0] = false;
                 MenuScreen.MenuMode menuMode = (state == GameStateSelector.GameStates.GameOver)
                         ? MenuScreen.MenuMode.GameOver
                         : MenuScreen.MenuMode.YouWin;
-
                 SwingUtilities.invokeLater(() -> {
                     frame.getContentPane().removeAll();
                     MenuScreen menuScreen = new MenuScreen(menuMode, gameState, frame,
@@ -54,7 +69,12 @@ public class TestMap {
                     frame.revalidate();
                     frame.repaint();
                 });
-            } else if (state == GameStateSelector.GameStates.MainMenu) {
+
+            } else if (state == GameStateSelector.GameStates.MainMenu && !showingStart[0]) {
+                showingStart[0] = true;
+                showingGame[0] = false;
+                showingMenu[0] = false;
+                showingHowToPlay[0] = false;
                 SwingUtilities.invokeLater(() -> {
                     frame.getContentPane().removeAll();
                     StartScreen startScreen = new StartScreen(gameState, frame,
@@ -63,7 +83,12 @@ public class TestMap {
                     frame.revalidate();
                     frame.repaint();
                 });
-            } else if (state == GameStateSelector.GameStates.HowToPlay) {
+
+            } else if (state == GameStateSelector.GameStates.HowToPlay && !showingHowToPlay[0]) {
+                showingHowToPlay[0] = true;
+                showingGame[0] = false;
+                showingMenu[0] = false;
+                showingStart[0] = false;
                 SwingUtilities.invokeLater(() -> {
                     frame.getContentPane().removeAll();
                     HowToPlayScreen howToPlayScreen = new HowToPlayScreen(frame,

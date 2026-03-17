@@ -64,11 +64,10 @@ public class Map extends JPanel {
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
         addKeyListener(new keyboardHandler(this, STEP));
-
-        gameState.setCurrentGameStateRunning();
     }
 
     public int StartGame() {
+        gameState.setCurrentGameStateRunning();
         gameLoopTimer = new javax.swing.Timer(100, e -> {
             if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !paused) {
                 gameTimer.update();
