@@ -25,6 +25,7 @@ public class Render extends JFrame {
     private BufferedImage enemyRight;
 
     private ArrayList<BufferedImage> children = new ArrayList<>();
+    private ArrayList<BufferedImage> belonging = new ArrayList<>();
 
     public Render(){
         loadSprites();
@@ -37,6 +38,9 @@ public class Render extends JFrame {
 
         for(int i = 0; i < 3; i++){
             children.add(loadImg("assets/Child" + (i+1) + ".png"));
+        }
+        for(int i = 0; i < 3; i++){
+            belonging.add(loadImg("assets/Belonging" + (i+1) + ".png"));
         }
     }
 
@@ -61,6 +65,8 @@ public class Render extends JFrame {
     public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
         if(reward == Reward.RewardType.KID){
             g.drawImage(children.get(i),x,y,12,12,null);
+        }else if(reward == Reward.RewardType.BELONGING){
+            g.drawImage(belonging.get(i),x,y,12,12,null);
         }
 
     }
