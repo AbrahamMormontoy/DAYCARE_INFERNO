@@ -156,6 +156,6 @@ public class Player extends MovingEntity {
      * @return a Rectangle representing player bounds
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, size, size);
+        return new Rectangle(x, y, 24, 36);
     }
 }
