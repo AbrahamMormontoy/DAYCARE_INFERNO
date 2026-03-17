@@ -12,7 +12,7 @@ public class MenuScreen extends JPanel {
         YouWin
     }
 
-    private Image backgroundImage;
+    private final Image backgroundImage;
 
     public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay, Runnable onMenu) {
         setLayout(null);

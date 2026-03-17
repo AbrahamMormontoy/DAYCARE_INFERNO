@@ -7,7 +7,7 @@ import java.awt.*;
 
 public class StartScreen extends JPanel {
 
-    private Image backgroundImage;
+    private final Image backgroundImage;
 
     public StartScreen(GameStateSelector gameState, JFrame parentFrame, Runnable onPlay) {
         setLayout(null);
