@@ -5,7 +5,7 @@ import org.example.GameState.GameStateSelector;
 
 import javax.swing.*;
 
-public class TestMap {
+public class Main {
     public static void main(String[] args) {
         JFrame frame = new JFrame("DAYCARE INFERNO");
         GameStateSelector gameState = new GameStateSelector();
