@@ -2,6 +2,8 @@ package org.example.Rewards;
 
 import java.awt.*;
 
+import org.example.Render;
+
 /**
  * Reward system for the game in the map
 */
@@ -47,13 +49,16 @@ public class Reward {
      * @param g the graphics object to draw on
      */
     public void draw(Graphics g) {
+        //Graphics2D g2d = (Graphics2D) g;
+        Render r = new Render();
         if (!collected) {
             if (type == RewardType.KID) {
-                g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
+                r.drawReward(g, x, y, RewardType.KID, 1);
+                //g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
             } else {
                 g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
             }
-            g.fillRect(x, y, size, size);
+            //g.fillRect(x, y, size, size);
         }
     }
 

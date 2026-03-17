@@ -1,6 +1,7 @@
 package org.example;
 
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -57,7 +58,7 @@ public class Render extends JFrame {
         g.drawImage(enemyFront,x,y,12,12,null);
     }
 
-    public void drawReward(Graphics2D g, int x, int y, Reward.RewardType reward, int i){
+    public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
         if(reward == Reward.RewardType.KID){
             g.drawImage(children.get(i),x,y,12,12,null);
         }
