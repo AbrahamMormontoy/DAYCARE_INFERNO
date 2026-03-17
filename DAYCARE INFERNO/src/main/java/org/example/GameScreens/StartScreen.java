@@ -9,6 +9,12 @@ public class StartScreen extends JPanel {
 
     private Image backgroundImage;
 
+    /**
+     * Builds the Start Screen
+     * @param gameState
+     * @param parentFrame
+     * @param onPlay
+     */
     public StartScreen(GameStateSelector gameState, JFrame parentFrame, Runnable onPlay) {
         setLayout(null);
         setPreferredSize(new Dimension(768, 768));

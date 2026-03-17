@@ -66,7 +66,10 @@ public class Map extends JPanel {
         addKeyListener(new keyboardHandler(this, STEP));
     }
 
-    public int StartGame() {
+    /**
+     * Starts up the basic game loop on a separate thread
+     */
+    public void StartGame() {
         gameState.setCurrentGameStateRunning();
         gameLoopTimer = new javax.swing.Timer(100, e -> {
             if (gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !paused) {
@@ -87,17 +90,16 @@ public class Map extends JPanel {
             repaint();
         });
         gameLoopTimer.start();
-        return 0;
     }
 
     /**
      * Creates fire enemies on the map.
      */
     private void initializeEnemies() {
-        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP / 4, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP / 4, SQUARE_SIZE));
     }
 
     /**
@@ -123,11 +125,15 @@ public class Map extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
 
+        // Draw Grid
+        // FOR TESTS ONLY
+        /*
         g2d.setColor(Color.BLACK);
         for (int i = 1; i <= GRID_SIZE; i++) {
             g2d.drawLine(0, i * SQUARE_SIZE, PANEL_SIZE, i * SQUARE_SIZE);
             g2d.drawLine(i * SQUARE_SIZE, 0, i * SQUARE_SIZE, PANEL_SIZE);
         }
+         */
 
         // Draw walls
         g2d.setColor(Color.BLACK);

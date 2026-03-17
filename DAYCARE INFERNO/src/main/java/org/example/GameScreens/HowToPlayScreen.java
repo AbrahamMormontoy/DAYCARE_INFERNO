@@ -7,6 +7,11 @@ public class HowToPlayScreen extends JPanel {
 
     private final Image backgroundImage;
 
+    /**
+     * Builds the How to Play Screen
+     * @param parentFrame
+     * @param onBack
+     */
     public HowToPlayScreen(JFrame parentFrame, Runnable onBack) {
         setLayout(null);
         setPreferredSize(new Dimension(768, 768));

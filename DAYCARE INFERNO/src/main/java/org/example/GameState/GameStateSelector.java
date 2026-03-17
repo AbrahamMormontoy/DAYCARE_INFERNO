@@ -17,7 +17,6 @@ public class GameStateSelector {
         GamePaused,
         GameWon,
         HowToPlay,
-        GameLoading,
     }
 
     private volatile GameStates currentGameState;

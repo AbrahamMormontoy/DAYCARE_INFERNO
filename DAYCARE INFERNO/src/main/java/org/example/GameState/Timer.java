@@ -5,7 +5,7 @@ package org.example.GameState;
  */
 public class Timer {
     private long startTime;
-    private long maxTime = 360;
+    private long maxTime = 120;
     private GameStateSelector gameState;
 
     private boolean paused = false;
