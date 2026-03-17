@@ -13,6 +13,9 @@ import java.util.ArrayList;
 
 import org.example.Rewards.Reward;
 
+/**
+ * Render class loads and draws images on map during gameplay
+ */
 public class Render extends JFrame {
     private BufferedImage playerFront;
     private BufferedImage playerBack;
@@ -24,14 +27,25 @@ public class Render extends JFrame {
     private BufferedImage enemyLeft;
     private BufferedImage enemyRight;
 
+    private BufferedImage floor;
+    private BufferedImage wall;
+
     private ArrayList<BufferedImage> children = new ArrayList<>();
     private ArrayList<BufferedImage> belonging = new ArrayList<>();
 
+    /**
+     * constructor loads all sprite images when called by using the loadSprites method
+     */
     public Render(){
         loadSprites();
     }
 
+    /**
+     * method loads all necessary images for gameplay by using loadImg method
+     */
     public void loadSprites(){
+        floor = loadImg("assets/Floor.png");
+        wall = loadImg("assets/Wall.png");
         playerFront = loadImg("assets/DWFront.png");
 
         enemyFront = loadImg("assets/FireFront.png");
@@ -44,6 +58,12 @@ public class Render extends JFrame {
         }
     }
 
+    /**
+     * creates a BufferedImage and attaches an image file 
+     * 
+     * @param s file path to image as a string
+     * @return the BufferedImage with the image specified by the string
+     */
     public BufferedImage loadImg(String s){
 
         BufferedImage img = null;
@@ -54,20 +74,69 @@ public class Render extends JFrame {
     return img;
     }
 
+    /**
+     * draws floor 
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the floor piece
+     * @param y y-coordinate of the floor piece
+     */
+    public void drawFloor(Graphics2D g, int x, int y){
+        g.drawImage(floor,x,y,12,12,null);
+    }
+
+    /**
+     * draws wall
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the wall piece
+     * @param y y-coordinate of the wall piece
+     */
+    public void drawWall(Graphics2D g, int x, int y){
+        g.drawImage(wall,x,y,12,12,null);
+    }
+
+    /**
+     * draws Player 
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the player
+     * @param y y-coordinate of the player
+     */
     public void drawPlayer(Graphics2D g, int x, int y){
+        //will cycle through player directions in the future
         g.drawImage(playerFront,x,y,24,36,null);
     }
 
+    /**
+     * draws Enemy
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the enemy
+     * @param y y-coordinate of the enemy
+     */
     public void drawEnemy(Graphics2D g, int x, int y){
         g.drawImage(enemyFront,x,y,12,12,null);
     }
 
+    /**
+     * draws Rewards
+     * 
+     * @param g graphics object
+     * @param x x-coordinate of the reward
+     * @param y y-coordinate of the reward
+     * @param reward type of reward
+     * @param i number value from 0-2 to choose a png
+     */
     public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
-        if(reward == Reward.RewardType.KID){
-            g.drawImage(children.get(i),x,y,12,12,null);
-        }else if(reward == Reward.RewardType.BELONGING){
-            g.drawImage(belonging.get(i),x,y,12,12,null);
+        if(i<3){
+            if(reward == Reward.RewardType.KID){
+                g.drawImage(children.get(i),x,y,12,12,null);
+            }else if(reward == Reward.RewardType.BELONGING){
+                g.drawImage(belonging.get(i),x,y,12,12,null);
+            } 
         }
+        
 
     }
 
