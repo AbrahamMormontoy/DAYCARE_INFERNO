@@ -49,7 +49,7 @@ public class Map extends JPanel {
         enemies = new ArrayList<>();
         debrisList = new ArrayList<>();
 
-        rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), debrisList);
+        rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, roomData.getWalls(), debrisList);
         enemyManager = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
 
         debrisList = enemyManager.getDebris();
@@ -99,17 +99,6 @@ public class Map extends JPanel {
         enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
         enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
     }
-
-    /**
-     * Creates debris on the map.
-     * @deprecated
-     */
-    /*private void initializeDebris() {
-        debrisList.add(new Debris(SQUARE_SIZE * 8, SQUARE_SIZE * 8));
-        debrisList.add(new Debris(SQUARE_SIZE * 12, SQUARE_SIZE * 18));
-        debrisList.add(new Debris(SQUARE_SIZE * 25, SQUARE_SIZE * 10));
-        debrisList.add(new Debris(SQUARE_SIZE * 35, SQUARE_SIZE * 22));
-    }*/
 
     /**
      * Paints all game elements.
