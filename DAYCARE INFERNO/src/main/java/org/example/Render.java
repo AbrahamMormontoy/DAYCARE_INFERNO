@@ -55,7 +55,7 @@ public class Render extends JFrame {
     }
 
     public void drawPlayer(Graphics2D g, int x, int y){
-        g.drawImage(playerFront,x,y,12,12,null);
+        g.drawImage(playerFront,x,y,24,36,null);
     }
 
     public void drawEnemy(Graphics2D g, int x, int y){
