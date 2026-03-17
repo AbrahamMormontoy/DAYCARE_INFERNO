@@ -56,7 +56,8 @@ public class Reward {
                 r.drawReward(g, x, y, RewardType.KID, 1);
                 //g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
             } else {
-                g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
+                r.drawReward(g, x, y, RewardType.BELONGING, 1);
+                //g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
             }
             //g.fillRect(x, y, size, size);
         }
