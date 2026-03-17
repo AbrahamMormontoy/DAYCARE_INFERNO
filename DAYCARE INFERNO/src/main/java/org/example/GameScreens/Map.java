@@ -94,10 +94,10 @@ public class Map extends JPanel {
      * Creates fire enemies on the map.
      */
     private void initializeEnemies() {
-        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
-        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
-        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
     }
 
     /**
@@ -112,11 +112,13 @@ public class Map extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
 
+        // DRAW GRID - for testing only
+        /*
         g2d.setColor(Color.BLACK);
         for (int i = 1; i <= GRID_SIZE; i++) {
             g2d.drawLine(0, i * SQUARE_SIZE, PANEL_SIZE, i * SQUARE_SIZE);
             g2d.drawLine(i * SQUARE_SIZE, 0, i * SQUARE_SIZE, PANEL_SIZE);
-        }
+        }*/
 
         // Draw walls
         g2d.setColor(Color.BLACK);
