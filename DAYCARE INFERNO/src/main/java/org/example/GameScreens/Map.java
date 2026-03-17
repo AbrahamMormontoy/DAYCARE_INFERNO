@@ -1,9 +1,10 @@
-package org.example;
+package org.example.GameScreens;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
+import org.example.*;
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.Timer;

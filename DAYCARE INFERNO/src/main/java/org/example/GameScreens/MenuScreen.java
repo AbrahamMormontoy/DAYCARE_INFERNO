@@ -1,4 +1,4 @@
-package org.example;
+package org.example.GameScreens;
 
 import org.example.GameState.GameStateSelector;
 

@@ -1,4 +1,6 @@
 package org.example;
+import org.example.GameScreens.Map;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 

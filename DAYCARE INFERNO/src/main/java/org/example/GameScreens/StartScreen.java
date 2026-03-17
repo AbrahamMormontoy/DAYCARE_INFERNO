@@ -1,4 +1,4 @@
-package org.example;
+package org.example.GameScreens;
 
 import org.example.GameState.GameStateSelector;
 
@@ -58,7 +58,7 @@ public class StartScreen extends JPanel {
         quitButton.setIcon(new ImageIcon(quitIcon.getImage().getScaledInstance(quitW, quitH, Image.SCALE_SMOOTH)));
 
         playButton.addActionListener(e -> onPlay.run());
-        howToPlayButton.addActionListener(e -> {}); // placeholder
+        howToPlayButton.addActionListener(e -> gameState.setCurrentGameState(GameStateSelector.GameStates.HowToPlay));
         quitButton.addActionListener(e -> parentFrame.dispose());
 
         add(playButton);
