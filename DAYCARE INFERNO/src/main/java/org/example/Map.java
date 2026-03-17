@@ -231,6 +231,9 @@ public class Map extends JPanel {
         player.setPosition(nextX, nextY);
         RewardCollisions();
         DebrisCollisions();
+        if (scoreSystem.getTotalScore() < 0) {
+            gameState.setCurrentGameState(GameStateSelector.GameStates.GameOver);
+        }
         if (roomData.getExit().contains(player.getX(), player.getY())) {
             scoreSystem.checkWinning();
             winGameScreen();
