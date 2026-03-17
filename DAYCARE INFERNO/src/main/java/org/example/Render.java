@@ -25,6 +25,8 @@ public class Render extends JFrame {
 
     public void loadSprites(){
         playerFront = loadImg("assets/DWFront.png");
+
+        enemyFront = loadImg("assets/FireFront.png");
     }
 
     public BufferedImage loadImg(String s){
@@ -39,6 +41,10 @@ public class Render extends JFrame {
 
     public void drawPlayer(Graphics2D g, int x, int y){
         g.drawImage(playerFront,x,y,12,12,null);
+    }
+
+    public void drawEnemy(Graphics2D g, int x, int y){
+        g.drawImage(enemyFront,x,y,12,12,null);
     }
 
 }

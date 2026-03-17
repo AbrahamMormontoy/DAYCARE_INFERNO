@@ -166,9 +166,10 @@ public class Map extends JPanel {
         }
 
         // Draw enemies
-        g2d.setColor(Color.RED);
+        //g2d.setColor(Color.RED);
         for (Enemy enemy : enemies) {
-            g2d.fillRect(enemy.getX(), enemy.getY(), enemy.getSize(), enemy.getSize());
+            r.drawEnemy(g2d,enemy.getX(),enemy.getY());
+            //g2d.fillRect(enemy.getX(), enemy.getY(), enemy.getSize(), enemy.getSize());
         }
 
         // Draw player
