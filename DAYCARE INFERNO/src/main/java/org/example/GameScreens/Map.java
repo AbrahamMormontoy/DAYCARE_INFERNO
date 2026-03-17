@@ -126,13 +126,6 @@ public class Map extends JPanel {
             g2d.fill(wall);
         }
 
-        // Draw rewards
-        for (Reward reward : rewardManager.getRewards()) {
-            if (!reward.isCollected()) {
-                reward.draw(g2d);
-            }
-        }
-
         // Draw rooms
         Color brown = new Color(150, 75, 0);
         float alpha = 0.5f; // 50% opacity
@@ -143,6 +136,15 @@ public class Map extends JPanel {
             g2d.fill(room);
         }
         g2d.setComposite(AlphaComposite.SrcOver);
+
+        // Draw rewards
+        for (Reward reward : rewardManager.getRewards()) {
+            if (!reward.isCollected()) {
+                reward.draw(g2d);
+            }
+        }
+
+
 
         // Draw exit
         g2d.setColor(Color.ORANGE);
