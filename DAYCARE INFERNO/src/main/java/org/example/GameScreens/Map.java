@@ -44,7 +44,7 @@ public class Map extends JPanel {
     public Map(GameStateSelector currentGameState) {
         roomData = new RoomData(PANEL_SIZE);
 
-        player = new Player(SQUARE_SIZE * 55, SQUARE_SIZE * 14, SQUARE_SIZE);
+        player = new Player(SQUARE_SIZE * 55, SQUARE_SIZE * 14, 24, 36);
         
         enemies = new ArrayList<>();
         debrisList = new ArrayList<>();
@@ -94,10 +94,10 @@ public class Map extends JPanel {
      * Creates fire enemies on the map.
      */
     private void initializeEnemies() {
-        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE));
-        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE));
+        enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
     }
 
     /**

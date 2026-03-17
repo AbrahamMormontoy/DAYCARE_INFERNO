@@ -38,8 +38,8 @@ public class Player extends MovingEntity {
      * @param y the starting y-coordinate of the player
      * @param size the size of the player
      */
-    public Player(int x, int y, int size) {
-        super(x, y, size);
+    public Player(int x, int y, int width, int height) {
+        super(x, y, width, height);
         score = 0;
         childrenCollected = 0;
         stunned = false;
@@ -156,6 +156,6 @@ public class Player extends MovingEntity {
      * @return a Rectangle representing player bounds
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, 24, 36);
+        return new Rectangle(x, y, width, height);
     }
 }
