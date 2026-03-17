@@ -16,8 +16,8 @@ public class Map extends JPanel {
     private static final int GRID_SIZE = 64;
     private static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
     private static final int STEP = SQUARE_SIZE;
-    private static final int PLAYER_WIDTH = SQUARE_SIZE;
-    private static final int PLAYER_HEIGHT = SQUARE_SIZE;
+    private static final int PLAYER_WIDTH = 24;
+    private static final int PLAYER_HEIGHT = 36;
     private static final int STUN_DURATION = 3;
 
 
