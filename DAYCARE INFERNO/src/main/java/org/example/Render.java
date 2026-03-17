@@ -116,7 +116,7 @@ public class Render extends JFrame {
      * @param y y-coordinate of the enemy
      */
     public void drawEnemy(Graphics2D g, int x, int y){
-        g.drawImage(enemyFront,x,y,12,12,null);
+        g.drawImage(enemyFront,x,y,24,24,null);
     }
 
     /**
@@ -131,9 +131,9 @@ public class Render extends JFrame {
     public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
         if(i<3){
             if(reward == Reward.RewardType.KID){
-                g.drawImage(children.get(i),x,y,12,12,null);
+                g.drawImage(children.get(i),x,y,24,24,null);
             }else if(reward == Reward.RewardType.BELONGING){
-                g.drawImage(belonging.get(i),x,y,12,12,null);
+                g.drawImage(belonging.get(i),x,y,24,24,null);
             } 
         }
         

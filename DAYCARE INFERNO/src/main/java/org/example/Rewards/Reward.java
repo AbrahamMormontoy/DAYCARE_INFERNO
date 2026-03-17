@@ -41,7 +41,7 @@ public class Reward {
      * @return rectangle representing the bounds of the reward
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, size, size);
+        return new Rectangle(x, y, 24, 24); // For now, rewards are 24x24, can adjust later if needed
     }
 
     /**
