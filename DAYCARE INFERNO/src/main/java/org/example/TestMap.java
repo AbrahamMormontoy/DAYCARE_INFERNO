@@ -9,24 +9,48 @@ public class TestMap {
         JFrame frame = new JFrame("DAYCARE INFERNO");
         GameStateSelector gameState = new GameStateSelector();
 
-        startGame(frame, gameState);
+        showStartScreen(frame, gameState);
+    }
+
+    public static void showStartScreen(JFrame frame, GameStateSelector gameState) {
+        SwingUtilities.invokeLater(() -> {
+            frame.getContentPane().removeAll();
+            StartScreen startScreen = new StartScreen(gameState, frame, () -> startGame(frame, gameState));
+            frame.add(startScreen);
+            frame.pack();
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setResizable(false);
+            frame.setVisible(true);
+            frame.revalidate();
+            frame.repaint();
+        });
     }
 
     public static void startGame(JFrame frame, GameStateSelector gameState) {
-        frame.getContentPane().removeAll();
-
-        Map panel = new Map(gameState);
-        frame.add(panel);
-        frame.pack();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-        frame.setVisible(true);
-        panel.requestFocusInWindow();
-
         gameState.setCurrentGameStateRunning();
-        panel.StartGame();
+
+        SwingUtilities.invokeLater(() -> {
+            frame.getContentPane().removeAll();
+            Map panel = new Map(gameState);
+            frame.add(panel);
+            frame.pack();
+            frame.setResizable(false);
+            frame.setVisible(true);
+            panel.requestFocusInWindow();
+            frame.revalidate();
+            frame.repaint();
+
+            panel.StartGame();
+        });
 
         new Thread(() -> {
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+
             while (true) {
                 GameStateSelector.GameStates state = gameState.getCurrentGameState();
 
@@ -39,7 +63,9 @@ public class TestMap {
 
                     SwingUtilities.invokeLater(() -> {
                         frame.getContentPane().removeAll();
-                        MenuScreen menuScreen = new MenuScreen(menuMode, gameState, frame, () -> startGame(frame, gameState));
+                        MenuScreen menuScreen = new MenuScreen(menuMode, gameState, frame,
+                                () -> startGame(frame, gameState),
+                                () -> showStartScreen(frame, gameState));
                         frame.add(menuScreen);
                         frame.revalidate();
                         frame.repaint();

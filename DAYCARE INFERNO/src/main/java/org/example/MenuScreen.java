@@ -14,7 +14,7 @@ public class MenuScreen extends JPanel {
 
     private Image backgroundImage;
 
-    public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay) {
+    public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay, Runnable onMenu) {
         setLayout(null);
         setPreferredSize(new Dimension(768, 768));
 
@@ -64,7 +64,7 @@ public class MenuScreen extends JPanel {
         quitButton.setIcon(new ImageIcon(quitIcon.getImage().getScaledInstance(quitW, quitH, Image.SCALE_SMOOTH)));
 
         replayButton.addActionListener(e -> onReplay.run());
-        menuButton.addActionListener(e -> gameState.setCurrentGameStateMainMenu());
+        menuButton.addActionListener(e -> onMenu.run());
         quitButton.addActionListener(e -> parentFrame.dispose());
 
         add(replayButton);
