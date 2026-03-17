@@ -18,8 +18,8 @@ public class Enemy extends MovingEntity {
     private int lastDx = 0;
     private int lastDy = 0;
 
-    public Enemy(int x, int y, int speed, int size) {
-        super(x, y, size);
+    public Enemy(int x, int y, int speed, int width, int height) {
+        super(x, y, width, height);
         this.speed = speed;
     }
 
@@ -111,7 +111,7 @@ public class Enemy extends MovingEntity {
      * Checks whether the enemy would collide with a wall at the given position.
      */
     private boolean collides(int nextX, int nextY, List<Rectangle> walls) {
-        Rectangle nextBounds = new Rectangle(nextX, nextY, size, size);
+        Rectangle nextBounds = new Rectangle(nextX, nextY, width, height);
 
         for (Rectangle wall : walls) {
             if (wall.intersects(nextBounds)) {
@@ -132,7 +132,7 @@ public class Enemy extends MovingEntity {
      * Checks whether the enemy has caught the player.
      */
     public boolean caughtPlayer(Player player) {
-        Rectangle enemyBounds = new Rectangle(x, y, size, size);
+        Rectangle enemyBounds = new Rectangle(x, y, width, height);
         return enemyBounds.intersects(player.getBounds());
     }
 

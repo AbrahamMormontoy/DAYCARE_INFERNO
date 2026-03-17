@@ -16,8 +16,11 @@ public abstract class MovingEntity {
     /** The y-coordinate of the entity's position on the map */
     protected int y;
 
-    /** The size of the entity */
-    protected int size;
+    /** The width of the entity */
+    protected int width;
+
+    /** The height of the entity */
+    protected int height;
 
     /**
      * Constructs a moving entity at the specified position.
@@ -25,10 +28,11 @@ public abstract class MovingEntity {
      * @param y the initial y-coordinate of the entity
      * @param size the size of the entity
      */
-    public MovingEntity(int x, int y, int size) {
+    public MovingEntity(int x, int y, int width, int height) {
         this.x = x;
         this.y = y;
-        this.size = size;
+        this.width = width;
+        this.height = height;
     }
 
     /**
@@ -50,12 +54,20 @@ public abstract class MovingEntity {
     }
 
     /**
-     * Returns the size of the entity.
+     * Returns the width of the entity.
      *
-     * @return the size
+     * @return the width
      */
-    public int getSize() {
-        return size;
+    public int getWidth() {
+        return width;
+    }
+
+    /**
+     * Returns the height of the entity.
+     * @return the height
+     */
+    public int getHeight() {
+        return height;
     }
 
     /**
