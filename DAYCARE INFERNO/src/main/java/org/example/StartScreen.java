@@ -7,7 +7,7 @@ import java.awt.*;
 
 public class StartScreen extends JPanel {
 
-    private final Image backgroundImage;
+    private Image backgroundImage;
 
     public StartScreen(GameStateSelector gameState, JFrame parentFrame, Runnable onPlay) {
         setLayout(null);
@@ -16,14 +16,14 @@ public class StartScreen extends JPanel {
         backgroundImage = new ImageIcon("assets/StartScreen.jpeg").getImage();
 
         ImageIcon playIcon = new ImageIcon("assets/PlayButton.png");
-        ImageIcon menuIcon = new ImageIcon("assets/MenuButton.png");
+        ImageIcon howToPlayIcon = new ImageIcon("assets/HowToPlay.png");
         ImageIcon quitIcon = new ImageIcon("assets/QuitButton.png");
 
         JButton playButton = new JButton(playIcon);
-        JButton menuButton = new JButton(menuIcon);
+        JButton howToPlayButton = new JButton(howToPlayIcon);
         JButton quitButton = new JButton(quitIcon);
 
-        for (JButton btn : new JButton[]{playButton, menuButton, quitButton}) {
+        for (JButton btn : new JButton[]{playButton, howToPlayButton, quitButton}) {
             btn.setBorderPainted(false);
             btn.setContentAreaFilled(false);
             btn.setFocusPainted(false);
@@ -35,33 +35,34 @@ public class StartScreen extends JPanel {
 
         int playW = playIcon.getIconWidth() * 3;
         int playH = playIcon.getIconHeight() * 3;
-        int menuW = menuIcon.getIconWidth() * 3;
-        int menuH = menuIcon.getIconHeight() * 3;
         int quitW = quitIcon.getIconWidth() * 3;
         int quitH = quitIcon.getIconHeight() * 3;
 
-        int totalButtonWidth = playW + menuW + quitW;
+        int howToPlayH = playH;
+        int howToPlayW = (howToPlayH * howToPlayIcon.getIconWidth()) / howToPlayIcon.getIconHeight();
+
+        int totalButtonWidth = playW + howToPlayW + quitW;
         int gap = (panelWidth - totalButtonWidth) / 4;
 
         int playX = gap;
-        int menuX = playX + playW + gap;
-        int quitX = menuX + menuW + gap;
+        int howToPlayX = playX + playW + gap;
+        int quitX = howToPlayX + howToPlayW + gap;
         int buttonY = panelHeight - playH - 40;
 
         playButton.setBounds(playX, buttonY, playW, playH);
-        menuButton.setBounds(menuX, buttonY, menuW, menuH);
+        howToPlayButton.setBounds(howToPlayX, buttonY, howToPlayW, howToPlayH);
         quitButton.setBounds(quitX, buttonY, quitW, quitH);
 
         playButton.setIcon(new ImageIcon(playIcon.getImage().getScaledInstance(playW, playH, Image.SCALE_SMOOTH)));
-        menuButton.setIcon(new ImageIcon(menuIcon.getImage().getScaledInstance(menuW, menuH, Image.SCALE_SMOOTH)));
+        howToPlayButton.setIcon(new ImageIcon(howToPlayIcon.getImage().getScaledInstance(howToPlayW, howToPlayH, Image.SCALE_SMOOTH)));
         quitButton.setIcon(new ImageIcon(quitIcon.getImage().getScaledInstance(quitW, quitH, Image.SCALE_SMOOTH)));
 
         playButton.addActionListener(e -> onPlay.run());
-        menuButton.addActionListener(e -> {}); // placeholder
+        howToPlayButton.addActionListener(e -> {}); // placeholder
         quitButton.addActionListener(e -> parentFrame.dispose());
 
         add(playButton);
-        add(menuButton);
+        add(howToPlayButton);
         add(quitButton);
     }
 
