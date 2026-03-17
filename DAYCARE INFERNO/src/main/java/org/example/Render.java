@@ -8,6 +8,10 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
+import java.util.ArrayList;
+
+import org.example.Rewards.Reward;
+
 public class Render extends JFrame {
     private BufferedImage playerFront;
     private BufferedImage playerBack;
@@ -19,6 +23,8 @@ public class Render extends JFrame {
     private BufferedImage enemyLeft;
     private BufferedImage enemyRight;
 
+    private ArrayList<BufferedImage> children = new ArrayList<>();
+
     public Render(){
         loadSprites();
     }
@@ -27,6 +33,10 @@ public class Render extends JFrame {
         playerFront = loadImg("assets/DWFront.png");
 
         enemyFront = loadImg("assets/FireFront.png");
+
+        for(int i = 0; i < 3; i++){
+            children.add(loadImg("assets/Child" + (i+1) + ".png"));
+        }
     }
 
     public BufferedImage loadImg(String s){
@@ -45,6 +55,13 @@ public class Render extends JFrame {
 
     public void drawEnemy(Graphics2D g, int x, int y){
         g.drawImage(enemyFront,x,y,12,12,null);
+    }
+
+    public void drawReward(Graphics2D g, int x, int y, Reward.RewardType reward, int i){
+        if(reward == Reward.RewardType.KID){
+            g.drawImage(children.get(i),x,y,12,12,null);
+        }
+
     }
 
 }
