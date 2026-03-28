@@ -95,9 +95,9 @@ public class Map extends JPanel {
      */
     private void initializeEnemies() {
         enemies.add(new Enemy(SQUARE_SIZE * 10, SQUARE_SIZE * 10, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
-        enemies.add(new Enemy(SQUARE_SIZE * 20, SQUARE_SIZE * 15, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 18, SQUARE_SIZE * 15, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
         enemies.add(new Enemy(SQUARE_SIZE * 30, SQUARE_SIZE * 8, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
-        enemies.add(new Enemy(SQUARE_SIZE * 40, SQUARE_SIZE * 20, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
+        enemies.add(new Enemy(SQUARE_SIZE * 45, SQUARE_SIZE * 20, STEP / 4, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
     }
 
     /**
