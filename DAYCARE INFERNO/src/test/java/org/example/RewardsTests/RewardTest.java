@@ -52,7 +52,7 @@ public class RewardTest {
     }
 
     /**
-     * Test the draw method for collected rewards. Create a BufferedImage with the reward size, get the graphics object, set the two rewards to collected true and make sure they dont throw a error
+     * Test the draw method for collected rewards. Create a BufferedImage with the reward size, get the graphics object, set the rewards to true and check for an error
      */
     @Test
     public void drawTestErrorCollected() {
