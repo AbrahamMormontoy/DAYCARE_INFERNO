@@ -1,62 +1,63 @@
 package org.example;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.awt.Rectangle;
-import org.example.Debris;
-import org.example.Rewards.Reward;
-import org.example.Rewards.RewardManager;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ *  Implement Test cases for the Debris class.
+ * This will include testing the checkCollision method, the getBounds method, and the setHit and isHit methods.
+ */
 public class DebrisTest {
-    private static final int PANEL_SIZE = 768;
-    private static final int GRID_SIZE = 64;
-    private static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
+    private static final int SIZE = 24;
 
-    private RewardManager rewardManager;
-    private EnemyManager enemyManager;
-    private ArrayList<Rectangle> walls;
-    private ArrayList<Debris> debrisList;
+    private Debris debris;
 
+    /**
+     * Set up the test cases by making a debris object before the tests
+     */
     @BeforeEach
     public void setUp() {
-        
+        debris = new Debris(10, 20, SIZE);
     }
 
     /**
-     * Test getDebris method and make sure it returns the number of debris and its not null.
+     * Test checkCollision method and make sure it returns the correct collision state.
      */
     @Test
-    public void getDebrisTest() {
-        ArrayList<Debris> debris = enemyManager.getDebris();
-        assertNotNull(debris);
-        assertEquals(10, debris.size());
+    public void checkCollisionTest() {
+        Player player = new Player(10, 20, SIZE, SIZE);
+        assertTrue(debris.checkCollision(player));    
+
+        Player player2 = new Player(20, 40, SIZE, SIZE);
+        assertFalse(debris.checkCollision(player2));
     }
 
     /**
-     * Test randomX method making sure it spawns in the panel.
+     * Test the getBounds method using rectangles with the same coordinates and size as the debris
      */
     @Test
-    public void randomXTest() {
-        for (int i = 0; i < 100; i++) {
-            int x = rewardManager.randomX();
-            assertTrue(x >= 0 && x <= PANEL_SIZE);
-        }
+    public void getBoundsTest() {
+        Rectangle expectedBounds = new Rectangle(10, 20, SIZE, SIZE);
+        assertEquals(expectedBounds, debris.getBounds());
     }
 
     /**
-     * Test randomY method making sure it spawns in the panel.
+     * Test the setHit and isHit methods to check if is being set correctly.
      */
     @Test
-    public void randomYTest() {
-        for (int i = 0; i < 100; i++) {
-            int y = rewardManager.randomY();
-            assertTrue(y >= 0 && y <= PANEL_SIZE);
-        }
+    public void hitStateTest() {
+        /**True */
+        debris.setHit(true);
+        assertTrue(debris.isHit());
+
+        /**False */
+        debris.setHit(false);
+        assertFalse(debris.isHit());
     }
 }
