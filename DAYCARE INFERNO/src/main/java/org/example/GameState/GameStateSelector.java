@@ -78,12 +78,4 @@ public class GameStateSelector {
     public void setCurrentGameStateMainMenu() {
         this.currentGameState = GameStates.MainMenu;
     }
-
-    /**
-     * Sets current game state to how to play     
-    */
-    public void setCurrentGameStateHowToPlay() {
-        this.currentGameState = GameStates.HowToPlay;
-    }
-     
 }
