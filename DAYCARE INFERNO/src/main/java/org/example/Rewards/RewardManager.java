@@ -47,7 +47,7 @@ public class RewardManager {
      * @param mapWidth given by the map class to set the width boundaries
      * @param mapHeight given by the map class to set the height boundaries
      */
-    public void spawnChildren(int mapWidth, int mapHeight) {
+    private void spawnChildren(int mapWidth, int mapHeight) {
         for (int i = 0; i < amountOfChildren; i++) {
             int x = randomX();
             int y = randomY();
@@ -146,13 +146,13 @@ public class RewardManager {
     }
 
     /** @return the x-coordinate of a random position within the map boundaries and the cell size */
-    public int randomX() {
+    private int randomX() {
         int cells = mapWidth / cellSize;
         return  random.nextInt(cells) * cellSize;
     }
 
     /** @return the y-coordinate of a random position within the map boundaries and the cell size */
-    public int randomY() {
+    private int randomY() {
         int cells = mapHeight / cellSize;
         return  random.nextInt(cells) * cellSize;
     }
