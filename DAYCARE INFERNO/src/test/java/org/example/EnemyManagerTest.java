@@ -85,9 +85,9 @@ public class EnemyManagerTest {
      */
     @Test
     public void randomXTest() {
-        for (int i = 0; i < 100; i++) {
-            int x = enemyManager.randomX();
-            assertTrue(x >= 0 && x <= PANEL_SIZE);
+         for (Debris debris : enemyManager.getDebris()) {
+            assertTrue(debris.getX() >= 0 && debris.getX() <= PANEL_SIZE);
+            assertEquals(0, debris.getX() % (SQUARE_SIZE * 2));
         }
     }
 
@@ -96,9 +96,9 @@ public class EnemyManagerTest {
      */
     @Test
     public void randomYTest() {
-        for (int i = 0; i < 100; i++) {
-            int y = enemyManager.randomY();
-            assertTrue(y >= 0 && y <= PANEL_SIZE);
+        for (Debris debris : enemyManager.getDebris()) {
+            assertTrue(debris.getY() >= 0 && debris.getY() <= PANEL_SIZE);
+            assertEquals(0, debris.getY() % (SQUARE_SIZE * 2));
         }
     }
 }

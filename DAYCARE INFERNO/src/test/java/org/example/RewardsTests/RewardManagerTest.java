@@ -73,12 +73,60 @@ public class RewardManagerTest {
         }
     }
 
+    /**
+     * Test the spawnBelonging method to ensure belongings are spawned correctly and they spawn in the panel. Also make sure they have the BELONGING type.
+     */
     @Test
     public void spawnBelongingTest() {
+        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+
+        ArrayList<Reward> rewards = rewardManager.getRewards();
+
+        for (Reward reward : rewards) {
+            if (reward.getType() == Reward.RewardType.BELONGING) {
+                assertTrue(reward.getX() >= 0 && reward.getX() <= PANEL_SIZE);
+                assertTrue(reward.getY() >= 0 && reward.getY() <= PANEL_SIZE);
+            }
+        }
     }
 
+    /**
+     * Test the belongingInterval method to ensure belongings spawn and despawn correctly based on the interval and duration.
+     * @throws InterruptedException
+     */
     @Test
-    public void belongingIntervalTest() {
+    public void belongingIntervalTest() throws InterruptedException {
+        /**  Make interval checks fast and deterministic */
+        setField(rewardManager, "belongingSpawnInterval", 50L);
+        setField(rewardManager, "belongingDuration", 30L);
+
+        /** Force belonging spawn on next check */
+        setField(rewardManager, "lastSpawnTime", System.currentTimeMillis() - 1000L);
+        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+
+        int belongingCountDuring = 0;
+        for (Reward reward : rewardManager.getRewards()) {
+            if (reward.getType() == Reward.RewardType.BELONGING) {
+                belongingCountDuring++;
+            }
+        }
+
+        assertEquals(1, belongingCountDuring);
+        assertEquals(11, rewardManager.getRewards().size());
+
+        /**  Wait enough for belonging to expire, but not enough for a new spawn */
+        Thread.sleep(40);
+        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+
+        int belongingCountAfter = 0;
+        for (Reward r : rewardManager.getRewards()) {
+            if (r.getType() == Reward.RewardType.BELONGING) {
+                belongingCountAfter++;
+            }
+        }
+        
+        assertEquals(0, belongingCountAfter);
+        assertEquals(10, rewardManager.getRewards().size());
     }
 
     /**
@@ -96,9 +144,9 @@ public class RewardManagerTest {
      */
     @Test
     public void randomXTest() {
-        for (int i = 0; i < 100; i++) {
-            int x = rewardManager.randomX();
-            assertTrue(x >= 0 && x <= PANEL_SIZE);
+        for (Reward reward : rewardManager.getRewards()) {
+            assertTrue(reward.getX() >= 0 && reward.getX() <= PANEL_SIZE);
+            assertEquals(0, reward.getX() % (SQUARE_SIZE * 2));
         }
     }
 
@@ -107,10 +155,28 @@ public class RewardManagerTest {
      */
     @Test
     public void randomYTest() {
-        for (int i = 0; i < 100; i++) {
-            int y = rewardManager.randomY();
-            assertTrue(y >= 0 && y <= PANEL_SIZE);
+        for (Reward reward : rewardManager.getRewards()) {
+            assertTrue(reward.getY() >= 0 && reward.getY() <= PANEL_SIZE);
+            assertEquals(0, reward.getY() % (SQUARE_SIZE * 2));
         }
     }
 
+    /**
+     * Utility method to override private fields using reflection.
+     * This allows injecting test dependencies without modifying production code.
+     *
+     * @param target    The object whose field is to be set
+     * @param fieldName The name of the private field
+     * @param value     The value to inject into the field
+     */
+    private void setField(Object object, String string, Object value) {
+        try {
+            var field = object.getClass().getDeclaredField(string);
+            field.setAccessible(true);
+            field.set(object, value);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
+     

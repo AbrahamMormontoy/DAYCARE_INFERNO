@@ -42,7 +42,7 @@ public class EnemyManager {
      * @param mapWidth given by the map class to set the width boundaries
      * @param mapHeight given by the map class to set the height boundaries
      */
-    public void spawnDebris(int mapWidth, int mapHeight) {
+    private void spawnDebris(int mapWidth, int mapHeight) {
         for (int i = 0; i < amountOfDebris; i++) {
             int x = randomX();
             int y = randomY();
@@ -95,13 +95,13 @@ public class EnemyManager {
     }
 
     /** @return the x-coordinate of a random position within the map boundaries and the cell size */
-    public int randomX() {
+    private int randomX() {
         int cells = mapWidth / cellSize;
         return  random.nextInt(cells) * cellSize;
     }
 
     /** @return the y-coordinate of a random position within the map boundaries and the cell size */
-    public int randomY() {
+    private int randomY() {
         int cells = mapHeight / cellSize;
         return  random.nextInt(cells) * cellSize;
     }
