@@ -30,7 +30,7 @@ public class RewardManagerTest {
      * Set up the test cases by making a reward manager object before the tests, also create empty lists for walls and debris.
      */
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         walls = new ArrayList<>();
         debrisList = new ArrayList<>();
 
@@ -41,7 +41,7 @@ public class RewardManagerTest {
     * Test the spawnChildren method to ensure children are spawned correctly.
     */
     @Test 
-    public void spawnChildrenTest() {
+    void spawnChildrenTest() {
         assertEquals(10, rewardManager.getRewards().size());
 
         walls.add(new Rectangle(0, 0, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
@@ -77,7 +77,7 @@ public class RewardManagerTest {
      * Test the spawnBelonging method to ensure belongings are spawned correctly and they spawn in the panel. Also make sure they have the BELONGING type.
      */
     @Test
-    public void spawnBelongingTest() {
+    void spawnBelongingTest() {
         rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
 
         ArrayList<Reward> rewards = rewardManager.getRewards();
@@ -95,7 +95,7 @@ public class RewardManagerTest {
      * @throws InterruptedException
      */
     @Test
-    public void belongingIntervalTest() throws InterruptedException {
+    void belongingIntervalTest() throws InterruptedException {
         /**  Make interval checks fast and deterministic */
         setField(rewardManager, "belongingSpawnInterval", 50L);
         setField(rewardManager, "belongingDuration", 30L);
@@ -133,7 +133,7 @@ public class RewardManagerTest {
      * Test getRewards method and make sure it returns the number of children and its not null.
      */
     @Test
-    public void getRewardsTest() {
+    void getRewardsTest() {
         ArrayList<Reward> rewards = rewardManager.getRewards();
         assertNotNull(rewards);
         assertEquals(10, rewards.size());
@@ -143,7 +143,7 @@ public class RewardManagerTest {
      * Test randomX method making sure it spawns in the panel.
      */
     @Test
-    public void randomXTest() {
+    void randomXTest() {
         for (Reward reward : rewardManager.getRewards()) {
             assertTrue(reward.getX() >= 0 && reward.getX() <= PANEL_SIZE);
             assertEquals(0, reward.getX() % (SQUARE_SIZE * 2));
@@ -154,7 +154,7 @@ public class RewardManagerTest {
      * Test randomY method making sure it spawns in the panel.
      */
     @Test
-    public void randomYTest() {
+    void randomYTest() {
         for (Reward reward : rewardManager.getRewards()) {
             assertTrue(reward.getY() >= 0 && reward.getY() <= PANEL_SIZE);
             assertEquals(0, reward.getY() % (SQUARE_SIZE * 2));

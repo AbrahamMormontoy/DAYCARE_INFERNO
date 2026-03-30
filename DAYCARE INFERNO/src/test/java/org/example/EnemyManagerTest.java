@@ -29,7 +29,7 @@ public class EnemyManagerTest {
      * Set up the test cases by making a EnemyManager object before the tests, also create empty lists for walls and rewards.
      */
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         walls = new ArrayList<>();
         rewardList = new ArrayList<>();
 
@@ -40,7 +40,7 @@ public class EnemyManagerTest {
     * Test the spawnDebris method to ensure debris is spawned correctly.     
     * */
     @Test
-    public void spawnDebrisTest() {
+    void spawnDebrisTest() {
         assertEquals(10, enemyManager.getDebris().size());
 
         walls.add(new Rectangle(0, 0, SQUARE_SIZE * 2, SQUARE_SIZE * 2));
@@ -74,7 +74,7 @@ public class EnemyManagerTest {
      * Test getDebris method and make sure it returns the number of debris and its not null.
      */
     @Test
-    public void getDebrisTest() {
+    void getDebrisTest() {
         ArrayList<Debris> debris = enemyManager.getDebris();
         assertNotNull(debris);
         assertEquals(10, debris.size());
@@ -84,7 +84,7 @@ public class EnemyManagerTest {
      * Test randomX method making sure it spawns in the panel.
      */
     @Test
-    public void randomXTest() {
+    void randomXTest() {
          for (Debris debris : enemyManager.getDebris()) {
             assertTrue(debris.getX() >= 0 && debris.getX() <= PANEL_SIZE);
             assertEquals(0, debris.getX() % (SQUARE_SIZE * 2));
@@ -95,7 +95,7 @@ public class EnemyManagerTest {
      * Test randomY method making sure it spawns in the panel.
      */
     @Test
-    public void randomYTest() {
+    void randomYTest() {
         for (Debris debris : enemyManager.getDebris()) {
             assertTrue(debris.getY() >= 0 && debris.getY() <= PANEL_SIZE);
             assertEquals(0, debris.getY() % (SQUARE_SIZE * 2));

@@ -12,7 +12,7 @@ public class GameStateSelectorTest {
      * Set up the test cases by making a game state selector object before the tests.
      */
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         gameStateSelector = new GameStateSelector();
     }
 
@@ -20,7 +20,7 @@ public class GameStateSelectorTest {
      * Test getCurrentGameState method to ensure it returns the correct initial state of the game.
      */
     @Test
-    public void getCurrentGameStateTest() {
+    void getCurrentGameStateTest() {
         GameStateSelector.GameStates currentState = gameStateSelector.getCurrentGameState();
         assertNotNull(currentState);
         assertEquals(GameStateSelector.GameStates.MainMenu, currentState);
@@ -30,7 +30,7 @@ public class GameStateSelectorTest {
      * Test all possible game states to check if setCurrentGameState set them correctly.
      */
     @Test
-    public void setCurrentGameStateTest() {
+    void setCurrentGameStateTest() {
         gameStateSelector.setCurrentGameState(GameStateSelector.GameStates.MainMenu);
         assertEquals(GameStateSelector.GameStates.MainMenu, gameStateSelector.getCurrentGameState());
 
@@ -54,7 +54,7 @@ public class GameStateSelectorTest {
      * Test setCurrentGameStatePaused method to check it sets the game state to paused.
      */
     @Test
-    public void setCurrentGameStatePausedTest() {
+    void setCurrentGameStatePausedTest() {
         gameStateSelector.setCurrentGameStatePaused();
         assertEquals(GameStateSelector.GameStates.GamePaused, gameStateSelector.getCurrentGameState());
     }
@@ -63,7 +63,7 @@ public class GameStateSelectorTest {
      * Test setCurrentGameStateRunning method to check it sets the game state to running.
      */
     @Test
-    public void setCurrentGameStateRunningTest() {
+    void setCurrentGameStateRunningTest() {
         gameStateSelector.setCurrentGameStateRunning();
         assertEquals(GameStateSelector.GameStates.GameRunning, gameStateSelector.getCurrentGameState());
     }
@@ -72,7 +72,7 @@ public class GameStateSelectorTest {
      * Test setCurrentGameStateGameOver method to check it sets the game state to game over.
      */
     @Test
-    public void setCurrentGameStateGameOverTest() {
+    void setCurrentGameStateGameOverTest() {
         gameStateSelector.setCurrentGameStateGameOver();
         assertEquals(GameStateSelector.GameStates.GameOver, gameStateSelector.getCurrentGameState());
     }
@@ -81,7 +81,7 @@ public class GameStateSelectorTest {
      * Test setCurrentGameStateGameWon method to check it sets the game state to game won.
      */
     @Test
-    public void setCurrentGameStateGameWonTest() {
+    void setCurrentGameStateGameWonTest() {
         gameStateSelector.setCurrentGameStateGameWon();
         assertEquals(GameStateSelector.GameStates.GameWon, gameStateSelector.getCurrentGameState());
     }
@@ -90,7 +90,7 @@ public class GameStateSelectorTest {
      * Test setCurrentGameStateMainMenu method to check it sets the game state to main menu.
      */
     @Test
-    public void setCurrentGameStateMainMenuTest() {
+    void setCurrentGameStateMainMenuTest() {
         gameStateSelector.setCurrentGameStateMainMenu();
         assertEquals(GameStateSelector.GameStates.MainMenu, gameStateSelector.getCurrentGameState());
     }
