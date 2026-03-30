@@ -22,7 +22,7 @@ public class DebrisTest {
      * Set up the test cases by making a debris object before the tests
      */
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         debris = new Debris(10, 20, SIZE);
     }
 
@@ -30,7 +30,7 @@ public class DebrisTest {
      * Test checkCollision method and make sure it returns the correct collision state.
      */
     @Test
-    public void checkCollisionTest() {
+    void checkCollisionTest() {
         Player player = new Player(10, 20, SIZE, SIZE);
         assertTrue(debris.checkCollision(player));    
 
@@ -42,7 +42,7 @@ public class DebrisTest {
      * Test the getBounds method using rectangles with the same coordinates and size as the debris
      */
     @Test
-    public void getBoundsTest() {
+    void getBoundsTest() {
         Rectangle expectedBounds = new Rectangle(10, 20, SIZE, SIZE);
         assertEquals(expectedBounds, debris.getBounds());
     }
@@ -51,7 +51,7 @@ public class DebrisTest {
      * Test the setHit and isHit methods to check if is being set correctly.
      */
     @Test
-    public void hitStateTest() {
+    void hitStateTest() {
         /**True */
         debris.setHit(true);
         assertTrue(debris.isHit());
