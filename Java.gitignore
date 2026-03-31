@@ -26,3 +26,4 @@ replay_pid*
 # config directory for IntelliJ and MacOS
 .idea/
 .DS_Store
+.vscode/
