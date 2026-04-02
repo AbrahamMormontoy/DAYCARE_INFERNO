@@ -1,15 +1,29 @@
 package org.example.GameScreens;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.AlphaComposite;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.util.ArrayList;
 
-import org.example.*;
-import org.example.GameState.ScoreSystem;
+import javax.swing.JPanel;
+
+import org.example.Debris;
+import org.example.Enemy;
+import org.example.EnemyManager;
 import org.example.GameState.GameStateSelector;
+import org.example.GameState.ScoreSystem;
 import org.example.GameState.Timer;
+import org.example.MovingEntityDirection;
+import org.example.Player;
+import org.example.Render;
 import org.example.Rewards.Reward;
 import org.example.Rewards.RewardManager;
+import org.example.RoomData;
+import org.example.keyboardHandler;
 
 public class Map extends JPanel {
 
@@ -25,6 +39,7 @@ public class Map extends JPanel {
     private RoomData roomData;
     private EnemyManager enemyManager;
     private Player player;
+    private MovingEntityDirection direction = new MovingEntityDirection();
     private RewardManager rewardManager;
     private GameStateSelector gameState;
     private ScoreSystem scoreSystem;
@@ -161,12 +176,12 @@ public class Map extends JPanel {
         // Draw enemies
         //g2d.setColor(Color.RED);
         for (Enemy enemy : enemies) {
-            r.drawEnemy(g2d,enemy.getX(),enemy.getY());
+            r.drawEnemy(g2d, enemy);
             //g2d.fillRect(enemy.getX(), enemy.getY(), enemy.getSize(), enemy.getSize());
         }
 
         // Draw player
-        r.drawPlayer(g2d, player.getX(), player.getY());
+        r.drawPlayer(g2d, player.getX(), player.getY(), direction.getDirection());
         //g2d.setColor(Color.BLUE);
         //g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
@@ -247,6 +262,10 @@ public class Map extends JPanel {
         if (stunned && gameTimer.elapsedActiveSeconds() >= stunTime) {
             stunned = false;
         }
+    }
+    
+    public void updateDirection(MovingEntityDirection.Direction d){
+        direction.setDirection(d);
     }
 
     /**

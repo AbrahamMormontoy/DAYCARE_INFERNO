@@ -1,8 +1,9 @@
 package org.example;
-import org.example.GameScreens.Map;
-
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+
+import org.example.GameScreens.Map;
+import org.example.MovingEntityDirection.Direction;
 
 
 /**
@@ -34,18 +35,22 @@ public class keyboardHandler extends KeyAdapter  {
                 break;
             case KeyEvent.VK_UP:
             case KeyEvent.VK_W:
+                map.updateDirection(Direction.Up);
                 map.movePlayer(0, -step);
                 break;
             case KeyEvent.VK_DOWN:
             case KeyEvent.VK_S:
+                map.updateDirection(Direction.Down);
                 map.movePlayer(0, step);
                 break;
             case KeyEvent.VK_LEFT:
             case KeyEvent.VK_A:
+                map.updateDirection(Direction.Left);
                 map.movePlayer(-step, 0);
                 break;
             case KeyEvent.VK_RIGHT:
             case KeyEvent.VK_D:
+                map.updateDirection(Direction.Right);
                 map.movePlayer(step, 0);
                 break;
             default:
