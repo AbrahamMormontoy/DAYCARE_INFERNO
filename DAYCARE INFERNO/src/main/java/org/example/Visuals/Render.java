@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Visuals;
 
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -10,7 +10,8 @@ import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
-import org.example.MovingEntityDirection.Direction;
+import org.example.Entities.Enemy;
+import org.example.Entities.MovingEntityDirection.Direction;
 import org.example.Rewards.Reward;
 
 /**

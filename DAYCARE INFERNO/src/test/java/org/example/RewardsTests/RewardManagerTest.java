@@ -2,7 +2,7 @@ package org.example.RewardsTests;
 
 import java.util.ArrayList;
 
-import org.example.Debris;
+import org.example.Punishments.Debris;
 import org.example.Rewards.*;
 
 import static org.junit.jupiter.api.Assertions.*;

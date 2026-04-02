@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Entities;
 
 /**
  * Abstract base class representing any entity that can move on the game map.

@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Punishments;
 import java.util.ArrayList;
 import java.util.Random;
 import java.awt.Rectangle;

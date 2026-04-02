@@ -3,7 +3,7 @@ package org.example.Rewards;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-import org.example.Render;
+import org.example.Visuals.Render;
 
 /**
  * Reward system for the game in the map
