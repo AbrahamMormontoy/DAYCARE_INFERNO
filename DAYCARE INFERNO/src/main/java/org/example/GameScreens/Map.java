@@ -103,6 +103,7 @@ public class Map extends JPanel {
         painter.drawRectangle(g2d, Color.ORANGE, mapParameters.roomData.getExit());
         // Draw scoreboard
         painter.drawRectangle(g2d, Color.BLACK, mapParameters.roomData.getScoreboard_zone());
+
         painter.drawDebris(g2d);
         painter.drawEnemies(r, g2d);
 
