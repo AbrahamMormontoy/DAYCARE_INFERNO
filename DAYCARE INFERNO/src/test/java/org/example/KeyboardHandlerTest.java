@@ -12,6 +12,6 @@ import java.awt.Rectangle;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
-public class KeyBoardHandlerTest {
+public class KeyboardHandlerTest {
     
 }
