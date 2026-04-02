@@ -9,18 +9,18 @@ import org.example.Punishments.Debris;
  */
 public class RewardManager {
     private ArrayList<Reward> rewards;
-    private final Random random;
+    private Random random;
     private long lastSpawnTime;
-    private final long belongingSpawnInterval = 20000;
-    private final long belongingDuration = 10000;
-    private final int amountOfChildren = 10;
+    private long belongingSpawnInterval = 20000;
+    private long belongingDuration = 10000; 
+    private int amountOfChildren = 10;
     private Reward children;
     private Reward belonging;
 
-    private final int mapWidth;
-    private final int mapHeight;
-    private final int cellSize;
-    private final ArrayList<Rectangle> walls;
+    private int mapWidth;
+    private int mapHeight;
+    private int cellSize;
+    private ArrayList<Rectangle> walls;
     private ArrayList<Debris> debrisList;
 
     /**
