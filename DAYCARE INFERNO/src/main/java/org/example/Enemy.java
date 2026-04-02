@@ -32,7 +32,6 @@ public class Enemy extends MovingEntity {
     }
 
     /**
-     * Smart greedy movement with:
      * - wall collision check
      * - avoids reverse direction
      * - random fallback (prevents stuck)
