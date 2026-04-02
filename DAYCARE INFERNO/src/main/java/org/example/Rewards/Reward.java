@@ -1,6 +1,7 @@
 package org.example.Rewards;
 
-import java.awt.*;
+import java.awt.Graphics;
+import java.awt.Rectangle;
 
 import org.example.Render;
 
@@ -36,7 +37,7 @@ public class Reward {
         this.type = type;
         this.collected = false;
         this.size = size; 
-        this.num = (int)(Math.random()*3)+1;
+        this.num = (int)(Math.random()*3);
     }
     /** 
      * Collision bounds for the reward
