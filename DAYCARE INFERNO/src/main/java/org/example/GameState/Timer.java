@@ -21,6 +21,10 @@ public class Timer {
         this.startTime = System.currentTimeMillis();
     }
 
+    /**
+     * Get the elapsed active time in seconds
+     * @return the elapsed active time in seconds
+     */
     public long elapsedActiveSeconds() {
         long now = paused ? pauseStartTime : System.currentTimeMillis();
         long activeMillis = now - startTime - totalPausedTime;
