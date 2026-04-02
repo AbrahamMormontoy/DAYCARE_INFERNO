@@ -109,6 +109,7 @@ public class Render extends JFrame {
      * @param g graphics2d object
      * @param x x-coordinate of the player
      * @param y y-coordinate of the player
+     * @param d direction player is facing
      */
     public void drawPlayer(Graphics2D g, int x, int y, Direction d){
         //will cycle through player directions in the future
@@ -144,10 +145,9 @@ public class Render extends JFrame {
      * @param i number value from 0-2 to choose a png
      */
     public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
-        while(i>2){
-            i= i-3;
+        if(i > 3 || i < 1){
+            return;
         }
-       
             if(reward == Reward.RewardType.KID){
                 g.drawImage(children.get(i),x,y,24,24,null);
             }else if(reward == Reward.RewardType.BELONGING){
