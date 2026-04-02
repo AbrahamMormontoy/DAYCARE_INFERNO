@@ -8,11 +8,11 @@ public class ScoreSystem {
     private int kidsRescued = 0;
     private int belongingCollected = 0;
     private int debrisHit = 0;
-    private GameStateSelector gameState;
+    private final GameStateSelector gameState;
 
-    private int CHILD_SCORE = 10;
-    private int BELONGING_SCORE = 20;
-    private int childrenInMap = 10;
+    private final int CHILD_SCORE = 10;
+    private final int BELONGING_SCORE = 20;
+    private final int childrenInMap = 10;
 
     /**
      * Constructor for the score system
