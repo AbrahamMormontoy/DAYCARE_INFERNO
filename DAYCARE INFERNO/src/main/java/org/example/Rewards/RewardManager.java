@@ -72,6 +72,7 @@ public class RewardManager {
                 }
             }
 
+            /** Check if the child spawns on debris */
             if (!invalidPosition) {
                 for (Debris debris : debrisList) {
                     if (children.getBounds().intersects(debris.getBounds())) {
@@ -125,12 +126,12 @@ public class RewardManager {
      */
     public void belongingInterval(int mapWidth, int mapHeight) {
         long currentTime = System.currentTimeMillis();
-        
+        /** Belongign spawns time  */
         if (currentTime - lastSpawnTime >= belongingSpawnInterval) {
             spawnBelonging(mapWidth, mapHeight);
             lastSpawnTime = currentTime;
         } 
-
+        /** Belonging remove time */
         if (belonging != null && (currentTime - lastSpawnTime >= belongingDuration)) {
             rewards.remove(belonging);
             belonging = null;

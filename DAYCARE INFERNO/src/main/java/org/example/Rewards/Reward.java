@@ -52,17 +52,13 @@ public class Reward {
      * @param g the graphics object to draw on
      */
     public void draw(Graphics g) {
-        //Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
         if (!collected) {
             if (type == RewardType.KID) {
                 r.drawReward(g, x, y, RewardType.KID, num);
-                //g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
             } else {
                 r.drawReward(g, x, y, RewardType.BELONGING, num);
-                //g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
             }
-            //g.fillRect(x, y, size, size);
         }
     }
 

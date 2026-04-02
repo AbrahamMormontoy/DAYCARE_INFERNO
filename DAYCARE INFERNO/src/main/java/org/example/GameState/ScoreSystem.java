@@ -52,6 +52,11 @@ public class ScoreSystem {
         totalScore = totalScore + BELONGING_SCORE;
     }
 
+    /**
+     * penalty for the player hiting the Debris
+     * Increment the debrisHit to keep record
+     * Decrement the current score by 10 
+     */
     public void penaltyForDebris() {
         debrisHit++;
         totalScore = totalScore - 10;
