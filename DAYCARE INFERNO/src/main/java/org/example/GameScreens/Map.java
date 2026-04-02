@@ -12,16 +12,10 @@ import javax.swing.JPanel;
 
 import org.example.Punishments.Debris;
 import org.example.Entities.Enemy;
-import org.example.Punishments.DebrisManager;
 import org.example.GameState.GameStateSelector;
-import org.example.GameState.ScoreSystem;
-import org.example.GameState.Timer;
 import org.example.Entities.MovingEntityDirection;
-import org.example.Entities.Player;
 import org.example.Visuals.Render;
 import org.example.Rewards.Reward;
-import org.example.Rewards.RewardManager;
-import org.example.Visuals.RoomData;
 import org.example.Entities.keyboardHandler;
 
 public class Map extends JPanel {
@@ -99,18 +93,73 @@ public class Map extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
+        
+        drawRooms(r, g2d);
+        drawWalls(r, g2d);
+        drawRewards(g2d);
 
+        // Draw exit
+        drawRectangle(g2d, Color.ORANGE, mapParameters.roomData.getExit());
+        // Draw scoreboard
+        drawRectangle(g2d, Color.BLACK, mapParameters.roomData.getScoreboard_zone());
+        drawDebris(g2d);
+        drawEnemies(r, g2d);
 
-        // Draw rooms
-        for (Rectangle room : mapParameters.roomData.getRooms()) {
-            for (int x = room.x; x < room.x + room.width; x += SQUARE_SIZE) {
-                for (int y = room.y; y < room.y + room.height; y += SQUARE_SIZE) {
-                    r.drawFloor(g2d, x, y);
-                }
-            }
+        r.drawPlayer(g2d, mapParameters.player.getX(), mapParameters.player.getY(), mapParameters.direction.getDirection());
+
+        drawHUD(g2d);
+
+        if (mapParameters.stunned) {
+            g2d.setColor(Color.BLACK);
+            g2d.setFont(new Font("Sans", Font.BOLD, 30));
+            g2d.drawString("Stunned", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
         }
 
-        // Draw  walls
+        if (mapParameters.paused) {
+            g2d.setColor(Color.BLACK);
+            g2d.setFont(new Font("Sans", Font.BOLD, 30));
+            g2d.drawString("Game Paused", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
+        }
+    }
+
+    private void drawHUD(Graphics2D g2d) {
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(new Font("Sans", Font.BOLD, 20));
+        g2d.drawString("Time: " + mapParameters.gameTimer.getRemainingTime() + "s", 30, 704);
+        g2d.drawString("Score: " + mapParameters.scoreSystem.getTotalScore(), 30, 750);
+        g2d.drawString("Children Rescued: " + mapParameters.scoreSystem.getKidsRescued(), 414, 704);
+        g2d.drawString("Belongings Collected: " + mapParameters.scoreSystem.getBelongingCollected(), 414, 750);
+    }
+
+    private void drawEnemies(Render r, Graphics2D g2d) {
+        for (Enemy enemy : mapParameters.enemies) {
+            r.drawEnemy(g2d, enemy);
+        }
+    }
+
+    private void drawDebris(Graphics2D g2d) {
+        g2d.setColor(Color.GRAY);
+        for (Debris debris : mapParameters.debrisList) {
+            if (!debris.isHit()) {
+                g2d.fill(debris.getBounds());
+            }
+        }
+    }
+
+    private void drawRectangle(Graphics2D g2d, Color orange, Rectangle roomData) {
+        g2d.setColor(orange);
+        g2d.fillRect(roomData.x, roomData.y, roomData.width, roomData.height);
+    }
+
+    private void drawRewards(Graphics2D g2d) {
+        for (Reward reward : mapParameters.rewardManager.getRewards()) {
+            if (!reward.isCollected()) {
+                reward.draw(g2d);
+            }
+        }
+    }
+
+    private void drawWalls(Render r, Graphics2D g2d) {
         for (Rectangle wall : mapParameters.roomData.getWalls()) {
             for (int x = wall.x; x < wall.x + wall.width; x += SQUARE_SIZE) {
                 for (int y = wall.y; y < wall.y + wall.height; y += SQUARE_SIZE) {
@@ -118,57 +167,15 @@ public class Map extends JPanel {
                 }
             }
         }
+    }
 
-        // Draw rewards
-        for (Reward reward : mapParameters.rewardManager.getRewards()) {
-            if (!reward.isCollected()) {
-                reward.draw(g2d);
+    private void drawRooms(Render r, Graphics2D g2d) {
+        for (Rectangle room : mapParameters.roomData.getRooms()) {
+            for (int x = room.x; x < room.x + room.width; x += SQUARE_SIZE) {
+                for (int y = room.y; y < room.y + room.height; y += SQUARE_SIZE) {
+                    r.drawFloor(g2d, x, y);
+                }
             }
-        }
-
-        // Draw exit
-        g2d.setColor(Color.ORANGE);
-        g2d.fillRect(mapParameters.roomData.getExit().x, mapParameters.roomData.getExit().y, mapParameters.roomData.getExit().width, mapParameters.roomData.getExit().height);
-
-        // Draw scoreboard
-        g2d.setColor(Color.BLACK);
-        g2d.fillRect(mapParameters.roomData.getScoreboard_zone().x, mapParameters.roomData.getScoreboard_zone().y, mapParameters.roomData.getScoreboard_zone().width, mapParameters.roomData.getScoreboard_zone().height);
-
-        // Draw debris
-        g2d.setColor(Color.GRAY);
-        for (Debris debris : mapParameters.debrisList) {
-            if (!debris.isHit()) {
-                g2d.fill(debris.getBounds());
-                //debris.draw(g2d);
-            }
-        }
-
-        // Draw enemies
-        for (Enemy enemy : mapParameters.enemies) {
-            r.drawEnemy(g2d, enemy);
-        }
-
-        // Draw player
-        r.drawPlayer(g2d, mapParameters.player.getX(), mapParameters.player.getY(), mapParameters.direction.getDirection());
-
-        // Draw HUD
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Sans", Font.BOLD, 20));
-        g2d.drawString("Time: " + mapParameters.gameTimer.getRemainingTime() + "s", 30, 704);
-        g2d.drawString("Score: " + mapParameters.scoreSystem.getTotalScore(), 30, 750);
-        g2d.drawString("Children Rescued: " + mapParameters.scoreSystem.getKidsRescued(), 414, 704);
-        g2d.drawString("Belongings Collected: " + mapParameters.scoreSystem.getBelongingCollected(), 414, 750);
-
-        if (mapParameters.stunned) {
-            g2d.setColor(Color.BLACK);
-            g2d.setFont(new Font("Sans", Font.BOLD, 30));
-            g2d.drawString("Stunned", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);    
-        }
-
-        if (mapParameters.paused) {
-            g2d.setColor(Color.BLACK);
-            g2d.setFont(new Font("Sans", Font.BOLD, 30));
-            g2d.drawString("Game Paused", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
         }
     }
 
