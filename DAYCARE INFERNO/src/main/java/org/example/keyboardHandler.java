@@ -69,23 +69,4 @@ public class keyboardHandler extends KeyAdapter  {
         // Not used
     }
 
-    /*public void keyboardHandlerGameRunning(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP:
-                map.movePlayer(0, -step);
-                break;
-            case KeyEvent.VK_DOWN:
-                map.movePlayer(0, step);
-                break;
-            case KeyEvent.VK_LEFT:
-                map.movePlayer(-step, 0);
-                break;
-            case KeyEvent.VK_RIGHT:
-                map.movePlayer(step, 0);
-                break;
-            default:
-                break;
-        }
-    }*/
-
 }
