@@ -1,6 +1,5 @@
 package org.example.GameScreens;
 
-import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
