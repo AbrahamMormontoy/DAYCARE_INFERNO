@@ -125,7 +125,6 @@ public class Render extends JFrame {
      * @param d direction player is facing
      */
     public void drawPlayer(Graphics2D g, int x, int y, Direction d){
-        //will cycle through player directions in the future
         if(d == Direction.Up){
             g.drawImage(playerBack,x,y,24,36,null);
         }else if(d == Direction.Left){
@@ -134,6 +133,17 @@ public class Render extends JFrame {
             g.drawImage(playerRight,x,y,24,36,null);
         }else{
             g.drawImage(playerFront,x,y,24,36,null);
+        }
+
+        switch (d){
+            case Direction.Up: g.drawImage(playerBack,x,y,24,36,null);
+            break;
+            case Direction.Left: g.drawImage(playerLeft,x,y,24,36,null);
+            break;
+            case Direction.Right: g.drawImage(playerRight,x,y,24,36,null);
+            break;
+            default: g.drawImage(playerFront,x,y,24,36,null);
+            break;
         }
     }
 
