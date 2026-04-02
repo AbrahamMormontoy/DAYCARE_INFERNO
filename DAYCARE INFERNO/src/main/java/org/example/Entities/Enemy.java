@@ -21,7 +21,7 @@ public class Enemy extends MovingEntity {
         super(x, y, width, height);
         this.speed = speed;
     }
-
+    /** Update Enemy for the map class */
     public void update(Player player, GameStateSelector gameStateSelector, List<Rectangle> walls) {
         chasePlayerSmart(player, walls);
 
