@@ -18,6 +18,7 @@ public class Reward {
 
     private int x;
     private int y;
+    private int num;
     private RewardType type;
     private boolean collected;
     private int size;
@@ -35,6 +36,7 @@ public class Reward {
         this.type = type;
         this.collected = false;
         this.size = size; 
+        this.num = (int)(Math.random()*3)+1;
     }
     /** 
      * Collision bounds for the reward
@@ -53,10 +55,10 @@ public class Reward {
         Render r = new Render();
         if (!collected) {
             if (type == RewardType.KID) {
-                r.drawReward(g, x, y, RewardType.KID, 1);
+                r.drawReward(g, x, y, RewardType.KID, num);
                 //g.setColor(Color.PINK); // FOR NOW, KIDS ARE PINK REPLACE WITH ASSET LATER
             } else {
-                r.drawReward(g, x, y, RewardType.BELONGING, 1);
+                r.drawReward(g, x, y, RewardType.BELONGING, num);
                 //g.setColor(Color.YELLOW); // FOR NOW, BELONGINGS ARE YELLOW REPLACE WITH ASSET LATER
             }
             //g.fillRect(x, y, size, size);
