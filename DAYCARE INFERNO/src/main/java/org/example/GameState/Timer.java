@@ -22,7 +22,7 @@ public class Timer {
     }
 
     /**
-     * Get the elapsed active time in seconds
+     * Get the elapsed active time in seconds, not counting paused time
      * @return the elapsed active time in seconds
      */
     public long elapsedActiveSeconds() {
