@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 
 import java.awt.Rectangle;
+
+import org.example.Punishments.Debris;
+import org.example.Punishments.DebrisManager;
 import org.example.Rewards.Reward;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

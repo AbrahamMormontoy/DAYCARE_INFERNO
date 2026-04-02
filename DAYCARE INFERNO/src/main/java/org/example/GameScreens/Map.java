@@ -10,19 +10,19 @@ import java.util.ArrayList;
 
 import javax.swing.JPanel;
 
-import org.example.Debris;
-import org.example.Enemy;
-import org.example.DebrisManager;
+import org.example.Punishments.Debris;
+import org.example.Entities.Enemy;
+import org.example.Punishments.DebrisManager;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.Timer;
-import org.example.MovingEntityDirection;
-import org.example.Player;
-import org.example.Render;
+import org.example.Entities.MovingEntityDirection;
+import org.example.Entities.Player;
+import org.example.Visuals.Render;
 import org.example.Rewards.Reward;
 import org.example.Rewards.RewardManager;
-import org.example.RoomData;
-import org.example.keyboardHandler;
+import org.example.Visuals.RoomData;
+import org.example.Entities.keyboardHandler;
 
 public class Map extends JPanel {
 

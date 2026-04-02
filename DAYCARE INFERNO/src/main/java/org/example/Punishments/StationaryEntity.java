@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Punishments;
 
 /**
  * Abstract base class representing any stationary object on the game map.

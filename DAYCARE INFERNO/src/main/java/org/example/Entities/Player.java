@@ -1,6 +1,7 @@
-package org.example;
+package org.example.Entities;
 
 import java.awt.Rectangle;
+
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.GameStateSelector;
 

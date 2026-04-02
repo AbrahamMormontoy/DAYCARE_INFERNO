@@ -1,4 +1,7 @@
-package org.example;
+package org.example.Punishments;
+import org.example.Entities.Player;
+import org.example.Visuals.Render;
+
 import java.awt.Rectangle;
 import java.awt.Graphics2D;
 
