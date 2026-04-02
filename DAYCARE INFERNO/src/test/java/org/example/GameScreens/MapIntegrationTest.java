@@ -1,7 +1,6 @@
 package org.example.GameScreens;
 
 import org.example.GameState.GameStateSelector;
-import org.example.GameState.GameStateSelector.GameStates;
 import org.example.Rewards.Reward;
 import org.example.Debris;
 import org.junit.jupiter.api.BeforeEach;
