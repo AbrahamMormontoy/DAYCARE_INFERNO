@@ -146,7 +146,16 @@ public class Render extends JFrame {
      * @param g graphics2d object
      */
     public void drawEnemy(Graphics2D g, Enemy enemy){
-       g.drawImage(enemyFront,enemy.getX(),enemy.getY(),24,24,null);
+        switch (enemy.getCurrentDirection()){
+            case Direction.Up: g.drawImage(enemyBack,enemy.getX(),enemy.getY(),24,24,null);
+            break;
+            case Direction.Left: g.drawImage(enemyLeft,enemy.getX(),enemy.getY(),24,24,null);
+            break;
+            case Direction.Right: g.drawImage(enemyRight,enemy.getX(),enemy.getY(),24,24,null);
+            break;
+            default: g.drawImage(enemyFront,enemy.getX(),enemy.getY(),24,24,null);
+            break;
+        }
     }
 
     /**
