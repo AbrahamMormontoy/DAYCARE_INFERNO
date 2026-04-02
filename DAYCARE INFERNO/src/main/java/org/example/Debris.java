@@ -1,5 +1,6 @@
 package org.example;
 import java.awt.Rectangle;
+import java.awt.Graphics2D;
 
 /**
  * Represents debris (collapsed furniture) on the game map.
@@ -34,6 +35,15 @@ public class Debris extends StationaryEntity {
      */
     public boolean checkCollision(Player player) {
         return player.getX() == x && player.getY() == y;
+    }
+
+    /**
+     * Draw the debris on the map
+     * @param g the graphics object to draw on
+     */
+    public void draw(Graphics2D g) {
+        Render r = new Render();
+        r.drawDebris(g, x, y);
     }
 
     /**

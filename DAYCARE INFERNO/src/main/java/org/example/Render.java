@@ -29,6 +29,7 @@ public class Render extends JFrame {
 
     private BufferedImage floor;
     private BufferedImage wall;
+    private BufferedImage debris;
 
     private ArrayList<BufferedImage> children = new ArrayList<>();
     private ArrayList<BufferedImage> belonging = new ArrayList<>();
@@ -46,6 +47,7 @@ public class Render extends JFrame {
     public void loadSprites(){
         floor = loadImg("assets/Floor.png");
         wall = loadImg("assets/Wall.png");
+        debris = loadImg("assets/Debris.png");
 
         playerFront = loadImg("assets/DWFront.png");
         playerBack = loadImg("assets/DWBack.png");
@@ -101,6 +103,17 @@ public class Render extends JFrame {
      */
     public void drawWall(Graphics2D g, int x, int y){
         g.drawImage(wall,x,y,12,12,null);
+    }
+
+    /**
+     * draws debris
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the debris piece
+     * @param y y-coordinate of the debris piece
+     */
+    public void drawDebris(Graphics2D g, int x, int y){
+        g.drawImage(debris,x,y,12,12,null);
     }
 
     /**

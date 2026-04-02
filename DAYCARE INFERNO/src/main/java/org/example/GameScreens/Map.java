@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 
 import org.example.Debris;
 import org.example.Enemy;
-import org.example.EnemyManager;
+import org.example.DebrisManager;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.Timer;
@@ -37,7 +37,7 @@ public class Map extends JPanel {
 
 
     private RoomData roomData;
-    private EnemyManager enemyManager;
+    private DebrisManager enemyManager;
     private Player player;
     private MovingEntityDirection direction = new MovingEntityDirection();
     private RewardManager rewardManager;
@@ -65,7 +65,7 @@ public class Map extends JPanel {
         debrisList = new ArrayList<>();
 
         rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, roomData.getWalls(), debrisList);
-        enemyManager = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
+        enemyManager = new DebrisManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
 
         debrisList = enemyManager.getDebris();
         
@@ -127,14 +127,6 @@ public class Map extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
 
-        // DRAW GRID - for testing only
-        /*
-        g2d.setColor(Color.BLACK);
-        for (int i = 1; i <= GRID_SIZE; i++) {
-            g2d.drawLine(0, i * SQUARE_SIZE, PANEL_SIZE, i * SQUARE_SIZE);
-            g2d.drawLine(i * SQUARE_SIZE, 0, i * SQUARE_SIZE, PANEL_SIZE);
-        }*/
-
         // Draw walls
         g2d.setColor(Color.BLACK);
         for (Rectangle wall : roomData.getWalls()) {
@@ -166,10 +158,9 @@ public class Map extends JPanel {
         g2d.fillRect(roomData.getExit().x, roomData.getExit().y, roomData.getExit().width, roomData.getExit().height);
 
         // Draw debris
-        g2d.setColor(Color.GRAY);
         for (Debris debris : debrisList) {
             if (!debris.isHit()) {
-                g2d.fillRect(debris.getX(), debris.getY(), SQUARE_SIZE, SQUARE_SIZE);
+                debris.draw(g2d);
             }
         }
 

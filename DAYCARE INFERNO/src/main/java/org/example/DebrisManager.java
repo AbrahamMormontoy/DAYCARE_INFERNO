@@ -7,7 +7,7 @@ import org.example.Rewards.Reward;
 
 
 
-public class EnemyManager {
+public class DebrisManager {
     private ArrayList<Debris> debrisList;
     private Random random;
     private int amountOfDebris = 10;
@@ -26,7 +26,7 @@ public class EnemyManager {
      * @param cellSize the size of each cell in the grid
      * @param walls the list of walls in the map 
      */
-    public EnemyManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Reward> rewards) {
+    public DebrisManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Reward> rewards) {
         debrisList = new ArrayList<>();
         this.random = new Random();
         this.mapWidth = mapWidth;
