@@ -124,7 +124,7 @@ public class Map extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        setBackground(new Color(232, 216, 188));
+        setBackground(new Color(207, 185, 151));
 
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
@@ -186,13 +186,13 @@ public class Map extends JPanel {
 
         if (stunned) {
             g2d.setColor(Color.BLACK);
-            g2d.setFont(new Font("Sans", Font.BOLD, 24));
+            g2d.setFont(new Font("Sans", Font.BOLD, 30));
             g2d.drawString("Stunned", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);    
         }
 
         if (paused) {
             g2d.setColor(Color.BLACK);
-            g2d.setFont(new Font("Sans", Font.BOLD, 24));
+            g2d.setFont(new Font("Sans", Font.BOLD, 30));
             g2d.drawString("Game Paused", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
         }
     }
