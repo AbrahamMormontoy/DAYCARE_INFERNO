@@ -16,12 +16,12 @@ import org.junit.jupiter.api.Test;
  * Implement Test cases for the EnemyManager class.
  * This will include testing the spawnDebris method and my getters
  */
-public class EnemyManagerTest {
+public class DebrisManagerTest {
     private static final int PANEL_SIZE = 768;
     private static final int GRID_SIZE = 64;
     private static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
 
-    private EnemyManager enemyManager;
+    private DebrisManager enemyManager;
     private ArrayList<Rectangle> walls;
     private ArrayList<Reward> rewardList;
 
@@ -33,7 +33,7 @@ public class EnemyManagerTest {
         walls = new ArrayList<>();
         rewardList = new ArrayList<>();
 
-        enemyManager = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, walls, rewardList);
+        enemyManager = new DebrisManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, walls, rewardList);
     }
 
     /**
@@ -47,7 +47,7 @@ public class EnemyManagerTest {
         rewardList.add(new Reward(0, 0, Reward.RewardType.KID, SQUARE_SIZE * 2));
 
         ArrayList<Debris> debrisSpawn = enemyManager.getDebris();
-        EnemyManager enemyManagerWithObstacles = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, walls, rewardList);
+        DebrisManager enemyManagerWithObstacles = new DebrisManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, walls, rewardList);
         ArrayList<Debris> debrisObstacles = enemyManagerWithObstacles.getDebris();
         
         /**Debris spawn in the panel*/

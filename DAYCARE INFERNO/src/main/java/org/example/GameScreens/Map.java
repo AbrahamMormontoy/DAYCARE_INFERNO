@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 
 import org.example.Debris;
 import org.example.Enemy;
-import org.example.EnemyManager;
+import org.example.DebrisManager;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.Timer;
@@ -37,7 +37,7 @@ public class Map extends JPanel {
 
 
     private RoomData roomData;
-    private EnemyManager enemyManager;
+    private DebrisManager enemyManager;
     private Player player;
     private MovingEntityDirection direction = new MovingEntityDirection();
     private RewardManager rewardManager;
@@ -65,7 +65,7 @@ public class Map extends JPanel {
         debrisList = new ArrayList<>();
 
         rewardManager = new RewardManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE * 2, roomData.getWalls(), debrisList);
-        enemyManager = new EnemyManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
+        enemyManager = new DebrisManager(PANEL_SIZE, PANEL_SIZE, SQUARE_SIZE, roomData.getWalls(), rewardManager.getRewards());
 
         debrisList = enemyManager.getDebris();
         
@@ -124,33 +124,29 @@ public class Map extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        setBackground(new Color(232, 216, 188));
+
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
 
-        // DRAW GRID - for testing only
-        /*
-        g2d.setColor(Color.BLACK);
-        for (int i = 1; i <= GRID_SIZE; i++) {
-            g2d.drawLine(0, i * SQUARE_SIZE, PANEL_SIZE, i * SQUARE_SIZE);
-            g2d.drawLine(i * SQUARE_SIZE, 0, i * SQUARE_SIZE, PANEL_SIZE);
-        }*/
-
-        // Draw walls
-        g2d.setColor(Color.BLACK);
-        for (Rectangle wall : roomData.getWalls()) {
-            g2d.fill(wall);
-        }
 
         // Draw rooms
-        Color brown = new Color(150, 75, 0);
-        float alpha = 0.5f; // 50% opacity
-        AlphaComposite ac = AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha);
-        g2d.setComposite(ac);
-        g2d.setColor(brown);
         for (Rectangle room : roomData.getRooms()) {
-            g2d.fill(room);
+            for (int x = room.x; x < room.x + room.width; x += SQUARE_SIZE) {
+                for (int y = room.y; y < room.y + room.height; y += SQUARE_SIZE) {
+                    r.drawFloor(g2d, x, y);
+                }
+            }
         }
-        g2d.setComposite(AlphaComposite.SrcOver);
+
+        // Draw  walls
+        for (Rectangle wall : roomData.getWalls()) {
+            for (int x = wall.x; x < wall.x + wall.width; x += SQUARE_SIZE) {
+                for (int y = wall.y; y < wall.y + wall.height; y += SQUARE_SIZE) {
+                    r.drawWall(g2d, x, y);
+                }
+            }
+        }
 
         // Draw rewards
         for (Reward reward : rewardManager.getRewards()) {
@@ -158,8 +154,6 @@ public class Map extends JPanel {
                 reward.draw(g2d);
             }
         }
-
-
 
         // Draw exit
         g2d.setColor(Color.ORANGE);
@@ -169,25 +163,22 @@ public class Map extends JPanel {
         g2d.setColor(Color.GRAY);
         for (Debris debris : debrisList) {
             if (!debris.isHit()) {
-                g2d.fillRect(debris.getX(), debris.getY(), SQUARE_SIZE, SQUARE_SIZE);
+                g2d.fill(debris.getBounds());
+                //debris.draw(g2d);
             }
         }
 
         // Draw enemies
-        //g2d.setColor(Color.RED);
         for (Enemy enemy : enemies) {
             r.drawEnemy(g2d, enemy);
-            //g2d.fillRect(enemy.getX(), enemy.getY(), enemy.getSize(), enemy.getSize());
         }
 
         // Draw player
         r.drawPlayer(g2d, player.getX(), player.getY(), direction.getDirection());
-        //g2d.setColor(Color.BLUE);
-        //g2d.fillRect(player.getX(), player.getY(), PLAYER_WIDTH, PLAYER_HEIGHT);
 
         // Draw HUD
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Sans", Font.BOLD, 18));
+        g2d.setColor(Color.BLACK);
+        g2d.setFont(new Font("Sans", Font.BOLD, 20));
         g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 700);
         g2d.drawString("Score: " + scoreSystem.getTotalScore(), 30, 750);
         g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 700);
