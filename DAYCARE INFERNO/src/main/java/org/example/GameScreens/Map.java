@@ -22,12 +22,13 @@ public class Map extends JPanel {
 
     private static final int PANEL_SIZE = 768;
     private static final int GRID_SIZE = 64;
-    private static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
+    static final int SQUARE_SIZE = PANEL_SIZE / GRID_SIZE;
     private static final int STEP = SQUARE_SIZE;
     private static final int PLAYER_WIDTH = 24;
     private static final int PLAYER_HEIGHT = 36;
     private static final int STUN_DURATION = 3;
     private final MapParameters mapParameters;
+    private final Painter painter = new Painter(this);
 
 
     /**
@@ -93,21 +94,21 @@ public class Map extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
         Render r = new Render();
-        
-        drawRooms(r, g2d);
-        drawWalls(r, g2d);
-        drawRewards(g2d);
+
+        painter.drawRooms(r, g2d);
+        painter.drawWalls(r, g2d);
+        painter.drawRewards(g2d);
 
         // Draw exit
-        drawRectangle(g2d, Color.ORANGE, mapParameters.roomData.getExit());
+        painter.drawRectangle(g2d, Color.ORANGE, mapParameters.roomData.getExit());
         // Draw scoreboard
-        drawRectangle(g2d, Color.BLACK, mapParameters.roomData.getScoreboard_zone());
-        drawDebris(g2d);
-        drawEnemies(r, g2d);
+        painter.drawRectangle(g2d, Color.BLACK, mapParameters.roomData.getScoreboard_zone());
+        painter.drawDebris(g2d);
+        painter.drawEnemies(r, g2d);
 
         r.drawPlayer(g2d, mapParameters.player.getX(), mapParameters.player.getY(), mapParameters.direction.getDirection());
 
-        drawHUD(g2d);
+        painter.drawHUD(g2d);
 
         if (mapParameters.stunned) {
             g2d.setColor(Color.BLACK);
@@ -119,63 +120,6 @@ public class Map extends JPanel {
             g2d.setColor(Color.BLACK);
             g2d.setFont(new Font("Sans", Font.BOLD, 30));
             g2d.drawString("Game Paused", PANEL_SIZE / 2 - 70, PANEL_SIZE / 2);
-        }
-    }
-
-    private void drawHUD(Graphics2D g2d) {
-        g2d.setColor(Color.WHITE);
-        g2d.setFont(new Font("Sans", Font.BOLD, 20));
-        g2d.drawString("Time: " + mapParameters.gameTimer.getRemainingTime() + "s", 30, 704);
-        g2d.drawString("Score: " + mapParameters.scoreSystem.getTotalScore(), 30, 750);
-        g2d.drawString("Children Rescued: " + mapParameters.scoreSystem.getKidsRescued(), 414, 704);
-        g2d.drawString("Belongings Collected: " + mapParameters.scoreSystem.getBelongingCollected(), 414, 750);
-    }
-
-    private void drawEnemies(Render r, Graphics2D g2d) {
-        for (Enemy enemy : mapParameters.enemies) {
-            r.drawEnemy(g2d, enemy);
-        }
-    }
-
-    private void drawDebris(Graphics2D g2d) {
-        g2d.setColor(Color.GRAY);
-        for (Debris debris : mapParameters.debrisList) {
-            if (!debris.isHit()) {
-                g2d.fill(debris.getBounds());
-            }
-        }
-    }
-
-    private void drawRectangle(Graphics2D g2d, Color orange, Rectangle roomData) {
-        g2d.setColor(orange);
-        g2d.fillRect(roomData.x, roomData.y, roomData.width, roomData.height);
-    }
-
-    private void drawRewards(Graphics2D g2d) {
-        for (Reward reward : mapParameters.rewardManager.getRewards()) {
-            if (!reward.isCollected()) {
-                reward.draw(g2d);
-            }
-        }
-    }
-
-    private void drawWalls(Render r, Graphics2D g2d) {
-        for (Rectangle wall : mapParameters.roomData.getWalls()) {
-            for (int x = wall.x; x < wall.x + wall.width; x += SQUARE_SIZE) {
-                for (int y = wall.y; y < wall.y + wall.height; y += SQUARE_SIZE) {
-                    r.drawWall(g2d, x, y);
-                }
-            }
-        }
-    }
-
-    private void drawRooms(Render r, Graphics2D g2d) {
-        for (Rectangle room : mapParameters.roomData.getRooms()) {
-            for (int x = room.x; x < room.x + room.width; x += SQUARE_SIZE) {
-                for (int y = room.y; y < room.y + room.height; y += SQUARE_SIZE) {
-                    r.drawFloor(g2d, x, y);
-                }
-            }
         }
     }
 
@@ -309,5 +253,9 @@ public class Map extends JPanel {
             mapParameters.gameTimer.resume();
         }
         repaint();
+    }
+
+    public MapParameters getMapParameters() {
+        return mapParameters;
     }
 }
