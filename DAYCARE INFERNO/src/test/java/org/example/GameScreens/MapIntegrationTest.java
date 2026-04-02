@@ -1,8 +1,10 @@
 package org.example.GameScreens;
 
+import org.example.Entities.MovingEntityDirection;
 import org.example.GameState.GameStateSelector;
-import org.example.Rewards.Reward;
+import org.example.GameState.GameStateSelector.GameStates;
 import org.example.Punishments.Debris;
+import org.example.Rewards.Reward;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -12,30 +14,29 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Integration tests for the Map class.
- * Covers player movement, pause behaviour, win/lose state transitions,
- * debris collisions, reward collisions, and score-driven game over.
  */
 public class MapIntegrationTest {
 
     private GameStateSelector gameState;
     private Map map;
+    private MapParameters mp;
 
     @BeforeEach
     void setUp() {
         gameState = new GameStateSelector();
         gameState.setCurrentGameStateRunning();
         map = new Map(gameState);
+        mp = map.getMapParameters();
     }
-
 
     /**
      * Moving right should increase the player's x-coordinate.
      */
     @Test
     void testPlayerMovesRight() {
-        int initialX = getPlayerX();
+        int initialX = mp.player.getX();
         map.movePlayer(12, 0);
-        assertTrue(getPlayerX() > initialX,
+        assertTrue(mp.player.getX() > initialX,
                 "Player x should increase after moving right");
     }
 
@@ -44,9 +45,9 @@ public class MapIntegrationTest {
      */
     @Test
     void testPlayerMovesDown() {
-        int initialY = getPlayerY();
+        int initialY = mp.player.getY();
         map.movePlayer(0, 12);
-        assertTrue(getPlayerY() > initialY,
+        assertTrue(mp.player.getY() > initialY,
                 "Player y should increase after moving down");
     }
 
@@ -55,9 +56,9 @@ public class MapIntegrationTest {
      */
     @Test
     void testPlayerMovesLeft() {
-        int initialX = getPlayerX();
+        int initialX = mp.player.getX();
         map.movePlayer(-12, 0);
-        assertTrue(getPlayerX() < initialX,
+        assertTrue(mp.player.getX() < initialX,
                 "Player x should decrease after moving left");
     }
 
@@ -66,32 +67,56 @@ public class MapIntegrationTest {
      */
     @Test
     void testPlayerMovesUp() {
-        int initialY = getPlayerY();
+        int initialY = mp.player.getY();
         map.movePlayer(0, -12);
-        assertTrue(getPlayerY() < initialY,
+        assertTrue(mp.player.getY() < initialY,
                 "Player y should decrease after moving up");
     }
 
     /**
-     * The player must not move off the left edge of the map (x must stay >= 0).
+     * player cannot move off left edge of map
      */
     @Test
     void testPlayerCannotMoveOffLeftEdge() {
         for (int i = 0; i < 100; i++) {
             map.movePlayer(-12, 0);
         }
-        assertTrue(getPlayerX() >= 0, "Player x must never go below 0");
+        assertTrue(mp.player.getX() >= 0, "Player x must never go below 0");
     }
 
     /**
-     * The player must not move off the top edge of the map (y must stay >= 0).
+     * player cannot move off top edge of map
      */
     @Test
     void testPlayerCannotMoveOffTopEdge() {
         for (int i = 0; i < 100; i++) {
             map.movePlayer(0, -12);
         }
-        assertTrue(getPlayerY() >= 0, "Player y must never go below 0");
+        assertTrue(mp.player.getY() >= 0, "Player y must never go below 0");
+    }
+
+    /**
+     * player cannot move off right edge of map
+     */
+    @Test
+    void testPlayerCannotMoveOffRightEdge() {
+        for (int i = 0; i < 100; i++) {
+            map.movePlayer(12, 0);
+        }
+        assertTrue(mp.player.getX() + 24 <= 768,
+                "Player must not exceed the right boundary");
+    }
+
+    /**
+     player cannot move off bottom edge of map
+     */
+    @Test
+    void testPlayerCannotMoveOffBottomEdge() {
+        for (int i = 0; i < 100; i++) {
+            map.movePlayer(0, 12);
+        }
+        assertTrue(mp.player.getY() + 36 <= 768,
+                "Player must not exceed the bottom boundary");
     }
 
     /**
@@ -100,11 +125,11 @@ public class MapIntegrationTest {
     @Test
     void testPlayerDoesNotMoveWhenGameOver() {
         gameState.setCurrentGameStateGameOver();
-        int x = getPlayerX();
-        int y = getPlayerY();
+        int x = mp.player.getX();
+        int y = mp.player.getY();
         map.movePlayer(12, 0);
-        assertEquals(x, getPlayerX(), "x should not change when game is over");
-        assertEquals(y, getPlayerY(), "y should not change when game is over");
+        assertEquals(x, mp.player.getX(), "x should not change when game is over");
+        assertEquals(y, mp.player.getY(), "y should not change when game is over");
     }
 
     /**
@@ -113,21 +138,32 @@ public class MapIntegrationTest {
     @Test
     void testPlayerDoesNotMoveWhenPaused() {
         map.togglePause();
-        int x = getPlayerX();
+        int x = mp.player.getX();
         map.movePlayer(12, 0);
-        assertEquals(x, getPlayerX(), "x should not change while paused");
+        assertEquals(x, mp.player.getX(), "x should not change while paused");
         map.togglePause();
     }
 
+    /**
+     * movePlayer should be blocked while the player is stunned.
+     */
+    @Test
+    void testPlayerCannotMoveWhileStunned() {
+        mp.stunned = true;
+        mp.stunTime = Long.MAX_VALUE;
+        int x = mp.player.getX();
+        map.movePlayer(12, 0);
+        assertEquals(x, mp.player.getX(), "Player should not move while stunned");
+    }
 
     /**
      * Calling togglePause once while running should pause the game.
      */
     @Test
     void testTogglePausePausesGame() {
-        assertFalse(isMapPaused(), "Game should not be paused initially");
+        assertFalse(mp.paused, "Game should not be paused initially");
         map.togglePause();
-        assertTrue(isMapPaused(), "Game should be paused after first toggle");
+        assertTrue(mp.paused, "Game should be paused after first toggle");
         map.togglePause();
     }
 
@@ -138,7 +174,7 @@ public class MapIntegrationTest {
     void testTogglePauseTogglesBackToRunning() {
         map.togglePause();
         map.togglePause();
-        assertFalse(isMapPaused(), "Game should be un-paused after two toggles");
+        assertFalse(mp.paused, "Game should be un-paused after two toggles");
     }
 
     /**
@@ -148,7 +184,7 @@ public class MapIntegrationTest {
     void testTogglePauseIgnoredWhenGameOver() {
         gameState.setCurrentGameStateGameOver();
         map.togglePause();
-        assertFalse(isMapPaused(),
+        assertFalse(mp.paused,
                 "Pause flag should remain false when game is over");
     }
 
@@ -176,19 +212,19 @@ public class MapIntegrationTest {
 
     /**
      * When the player overlaps a debris tile, DebrisCollisions() should mark
-     * that debris as hit and set the player stun flag.
+     * that debris as hit and set the stun flag on MapParameters.
      */
     @Test
     void testDebrisCollisionMarksDebrisHitAndStunsPlayer() {
-        ArrayList<Debris> debrisList = getDebrisFromMap();
+        ArrayList<Debris> debrisList = mp.enemyManager.getDebris();
         assertFalse(debrisList.isEmpty(), "There should be debris on the map");
 
         Debris firstDebris = debrisList.get(0);
-        setPlayerPosition(firstDebris.getX(), firstDebris.getY());
+        mp.player.setPosition(firstDebris.getX(), firstDebris.getY());
         map.DebrisCollisions();
 
         assertTrue(firstDebris.isHit(), "Debris should be marked as hit after collision");
-        assertTrue(isMapStunned(), "Player should be stunned after hitting debris");
+        assertTrue(mp.stunned, "Player should be stunned after hitting debris");
     }
 
     /**
@@ -196,14 +232,14 @@ public class MapIntegrationTest {
      */
     @Test
     void testAlreadyHitDebrisDoesNotStunAgain() {
-        ArrayList<Debris> debrisList = getDebrisFromMap();
+        ArrayList<Debris> debrisList = mp.enemyManager.getDebris();
         Debris firstDebris = debrisList.get(0);
         firstDebris.setHit(true);
 
-        setPlayerPosition(firstDebris.getX(), firstDebris.getY());
+        mp.player.setPosition(firstDebris.getX(), firstDebris.getY());
         map.DebrisCollisions();
 
-        assertFalse(isMapStunned(),
+        assertFalse(mp.stunned,
                 "Player should NOT be stunned by already-hit debris");
     }
 
@@ -212,14 +248,14 @@ public class MapIntegrationTest {
      */
     @Test
     void testKidRewardCollectionMarksRewardCollected() {
-        ArrayList<Reward> rewards = getRewardsFromMap();
+        ArrayList<Reward> rewards = mp.rewardManager.getRewards();
         Reward kid = rewards.stream()
                 .filter(r -> r.getType() == Reward.RewardType.KID)
                 .findFirst()
                 .orElse(null);
         assertNotNull(kid, "There should be at least one KID reward on the map");
 
-        setPlayerPosition(kid.getX(), kid.getY());
+        mp.player.setPosition(kid.getX(), kid.getY());
         map.RewardCollisions();
 
         assertTrue(kid.isCollected(), "KID reward should be marked as collected");
@@ -230,7 +266,7 @@ public class MapIntegrationTest {
      */
     @Test
     void testAlreadyCollectedRewardIsSkipped() {
-        ArrayList<Reward> rewards = getRewardsFromMap();
+        ArrayList<Reward> rewards = mp.rewardManager.getRewards();
         Reward kid = rewards.stream()
                 .filter(r -> r.getType() == Reward.RewardType.KID)
                 .findFirst()
@@ -238,89 +274,70 @@ public class MapIntegrationTest {
         assertNotNull(kid);
         kid.setCollected(true);
 
-        setPlayerPosition(kid.getX(), kid.getY());
+        mp.player.setPosition(kid.getX(), kid.getY());
         assertDoesNotThrow(() -> map.RewardCollisions());
         assertTrue(kid.isCollected());
     }
 
-    /** @return the player's current x-coordinate. */
-    private int getPlayerX() {
-        try {
-            var f = Map.class.getDeclaredField("player");
-            f.setAccessible(true);
-            return (int) f.get(map).getClass().getMethod("getX").invoke(f.get(map));
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for player.getX()", e);
-        }
+    /**
+     * Overlapping a BELONGING reward should mark it as collected.
+     * Covers the BELONGING branch inside RewardCollisions() that was previously missed.
+     */
+    @Test
+    void testBelongingRewardCollectionMarksRewardCollected() {
+        ArrayList<Reward> rewards = mp.rewardManager.getRewards();
+        Reward belonging = new Reward(mp.player.getX(), mp.player.getY(),
+                Reward.RewardType.BELONGING, 24);
+        rewards.add(belonging);
+
+        map.RewardCollisions();
+
+        assertTrue(belonging.isCollected(), "BELONGING reward should be marked as collected");
     }
 
-    /** @return the player's current y-coordinate. */
-    private int getPlayerY() {
-        try {
-            var f = Map.class.getDeclaredField("player");
-            f.setAccessible(true);
-            return (int) f.get(map).getClass().getMethod("getY").invoke(f.get(map));
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for player.getY()", e);
-        }
+    /**
+     * updateDirection should update the internal direction without throwing.
+     * Covers all four Direction values to exercise the previously uncalled method.
+     */
+    @Test
+    void testUpdateDirectionAllValues() {
+        assertDoesNotThrow(() -> {
+            map.updateDirection(MovingEntityDirection.Direction.Up);
+            map.updateDirection(MovingEntityDirection.Direction.Down);
+            map.updateDirection(MovingEntityDirection.Direction.Left);
+            map.updateDirection(MovingEntityDirection.Direction.Right);
+        }, "updateDirection should not throw for any Direction value");
     }
 
-    /** Teleports the player to the given coordinates. */
-    private void setPlayerPosition(int x, int y) {
-        try {
-            var f = Map.class.getDeclaredField("player");
-            f.setAccessible(true);
-            var player = f.get(map);
-            player.getClass().getMethod("setPosition", int.class, int.class).invoke(player, x, y);
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for player.setPosition()", e);
-        }
+    /**
+     * When the stun window has expired, updateEnemies() should clear the stun flag.
+     */
+    @Test
+    void testUpdateEnemiesClearsExpiredStun() throws Exception {
+        mp.stunned = true;
+        mp.stunTime = -1L;
+        invokeUpdateEnemies();
+        assertFalse(mp.stunned, "Stun flag should be cleared once stunTime has elapsed");
     }
 
-    /** @return the map's current paused flag. */
-    private boolean isMapPaused() {
-        try {
-            var f = Map.class.getDeclaredField("paused");
-            f.setAccessible(true);
-            return (boolean) f.get(map);
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for map.paused", e);
-        }
+    /**
+     * When the stun window has not yet expired, updateEnemies() should leave
+     * the stun flag set.
+     */
+    @Test
+    void testUpdateEnemiesPreservesActiveStun() throws Exception {
+        mp.stunned = true;
+        mp.stunTime = Long.MAX_VALUE;
+        invokeUpdateEnemies();
+        assertTrue(mp.stunned, "Stun flag should remain set while stunTime has not elapsed");
     }
 
-    /** @return the map's current stunned flag. */
-    private boolean isMapStunned() {
-        try {
-            var f = Map.class.getDeclaredField("stunned");
-            f.setAccessible(true);
-            return (boolean) f.get(map);
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for map.stunned", e);
-        }
-    }
-
-    /** @return the live debris list from the map. */
-    @SuppressWarnings("unchecked")
-    private ArrayList<Debris> getDebrisFromMap() {
-        try {
-            var f = Map.class.getDeclaredField("debrisList");
-            f.setAccessible(true);
-            return (ArrayList<Debris>) f.get(map);
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for map.debrisList", e);
-        }
-    }
-
-    /** @return the live rewards list from the map's RewardManager. */
-    @SuppressWarnings("unchecked")
-    private ArrayList<Reward> getRewardsFromMap() {
-        try {
-            var f = Map.class.getDeclaredField("rewardManager");
-            f.setAccessible(true);
-            var rm = f.get(map);
-            return (ArrayList<Reward>) rm.getClass().getMethod("getRewards").invoke(rm);
-        } catch (Exception e) {
-            throw new RuntimeException("Reflection failed for rewardManager.getRewards()", e);
-        }
+    /**
+     * Invokes the private updateEnemies() method on Map via reflection,
+     */
+    private void invokeUpdateEnemies() throws Exception {
+        var m = Map.class.getDeclaredMethod("updateEnemies");
+        m.setAccessible(true);
+        m.invoke(map);
     }
 }
