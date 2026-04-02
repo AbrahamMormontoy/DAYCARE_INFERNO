@@ -145,7 +145,7 @@ public class Render extends JFrame {
      * @param i number value from 0-2 to choose a png
      */
     public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
-        if(i > 3 || i < 1){
+        if(i > 2 || i < 0){
             return;
         }
             if(reward == Reward.RewardType.KID){
