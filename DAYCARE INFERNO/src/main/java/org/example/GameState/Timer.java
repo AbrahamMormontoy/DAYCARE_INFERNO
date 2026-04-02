@@ -76,6 +76,14 @@ public class Timer {
         paused = false;
         pauseStartTime = 0;
     }
+
+    /**
+     * getter for paused for testing purposes
+     */
+    public boolean getPaused(){
+        return paused;
+    }
+
 }
 
 
