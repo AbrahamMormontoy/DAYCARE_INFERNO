@@ -49,6 +49,10 @@ public class Debris extends StationaryEntity {
         r.drawDebris(g, x, y);
     }
 
+    /**
+     * 
+     * @return
+     */
     public Rectangle getBounds() {
         return new Rectangle(x, y, size, size);
     }

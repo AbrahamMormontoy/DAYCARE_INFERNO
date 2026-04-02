@@ -117,6 +117,7 @@ public class Render extends JFrame {
         g.drawImage(debris,x,y,12,12,null);
     }
 
+    // Refractor this function to make it smaller
     /**
      * draws Player 
      * 

@@ -53,7 +53,7 @@ public class ScoreSystem {
     }
 
     /**
-     * Penalty for the player hiting the Debris
+     * penalty for the player hiting the Debris
      * Increment the debrisHit to keep record
      * Decrement the current score by 10 
      */

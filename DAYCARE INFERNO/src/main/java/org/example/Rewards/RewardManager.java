@@ -42,6 +42,7 @@ public class RewardManager {
         spawnChildren(mapWidth, mapHeight);
     }
 
+    // Code smell fix this too long
     /**
      * Spawns 10 children in the map randomly, also makes sures that the children do not spawn on top of a wall or another reward
      * @param mapWidth given by the map class to set the width boundaries
@@ -91,6 +92,7 @@ public class RewardManager {
         }
     }
 
+    // Can also be improved make the function refractor
     /**
      * Spawns a belonging in the map randomly, also makes sures that the belonging does not spawn on top of a wall or another reward
      * @param mapWidth given by the map class to set the width boundaries 
@@ -119,6 +121,7 @@ public class RewardManager {
         rewards.add(belonging);
     }
 
+    // This is not horribke but can be improved
     /**
      * Spawns a belonging in the map every 20 seconds and removes it after 10 seconds
      * @param mapWidth given by the map class to set the width boundaries
