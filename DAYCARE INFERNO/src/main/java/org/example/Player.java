@@ -36,7 +36,6 @@ public class Player extends MovingEntity {
      *
      * @param x the starting x-coordinate of the player
      * @param y the starting y-coordinate of the player
-     * @param size the size of the player
      */
     public Player(int x, int y, int width, int height) {
         super(x, y, width, height);
