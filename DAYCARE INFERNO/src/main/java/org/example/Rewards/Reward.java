@@ -17,12 +17,12 @@ public class Reward {
         BELONGING
     }
 
-    private int x;
-    private int y;
-    private int num;
-    private RewardType type;
+    private final int x;
+    private final int y;
+    private final int num;
+    private final RewardType type;
     private boolean collected;
-    private int size;
+    private final int size;
 
     /***
      * Constructor for the reward in the map
