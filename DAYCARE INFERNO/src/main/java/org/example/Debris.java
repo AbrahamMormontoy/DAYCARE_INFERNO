@@ -36,18 +36,6 @@ public class Debris extends StationaryEntity {
         return player.getX() == x && player.getY() == y;
     }
 
-    /**
-     * Applies the debris effect to the player.
-     * If the player collides with the debris and is not already stunned,
-     * the player receives a debris penalty.
-     * @param player the player affected by the debris
-     */
-    /*public void applyEffect(Player player) {
-        if (checkCollision(player) && !player.isStunned()) {
-            player.hitDebris();
-        }
-    }*/
-
     public Rectangle getBounds() {
         return new Rectangle(x, y, size, size);
     }

@@ -128,8 +128,6 @@ public class Render extends JFrame {
      * draws Enemy
      * 
      * @param g graphics2d object
-     * @param x x-coordinate of the enemy
-     * @param y y-coordinate of the enemy
      */
     public void drawEnemy(Graphics2D g, Enemy enemy){
        g.drawImage(enemyFront,enemy.getX(),enemy.getY(),24,24,null);
