@@ -19,7 +19,7 @@ public class GameStateSelector {
         HowToPlay,
     }
 
-    private volatile GameStates currentGameState;
+    private GameStates currentGameState;
 
     /**
      * Set current game state when running to the main menu
