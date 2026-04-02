@@ -7,6 +7,7 @@ public class HowToPlayScreen extends JPanel {
 
     private final Image backgroundImage;
 
+    // Refractor this
     /**
      * Builds the How to Play Screen
      * @param parentFrame

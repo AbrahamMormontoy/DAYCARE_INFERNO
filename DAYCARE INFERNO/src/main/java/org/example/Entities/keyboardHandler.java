@@ -23,6 +23,7 @@ public class keyboardHandler extends KeyAdapter  {
         this.step = step;
     }
     
+    // Improve the switch case stament and if too
     /**
      * Handles key press events to move the player in the corresponding direction.
      * Uses WASD or arrow keys for movement.

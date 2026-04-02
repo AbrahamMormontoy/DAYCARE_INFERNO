@@ -9,6 +9,7 @@ public class StartScreen extends JPanel {
 
     private Image backgroundImage;
 
+    // Refractor this 
     /**
      * Builds the Start Screen
      * @param gameState

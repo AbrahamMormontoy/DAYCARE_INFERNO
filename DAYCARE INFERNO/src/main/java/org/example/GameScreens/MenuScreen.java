@@ -12,6 +12,7 @@ public class MenuScreen extends JPanel {
         YouWin
     }
 
+    // Refractor this 
     private final Image backgroundImage;
 
     public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay, Runnable onMenu) {

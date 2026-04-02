@@ -37,6 +37,7 @@ public class DebrisManager {
         spawnDebris(mapWidth, mapHeight);
     }
 
+    // Code smell, function is too long, refractor qqqqqqqqqwwwwwwwwwwwwwwwwwww
     /**
      * Spawns 10 debris in the map randomly, also makes sures that the debris do not spawn on top of a wall or another debris or a reward
      * @param mapWidth given by the map class to set the width boundaries

@@ -17,11 +17,12 @@ public class Enemy extends MovingEntity {
 
     private Random random = new Random();
 
+    /** */
     public Enemy(int x, int y, int speed, int width, int height) {
         super(x, y, width, height);
         this.speed = speed;
     }
-    /** Update Enemy for the map class */
+
     public void update(Player player, GameStateSelector gameStateSelector, List<Rectangle> walls) {
         chasePlayerSmart(player, walls);
 
@@ -30,6 +31,7 @@ public class Enemy extends MovingEntity {
         }
     }
 
+    // Too long, refractor code review
     /**
      * - wall collision check
      * - avoids reverse direction
@@ -79,6 +81,7 @@ public class Enemy extends MovingEntity {
         }
     }
 
+
     /**
      * Adds valid move (no wall collision)
      */
@@ -113,6 +116,7 @@ public class Enemy extends MovingEntity {
         return Math.abs(x1 - x2) + Math.abs(y1 - y2);
     }
 
+    // Compicated statement, refractor
     /**
      * Prevents immediate reverse movement
      */
@@ -147,6 +151,8 @@ public class Enemy extends MovingEntity {
         return direction.getDirection();
     }
 
+
+    // Refractor this, too long
     /**
      * Helper class
      */
