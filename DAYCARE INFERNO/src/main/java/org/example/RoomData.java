@@ -9,6 +9,7 @@ public class RoomData {
     private ArrayList<Rectangle> walls;
     private ArrayList<Rectangle> rooms;
     private Rectangle exit;
+    private Rectangle scoreboard_zone;
 
     /**
      * RoomData Constructor, sets up an ArrayList of Rooms and Walls and defines the
@@ -46,6 +47,10 @@ public class RoomData {
      */
     public Rectangle getExit() {
         return exit;
+    }
+
+    public Rectangle getScoreboard_zone() {
+        return scoreboard_zone;
     }
 
     /**
@@ -134,6 +139,10 @@ public class RoomData {
         // LEVEL ZERO EXIT
 
         exit = new Rectangle(sq, sq, sq * 3, sq);
+
+        // SCOREBOARD AREA
+
+        scoreboard_zone = new Rectangle(sq, size - sq * 7, size - sq * 2, sq * 6);
 
     }
 }

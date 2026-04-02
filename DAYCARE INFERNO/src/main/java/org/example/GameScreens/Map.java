@@ -159,6 +159,10 @@ public class Map extends JPanel {
         g2d.setColor(Color.ORANGE);
         g2d.fillRect(roomData.getExit().x, roomData.getExit().y, roomData.getExit().width, roomData.getExit().height);
 
+        // Draw scoreboard
+        g2d.setColor(Color.BLACK);
+        g2d.fillRect(roomData.getScoreboard_zone().x, roomData.getScoreboard_zone().y, roomData.getScoreboard_zone().width, roomData.getScoreboard_zone().height);
+
         // Draw debris
         g2d.setColor(Color.GRAY);
         for (Debris debris : debrisList) {
@@ -177,11 +181,11 @@ public class Map extends JPanel {
         r.drawPlayer(g2d, player.getX(), player.getY(), direction.getDirection());
 
         // Draw HUD
-        g2d.setColor(Color.BLACK);
+        g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Sans", Font.BOLD, 20));
-        g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 700);
+        g2d.drawString("Time: " + gameTimer.getRemainingTime() + "s", 30, 704);
         g2d.drawString("Score: " + scoreSystem.getTotalScore(), 30, 750);
-        g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 700);
+        g2d.drawString("Children Rescued: " + scoreSystem.getKidsRescued(), 414, 704);
         g2d.drawString("Belongings Collected: " + scoreSystem.getBelongingCollected(), 414, 750);
 
         if (stunned) {
