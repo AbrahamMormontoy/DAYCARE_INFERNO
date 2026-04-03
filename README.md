@@ -69,10 +69,10 @@ mvn clean compile exec:java -Dexec.mainClass="org.example.Main"
 - The tested mechanics were:
     -**GameScreen**
     -**GameState**
-    -**Reward Managment**
+    -**Reward Manager**
     -**Moving and Static Enemies**
     -**Player** 
-        - This includes all their mechanics like the Greedy Search for moving enemies or the spawning for both children and beloning in reward.
+        - This includes all their mechanics like the Greedy Search for moving enemies or the spawning for both children and belonging in reward.
 - To test the game just navigate to `DAYCARE INFERNO/src/test/java/org/example` and start testing.
 - You can also check the coverage by running 
 ```bash
