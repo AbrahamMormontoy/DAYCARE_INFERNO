@@ -44,7 +44,7 @@ public class FrameManager {
         frame.repaint();
     }
 
-    public static void switchtoHowToPlay(JFrame frame, GameStateSelector gameState) {
+    public static void switchToHowToPlay(JFrame frame, GameStateSelector gameState) {
         frame.getContentPane().removeAll();
         HowToPlayScreen howToPlayScreen = new HowToPlayScreen(frame,
                 () -> gameState.setCurrentGameStateMainMenu());

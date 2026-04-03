@@ -54,7 +54,7 @@ public class Main {
             } else if (state == GameStateSelector.GameStates.HowToPlay && !prevState.getCurrentGameState().equals(GameStateSelector.GameStates.HowToPlay)) {
                 prevState.setCurrentGameState(GameStateSelector.GameStates.HowToPlay);
                 SwingUtilities.invokeLater(() -> {
-                    FrameManager.switchtoHowToPlay(frame, gameState);
+                    FrameManager.switchToHowToPlay(frame, gameState);
                 });
             }
 
