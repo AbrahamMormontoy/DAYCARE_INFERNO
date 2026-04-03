@@ -244,7 +244,7 @@ public class MapIntegrationTest {
     }
 
     /**
-     * Overlapping a KID reward should mark it as collected.
+     * Overlapping a child should mark it as collected.
      */
     @Test
     void testKidRewardCollectionMarksRewardCollected() {
