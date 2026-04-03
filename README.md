@@ -6,9 +6,9 @@ Set on a burning daycare, “DAYCARE INFERNO” is a 2D-arcade style Maze game i
 
 The core mechanics for the game are AI-driven enemies, collision through bounds, a UI system, score system through rewards and a timer.
 
-![alt text](image.png)
-![alt text](image-3.png)
-![alt text](image-1.png)
+![alt text](DAYCARE%20INFERNO/assets/StartScreenButtons.png)
+![alt text](DAYCARE%20INFERNO/assets/Play.png)
+![alt text](DAYCARE%20INFERNO/assets/GameRunning.png)
 
 ## Features
 

@@ -40,7 +40,7 @@ public class ScoreSystemTest {
      * it returns true
      */
     @Test
-    void checkWinningTrue(){
+    void checkWinningTrue() {
         for (int i = 0; i < 10; i++) {
             scoreSystem.rewardForKid();
         }

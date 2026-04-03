@@ -5,6 +5,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Implement Test cases for the GameStateSelector class.
+ * This will include testing the getCurrentGameState method, setCurrentGameState method, set
+ */
 public class GameStateSelectorTest {
     private GameStateSelector gameStateSelector;
 
