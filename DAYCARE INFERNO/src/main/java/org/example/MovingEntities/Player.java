@@ -47,26 +47,6 @@ public class Player extends MovingEntity {
     }
 
     /**
-     * Moves the player one unit upward.
-     */
-    public void moveUp() { y--; }
-
-    /**
-     * Moves the player one unit downward.
-     */
-    public void moveDown() { y++; }
-
-    /**
-     * Moves the player one unit to the left.
-     */
-    public void moveLeft() { x--; }
-
-    /**
-     * Moves the player one unit to the right.
-     */
-    public void moveRight() { x++; }
-
-    /**
      * Called when the player rescues a child.
      * Updates both the local player count and the shared score system.
      *

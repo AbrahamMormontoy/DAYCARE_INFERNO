@@ -10,23 +10,6 @@ import org.example.MovingEntities.Player;
 public class PlayerTest {
 
     @Test
-    void testMovement() {
-        Player player = new Player(10, 10, 5, 5);
-
-        player.moveUp();
-        assertEquals(9, player.getY());
-
-        player.moveDown();
-        assertEquals(10, player.getY());
-
-        player.moveLeft();
-        assertEquals(9, player.getX());
-
-        player.moveRight();
-        assertEquals(10, player.getX());
-    }
-
-    @Test
     void testCollectChild() {
         GameStateSelector gameState = new GameStateSelector();
         ScoreSystem scoreSystem = new ScoreSystem(gameState);
