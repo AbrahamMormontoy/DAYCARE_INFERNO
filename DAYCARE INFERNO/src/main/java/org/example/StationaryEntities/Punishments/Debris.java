@@ -50,19 +50,24 @@ public class Debris extends StationaryEntity {
         r.drawDebris(g, x, y);
     }
 
-    /**
-     * 
-     * @return
+   /** 
+     * Collision bounds for the debris
+     * @return rectangle representing the bounds of the debris
      */
     public Rectangle getBounds() {
         return new Rectangle(x, y, size, size);
     }
 
+    /**
+     * Sets the hit status of the debris when the player collides with it.
+     * @param hit the new hit status to set, true or false
+     */
     public void setHit(boolean hit) {
         this.hit = hit;
         
     }
 
+    /** @return the hit status of the debris*/
     public boolean isHit() {
         return hit;
     }
