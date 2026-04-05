@@ -12,7 +12,7 @@ public class RewardManager {
     private Random random;
     private long lastSpawnTime;
     private long belongingSpawnInterval = 20000;
-    private long belongingDuration = 10000; 
+    private long belongingDuration = 10000;     
     private int amountOfChildren = 10;
     private Reward children;
     private Reward belonging;
@@ -39,89 +39,87 @@ public class RewardManager {
         this.cellSize = cellSize;
         this.walls = walls;
         this.debrisList = debrisList;
-        spawnChildren(mapWidth, mapHeight);
+        spawnChildren();
     }
 
     // Code smell fix this too long
     /**
-     * Spawns 10 children in the map randomly, also makes sures that the children do not spawn on top of a wall or another reward
+     * Spawns 10 children in the map randomly
      * @param mapWidth given by the map class to set the width boundaries
      * @param mapHeight given by the map class to set the height boundaries
      */
-    private void spawnChildren(int mapWidth, int mapHeight) {
+    private void spawnChildren() {
         for (int i = 0; i < amountOfChildren; i++) {
-            int x = randomX();
-            int y = randomY();
-            children = new Reward(x, y, Reward.RewardType.KID, cellSize);
-            boolean invalidPosition = false;
-
-            /** Checks if the child spawns on a wall */
-            for (Rectangle wall : walls) {
-                if (children.getBounds().intersects(wall)) {
-                    invalidPosition = true;
-                    break;
-                }
-            } 
-
-            /** Checks if the child spawns on another reward */
-            if (!invalidPosition) {
-                for (Reward reward : rewards) {
-                    if (children.getBounds().intersects(reward.getBounds())) {
-                        invalidPosition = true;
-                        break;
-                    }
-                }
-            }
-
-            /** Check if the child spawns on debris */
-            if (!invalidPosition) {
-                for (Debris debris : debrisList) {
-                    if (children.getBounds().intersects(debris.getBounds())) {
-                        invalidPosition = true;
-                        break;
-                    }
-                }
-            }
-
-            /** If the position is valid, add the child to the list of rewards */
-            if (!invalidPosition) {
-                rewards.add(children);
+            children = new Reward(randomX(), randomY(), Reward.RewardType.KID, cellSize);
+            if (isValidPosition(children)) {
+                rewards.add(children);  
             } else {
-                i--;
-            }
+                i--; 
+            } 
         }
+    }
+
+    /**
+     * Checks if the reward bound intersects with another object
+     * @param bound the rectangle representing the bounds of the reward
+     * @param Objects the list of objects to check for intersections
+     * @return true if there is an intersection and false if there is no intersection
+     */
+    private boolean intersections(Rectangle bound, ArrayList<?> Objects) {
+        for (Object obj : Objects) {
+            Rectangle otherBound = getBounds(obj);
+            if (bound.intersects(otherBound)) {
+                return true;
+            } 
+        }
+        return false;
+    }
+
+    /**
+     * Gets the bounds of an object, can be a wall, reward or debris
+     * @param obj the object to get the bounds of
+     * @return a rectangle that represents the bounds
+     */
+    private Rectangle getBounds(Object obj) {
+        if (obj instanceof Rectangle) {
+            return (Rectangle) obj;
+        } else if (obj instanceof Reward) {
+            return ((Reward) obj).getBounds();
+        } else if (obj instanceof Debris) {
+            return ((Debris) obj).getBounds();
+        }
+        return null;
+    }
+
+    /**
+     * Checks if the reward spawns on top of a wall, reward or debris
+     * @param reward the reward to check the position of
+     * @return true if the spawn position is valid and false if their is an intersection
+     */
+    private boolean isValidPosition(Reward reward) {
+        Rectangle boundReward = reward.getBounds();
+        return !intersections(boundReward, walls) && 
+        !intersections(boundReward, rewards) && 
+        !intersections(boundReward, debrisList);
     }
 
     // Can also be improved make the function refractor
     /**
-     * Spawns a belonging in the map randomly, also makes sures that the belonging does not spawn on top of a wall or another reward
+     * Spawns a belonging in the map randomly, also makes sure that the belonging does not spawn on top of a wall or another reward
      * @param mapWidth given by the map class to set the width boundaries 
      * @param mapHeight given by the map class to set the height boundaries
      */
     private void spawnBelonging(int mapWidth, int mapHeight) {
-        int x = randomX();
-        int y = randomY(); 
-        belonging = new Reward(x, y, Reward.RewardType.BELONGING, cellSize);
-
-        /** Checks if the child spawns on a wall */
-        for (Rectangle wall : walls) {
-            if (belonging.getBounds().intersects(wall)) {
-                spawnBelonging(mapWidth, mapHeight);
-                return;
+        boolean spawned = false;
+        while (!spawned) {
+            belonging = new Reward(randomX(), randomY(), Reward.RewardType.BELONGING, cellSize);
+            if (isValidPosition(belonging)) {
+                rewards.add(belonging);  
+                spawned = true;
             }
         }
-
-        /** Checks if the child spawns on another reward */
-        for (Reward reward : rewards) {
-            if (belonging.getBounds().intersects(reward.getBounds())) {
-                spawnBelonging(mapWidth, mapHeight);
-                return;
-            }
-        }
-        rewards.add(belonging);
     }
 
-    // This is not horribke but can be improved
     /**
      * Spawns a belonging in the map every 20 seconds and removes it after 10 seconds
      * @param mapWidth given by the map class to set the width boundaries
@@ -129,7 +127,7 @@ public class RewardManager {
      */
     public void belongingInterval(int mapWidth, int mapHeight) {
         long currentTime = System.currentTimeMillis();
-        /** Belongign spawns time  */
+        /** Belonging spawns time  */
         if (currentTime - lastSpawnTime >= belongingSpawnInterval) {
             spawnBelonging(mapWidth, mapHeight);
             lastSpawnTime = currentTime;

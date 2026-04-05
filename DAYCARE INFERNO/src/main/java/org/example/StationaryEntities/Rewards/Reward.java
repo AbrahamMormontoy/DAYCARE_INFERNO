@@ -3,12 +3,13 @@ package org.example.Rewards;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
+import org.example.Punishments.StationaryEntity;
 import org.example.Visuals.Render;
 
 /**
  * Reward system for the game in the map
 */
-public class Reward {
+public class Reward extends StationaryEntity{
     /** 
      * Rewards cayegory, either a kid or a belonging
      */
@@ -17,12 +18,9 @@ public class Reward {
         BELONGING
     }
 
-    private final int x;
-    private final int y;
     private final int num;
     private final RewardType type;
     private boolean collected;
-    private final int size;
 
     /***
      * Constructor for the reward in the map
@@ -32,11 +30,9 @@ public class Reward {
      * @param size the size of the reward
      */
     public Reward(int x, int y, RewardType type, int size) {
-        this.x = x;
-        this.y = y;
+        super(x, y, size);
         this.type = type;
         this.collected = false;
-        this.size = size; 
         this.num = (int)(Math.random()*3);
     }
     /** 
@@ -44,7 +40,7 @@ public class Reward {
      * @return rectangle representing the bounds of the reward
      */
     public Rectangle getBounds() {
-        return new Rectangle(x, y, size, size); // For now, rewards are 24x24, can adjust later if needed
+        return new Rectangle(x, y, size, size);
     }
 
     /**
@@ -68,20 +64,6 @@ public class Reward {
      */
     public void setCollected(boolean collected) {
         this.collected = collected;
-    }
-
-    /** 
-     * @return x coordinate of the reward
-     */
-    public int getX() {
-        return x;
-    }
-
-    /** 
-     * @return y coordinate of the reward
-     */
-    public int getY() {
-        return y;
     }
 
     /** 
