@@ -1,4 +1,4 @@
-package org.example.Entities;
+package org.example.MovingEntities;
 
 import org.example.GameState.GameStateSelector;
 

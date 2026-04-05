@@ -1,4 +1,4 @@
-package org.example.Entities;
+package org.example.MovingEntities;
 
 /**
  * MovingEntityDirection class keeps track of the direction moving entities 

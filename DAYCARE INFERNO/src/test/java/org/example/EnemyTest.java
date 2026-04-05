@@ -1,8 +1,8 @@
 package org.example;
 
-import org.example.Entities.Enemy;
-import org.example.Entities.Player;
 import org.example.GameState.GameStateSelector;
+import org.example.MovingEntities.Enemy;
+import org.example.MovingEntities.Player;
 import org.junit.jupiter.api.Test;
 
 import java.awt.Rectangle;

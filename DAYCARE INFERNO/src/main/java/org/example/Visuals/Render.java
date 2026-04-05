@@ -10,8 +10,8 @@ import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
-import org.example.Entities.Enemy;
-import org.example.Entities.MovingEntityDirection.Direction;
+import org.example.MovingEntities.Enemy;
+import org.example.MovingEntities.MovingEntityDirection.Direction;
 import org.example.StationaryEntities.Rewards.Reward;
 
 /**

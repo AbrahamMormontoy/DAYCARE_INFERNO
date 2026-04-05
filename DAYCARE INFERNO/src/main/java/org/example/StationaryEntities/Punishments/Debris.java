@@ -1,5 +1,5 @@
 package org.example.StationaryEntities.Punishments;
-import org.example.Entities.Player;
+import org.example.MovingEntities.Player;
 import org.example.StationaryEntities.StationaryEntity;
 import org.example.Visuals.Render;
 

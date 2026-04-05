@@ -1,9 +1,9 @@
-package org.example.Entities;
+package org.example.MovingEntities;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 import org.example.GameScreens.Map;
-import org.example.Entities.MovingEntityDirection.Direction;
+import org.example.MovingEntities.MovingEntityDirection.Direction;
 
 
 /**

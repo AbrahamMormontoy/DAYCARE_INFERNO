@@ -1,4 +1,4 @@
-package org.example.Entities;
+package org.example.MovingEntities;
 
 import java.awt.Rectangle;
 

@@ -1,6 +1,6 @@
 package org.example.GameScreens;
 
-import org.example.Entities.Enemy;
+import org.example.MovingEntities.Enemy;
 import org.example.StationaryEntities.Punishments.Debris;
 import org.example.StationaryEntities.Rewards.Reward;
 import org.example.Visuals.Render;
