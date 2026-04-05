@@ -12,7 +12,7 @@ import javax.swing.JFrame;
 
 import org.example.Entities.Enemy;
 import org.example.Entities.MovingEntityDirection.Direction;
-import org.example.Rewards.Reward;
+import org.example.StationaryEntities.Rewards.Reward;
 
 /**
  * Render class loads and draws images on map during gameplay

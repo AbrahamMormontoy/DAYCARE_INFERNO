@@ -1,22 +1,17 @@
-package org.example.Punishments;
+package org.example.StationaryEntities.Punishments;
 import java.util.ArrayList;
 import java.util.Random;
+
+import org.example.StationaryEntities.Rewards.Reward;
+import org.example.StationaryEntities.StationaryEntityManager;
+
 import java.awt.Rectangle;
 
-import org.example.Rewards.Reward;
-
-
-
-public class DebrisManager {
+public class DebrisManager extends StationaryEntityManager {
     private ArrayList<Debris> debrisList;
-    private Random random;
     private int amountOfDebris = 10;
     private Debris debris;
 
-    private int mapWidth;
-    private int mapHeight;
-    private int cellSize;
-    private ArrayList<Rectangle> walls;
     private ArrayList<Reward> rewards;
 
      /**
@@ -27,12 +22,9 @@ public class DebrisManager {
      * @param walls the list of walls in the map 
      */
     public DebrisManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Reward> rewards) {
+        super(mapWidth, mapHeight, cellSize, walls);
         debrisList = new ArrayList<>();
         this.random = new Random();
-        this.mapWidth = mapWidth;
-        this.mapHeight = mapHeight;
-        this.cellSize = cellSize;
-        this.walls = walls;
         this.rewards = rewards;
         spawnDebris();
     }
@@ -49,38 +41,6 @@ public class DebrisManager {
                 i--; 
             }
         }
-    }
-
-    /**
-     * Checks if the debris bound intersects with another object like walls, rewards, or debris.
-     * @param bound the rectangle representing the bounds of the debris
-     * @param Objects the list of objects to check for intersections
-     * @return true if there is an intersection and false if there is no intersection
-     */
-    private boolean intersections(Rectangle bound, ArrayList<?> Objects) {
-        for (Object obj : Objects) {
-            Rectangle otherBound = getBounds(obj);
-            if (bound.intersects(otherBound)) {
-                return true;
-            } 
-        }
-        return false;
-    }
-
-    /**
-     * Gets the bounds of an object, can be a wall, reward or debris
-     * @param obj the object to get the bounds of
-     * @return a rectangle that represents the bounds
-     */
-    private Rectangle getBounds(Object obj) {
-        if (obj instanceof Rectangle) {
-            return (Rectangle) obj;
-        } else if (obj instanceof Reward) {
-            return ((Reward) obj).getBounds();
-        } else if (obj instanceof Debris) {
-            return ((Debris) obj).getBounds();
-        }
-        return null;
     }
 
     /**
@@ -101,17 +61,5 @@ public class DebrisManager {
      */
     public ArrayList<Debris> getDebris() {
         return debrisList;
-    }
-
-    /** @return the x-coordinate of a random position within the map boundaries and the cell size */
-    private int randomX() {
-        int cells = mapWidth / cellSize;
-        return  random.nextInt(cells) * cellSize;
-    }
-
-    /** @return the y-coordinate of a random position within the map boundaries and the cell size */
-    private int randomY() {
-        int cells = mapHeight / cellSize;
-        return  random.nextInt(cells) * cellSize;
     }
 }

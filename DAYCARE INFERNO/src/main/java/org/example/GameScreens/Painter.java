@@ -1,8 +1,8 @@
 package org.example.GameScreens;
 
 import org.example.Entities.Enemy;
-import org.example.Punishments.Debris;
-import org.example.Rewards.Reward;
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.Rewards.Reward;
 import org.example.Visuals.Render;
 
 import java.awt.*;

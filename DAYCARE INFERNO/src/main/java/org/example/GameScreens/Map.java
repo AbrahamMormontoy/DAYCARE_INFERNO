@@ -10,12 +10,12 @@ import java.util.ArrayList;
 
 import javax.swing.JPanel;
 
-import org.example.Punishments.Debris;
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.Rewards.Reward;
 import org.example.Entities.Enemy;
 import org.example.GameState.GameStateSelector;
 import org.example.Entities.MovingEntityDirection;
 import org.example.Visuals.Render;
-import org.example.Rewards.Reward;
 import org.example.Entities.keyboardHandler;
 
 public class Map extends JPanel {

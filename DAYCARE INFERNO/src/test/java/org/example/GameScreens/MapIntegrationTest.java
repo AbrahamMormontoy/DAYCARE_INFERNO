@@ -2,8 +2,8 @@ package org.example.GameScreens;
 
 import org.example.Entities.MovingEntityDirection;
 import org.example.GameState.GameStateSelector;
-import org.example.Punishments.Debris;
-import org.example.Rewards.Reward;
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.Rewards.Reward;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

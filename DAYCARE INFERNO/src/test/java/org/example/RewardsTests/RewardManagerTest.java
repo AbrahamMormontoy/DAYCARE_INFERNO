@@ -2,8 +2,8 @@ package org.example.RewardsTests;
 
 import java.util.ArrayList;
 
-import org.example.Punishments.Debris;
-import org.example.Rewards.*;
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.Rewards.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 

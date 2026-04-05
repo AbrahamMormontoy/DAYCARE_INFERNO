@@ -1,9 +1,9 @@
-package org.example.Rewards;
+package org.example.StationaryEntities.Rewards;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-import org.example.Punishments.StationaryEntity;
+import org.example.StationaryEntities.StationaryEntity;
 import org.example.Visuals.Render;
 
 /**
@@ -11,7 +11,7 @@ import org.example.Visuals.Render;
 */
 public class Reward extends StationaryEntity{
     /** 
-     * Rewards cayegory, either a kid or a belonging
+     * Rewards category, either a kid or a belonging
      */
     public enum RewardType {
         KID,

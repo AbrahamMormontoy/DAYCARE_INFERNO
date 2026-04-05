@@ -6,9 +6,9 @@ import org.example.Entities.Player;
 import org.example.GameState.GameStateSelector;
 import org.example.GameState.ScoreSystem;
 import org.example.GameState.Timer;
-import org.example.Punishments.Debris;
-import org.example.Punishments.DebrisManager;
-import org.example.Rewards.RewardManager;
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.Punishments.DebrisManager;
+import org.example.StationaryEntities.Rewards.RewardManager;
 import org.example.Visuals.RoomData;
 
 import java.io.Serializable;

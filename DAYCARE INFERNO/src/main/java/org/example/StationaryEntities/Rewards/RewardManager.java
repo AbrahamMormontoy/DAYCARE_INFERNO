@@ -1,15 +1,17 @@
-package org.example.Rewards;
+package org.example.StationaryEntities.Rewards;
 import java.util.ArrayList;
 import java.util.Random;
+
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.*;
+
 import java.awt.Rectangle;
-import org.example.Punishments.Debris;
 
 /**
  * Manager for spawning and storing rewards in the map
  */
-public class RewardManager {
+public class RewardManager extends StationaryEntityManager {
     private ArrayList<Reward> rewards;
-    private Random random;
     private long lastSpawnTime;
     private long belongingSpawnInterval = 20000;
     private long belongingDuration = 10000;     
@@ -17,10 +19,6 @@ public class RewardManager {
     private Reward children;
     private Reward belonging;
 
-    private int mapWidth;
-    private int mapHeight;
-    private int cellSize;
-    private ArrayList<Rectangle> walls;
     private ArrayList<Debris> debrisList;
 
     /**
@@ -31,13 +29,10 @@ public class RewardManager {
      * @param walls the list of walls in the map 
      */
     public RewardManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Debris> debrisList) {
+        super(mapWidth, mapHeight, cellSize, walls);
         rewards = new ArrayList<>();
         this.random = new Random();
         lastSpawnTime = System.currentTimeMillis();
-        this.mapWidth = mapWidth;
-        this.mapHeight = mapHeight;
-        this.cellSize = cellSize;
-        this.walls = walls;
         this.debrisList = debrisList;
         spawnChildren();
     }
@@ -57,38 +52,6 @@ public class RewardManager {
                 i--; 
             } 
         }
-    }
-
-    /**
-     * Checks if the reward bound intersects with another object
-     * @param bound the rectangle representing the bounds of the reward
-     * @param Objects the list of objects to check for intersections
-     * @return true if there is an intersection and false if there is no intersection
-     */
-    private boolean intersections(Rectangle bound, ArrayList<?> Objects) {
-        for (Object obj : Objects) {
-            Rectangle otherBound = getBounds(obj);
-            if (bound.intersects(otherBound)) {
-                return true;
-            } 
-        }
-        return false;
-    }
-
-    /**
-     * Gets the bounds of an object, can be a wall, reward or debris
-     * @param obj the object to get the bounds of
-     * @return a rectangle that represents the bounds
-     */
-    private Rectangle getBounds(Object obj) {
-        if (obj instanceof Rectangle) {
-            return (Rectangle) obj;
-        } else if (obj instanceof Reward) {
-            return ((Reward) obj).getBounds();
-        } else if (obj instanceof Debris) {
-            return ((Debris) obj).getBounds();
-        }
-        return null;
     }
 
     /**
@@ -145,17 +108,5 @@ public class RewardManager {
      */
     public ArrayList<Reward> getRewards() {
         return rewards;
-    }
-
-    /** @return the x-coordinate of a random position within the map boundaries and the cell size */
-    private int randomX() {
-        int cells = mapWidth / cellSize;
-        return  random.nextInt(cells) * cellSize;
-    }
-
-    /** @return the y-coordinate of a random position within the map boundaries and the cell size */
-    private int randomY() {
-        int cells = mapHeight / cellSize;
-        return  random.nextInt(cells) * cellSize;
     }
 }
