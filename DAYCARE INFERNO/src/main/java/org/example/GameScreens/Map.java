@@ -52,7 +52,7 @@ public class Map extends JPanel {
         mapParameters.gameLoopTimer = new javax.swing.Timer(100, e -> {
             if (mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !mapParameters.paused) {
                 mapParameters.gameTimer.update();
-                mapParameters.rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+                mapParameters.rewardManager.belongingInterval();
                 updateEnemies();
                 DebrisCollisions();
                 RewardCollisions();

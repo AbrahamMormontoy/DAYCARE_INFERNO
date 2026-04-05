@@ -73,9 +73,9 @@ public class Player extends MovingEntity {
      * @param scoreSystem the score system
      */
     public void collectChild(ScoreSystem scoreSystem) {
-    childrenCollected++;
-    scoreSystem.rewardForKid();
-}
+        childrenCollected++;
+        scoreSystem.rewardForKid();
+    }
 
     /**
      * Called when the player collects a personal belonging.
@@ -84,7 +84,7 @@ public class Player extends MovingEntity {
      * @param scoreSystem the score system
      */
     public void collectBelonging(ScoreSystem scoreSystem) {
-    scoreSystem.rewardForBelonging();
+        scoreSystem.rewardForBelonging();
     }
 
     /**

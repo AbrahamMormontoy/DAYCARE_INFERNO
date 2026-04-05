@@ -37,11 +37,8 @@ public class RewardManager extends StationaryEntityManager {
         spawnChildren();
     }
 
-    // Code smell fix this too long
     /**
      * Spawns 10 children in the map randomly
-     * @param mapWidth given by the map class to set the width boundaries
-     * @param mapHeight given by the map class to set the height boundaries
      */
     private void spawnChildren() {
         for (int i = 0; i < amountOfChildren; i++) {
@@ -66,13 +63,10 @@ public class RewardManager extends StationaryEntityManager {
         !intersections(boundReward, debrisList);
     }
 
-    // Can also be improved make the function refractor
     /**
      * Spawns a belonging in the map randomly, also makes sure that the belonging does not spawn on top of a wall or another reward
-     * @param mapWidth given by the map class to set the width boundaries 
-     * @param mapHeight given by the map class to set the height boundaries
      */
-    private void spawnBelonging(int mapWidth, int mapHeight) {
+    private void spawnBelonging() {
         boolean spawned = false;
         while (!spawned) {
             belonging = new Reward(randomX(), randomY(), Reward.RewardType.BELONGING, cellSize);
@@ -85,14 +79,12 @@ public class RewardManager extends StationaryEntityManager {
 
     /**
      * Spawns a belonging in the map every 20 seconds and removes it after 10 seconds
-     * @param mapWidth given by the map class to set the width boundaries
-     * @param mapHeight given by the map class to set the height boundaries
      */
-    public void belongingInterval(int mapWidth, int mapHeight) {
+    public void belongingInterval() {
         long currentTime = System.currentTimeMillis();
         /** Belonging spawns time  */
         if (currentTime - lastSpawnTime >= belongingSpawnInterval) {
-            spawnBelonging(mapWidth, mapHeight);
+            spawnBelonging();
             lastSpawnTime = currentTime;
         } 
         /** Belonging remove time */

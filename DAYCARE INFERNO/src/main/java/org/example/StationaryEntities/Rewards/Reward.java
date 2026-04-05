@@ -35,6 +35,7 @@ public class Reward extends StationaryEntity{
         this.collected = false;
         this.num = (int)(Math.random()*3);
     }
+    
     /** 
      * Collision bounds for the reward
      * @return rectangle representing the bounds of the reward

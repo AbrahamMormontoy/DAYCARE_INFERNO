@@ -78,7 +78,7 @@ public class RewardManagerTest {
      */
     @Test
     void spawnBelongingTest() {
-        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+        rewardManager.belongingInterval();
 
         ArrayList<Reward> rewards = rewardManager.getRewards();
 
@@ -102,7 +102,7 @@ public class RewardManagerTest {
 
         /** Force belonging spawn on next check */
         setField(rewardManager, "lastSpawnTime", System.currentTimeMillis() - 1000L);
-        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+        rewardManager.belongingInterval();
 
         int belongingCountDuring = 0;
         for (Reward reward : rewardManager.getRewards()) {
@@ -116,7 +116,7 @@ public class RewardManagerTest {
 
         /**  Wait enough for belonging to expire, but not enough for a new spawn */
         Thread.sleep(40);
-        rewardManager.belongingInterval(PANEL_SIZE, PANEL_SIZE);
+        rewardManager.belongingInterval();
 
         int belongingCountAfter = 0;
         for (Reward r : rewardManager.getRewards()) {
