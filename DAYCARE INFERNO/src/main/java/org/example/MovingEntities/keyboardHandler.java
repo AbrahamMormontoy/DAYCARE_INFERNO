@@ -29,35 +29,50 @@ public class keyboardHandler extends KeyAdapter  {
      * Uses WASD or arrow keys for movement.
      */
     @Override
-    public void keyPressed(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_ESCAPE:
-                map.togglePause();
-                break;
-            case KeyEvent.VK_UP:
-            case KeyEvent.VK_W:
-                map.updateDirection(Direction.Up);
-                map.movePlayer(0, -step);
-                break;
-            case KeyEvent.VK_DOWN:
-            case KeyEvent.VK_S:
-                map.updateDirection(Direction.Down);
-                map.movePlayer(0, step);
-                break;
-            case KeyEvent.VK_LEFT:
-            case KeyEvent.VK_A:
-                map.updateDirection(Direction.Left);
-                map.movePlayer(-step, 0);
-                break;
-            case KeyEvent.VK_RIGHT:
-            case KeyEvent.VK_D:
-                map.updateDirection(Direction.Right);
-                map.movePlayer(step, 0);
-                break;
-            default:
-                break;
-        }
+public void keyPressed(KeyEvent e) {
+
+    Direction direction = null;
+    int dx = 0;
+    int dy = 0;
+
+    switch (e.getKeyCode()) {
+
+        case KeyEvent.VK_ESCAPE:
+            map.togglePause();
+            return;
+
+        case KeyEvent.VK_UP:
+        case KeyEvent.VK_W:
+            direction = Direction.Up;
+            dy = -step;
+            break;
+
+        case KeyEvent.VK_DOWN:
+        case KeyEvent.VK_S:
+            direction = Direction.Down;
+            dy = step;
+            break;
+
+        case KeyEvent.VK_LEFT:
+        case KeyEvent.VK_A:
+            direction = Direction.Left;
+            dx = -step;
+            break;
+
+        case KeyEvent.VK_RIGHT:
+        case KeyEvent.VK_D:
+            direction = Direction.Right;
+            dx = step;
+            break;
+
+        default:
+            return;
     }
+
+    // Apply movement once (no duplication)
+    map.updateDirection(direction);
+    map.movePlayer(dx, dy);
+}
         
     
     @Override

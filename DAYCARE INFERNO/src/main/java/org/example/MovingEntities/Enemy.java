@@ -11,18 +11,19 @@ public class Enemy extends MovingEntity {
 
     private int speed;
 
-    // Direction system
     private MovingEntityDirection direction = new MovingEntityDirection();
     private MovingEntityDirection.Direction lastDirection = MovingEntityDirection.Direction.Down;
 
     private Random random = new Random();
 
-    /** */
     public Enemy(int x, int y, int speed, int width, int height) {
         super(x, y, width, height);
         this.speed = speed;
     }
 
+    /**
+     * Updates enemy each frame
+     */
     public void update(Player player, GameStateSelector gameStateSelector, List<Rectangle> walls) {
         chasePlayerSmart(player, walls);
 
@@ -31,59 +32,80 @@ public class Enemy extends MovingEntity {
         }
     }
 
-    // Too long, refractor code review
     /**
-     * - wall collision check
-     * - avoids reverse direction
-     * - random fallback (prevents stuck)
+     * Main AI movement (clean version)
      */
     public void chasePlayerSmart(Player player, List<Rectangle> walls) {
+        List<MoveOption> moves = getValidMoves(player, walls);
 
-        ArrayList<MoveOption> validMoves = new ArrayList<>();
+        if (moves.isEmpty()) return;
 
-        // Try all directions
-        addMoveIfValid(validMoves, x + speed, y, MovingEntityDirection.Direction.Right, player, walls);
-        addMoveIfValid(validMoves, x - speed, y, MovingEntityDirection.Direction.Left, player, walls);
-        addMoveIfValid(validMoves, x, y + speed, MovingEntityDirection.Direction.Down, player, walls);
-        addMoveIfValid(validMoves, x, y - speed, MovingEntityDirection.Direction.Up, player, walls);
+        MoveOption chosenMove = chooseMove(moves);
 
-        if (validMoves.isEmpty()) return;
+        if (chosenMove == null) {
+            chosenMove = getRandomMove(moves);
+        }
 
-        MoveOption bestMove = null;
-        MoveOption reverseMove = null;
+        applyMove(chosenMove);
+    }
 
-        for (MoveOption move : validMoves) {
+    /**
+     * Generate all valid moves (no wall collision)
+     */
+    private List<MoveOption> getValidMoves(Player player, List<Rectangle> walls) {
+        List<MoveOption> moves = new ArrayList<>();
 
+        addMoveIfValid(moves, x + speed, y, MovingEntityDirection.Direction.Right, player, walls);
+        addMoveIfValid(moves, x - speed, y, MovingEntityDirection.Direction.Left, player, walls);
+        addMoveIfValid(moves, x, y + speed, MovingEntityDirection.Direction.Down, player, walls);
+        addMoveIfValid(moves, x, y - speed, MovingEntityDirection.Direction.Up, player, walls);
+
+        return moves;
+    }
+
+    /**
+     * Choose best move (greedy + no reverse)
+     */
+    private MoveOption chooseMove(List<MoveOption> moves) {
+        MoveOption best = null;
+        MoveOption reverse = null;
+
+        for (MoveOption move : moves) {
             if (isReverse(move.dir, lastDirection)) {
-                if (reverseMove == null || move.distance < reverseMove.distance) {
-                    reverseMove = move;
-                }
+                reverse = pickCloser(reverse, move);
             } else {
-                if (bestMove == null || move.distance < bestMove.distance) {
-                    bestMove = move;
-                }
+                best = pickCloser(best, move);
             }
         }
 
-        MoveOption chosenMove = (bestMove != null) ? bestMove : reverseMove;
-
-        // fallback to random if still stuck
-        if (chosenMove == null) {
-            chosenMove = getRandomMove(validMoves);
-        }
-
-        if (chosenMove != null) {
-            this.x = chosenMove.nextX;
-            this.y = chosenMove.nextY;
-
-            this.lastDirection = chosenMove.dir;
-            this.direction.setDirection(chosenMove.dir);
-        }
+        return (best != null) ? best : reverse;
     }
 
+    /**
+     * Pick closer move based on distance
+     */
+    private MoveOption pickCloser(MoveOption current, MoveOption candidate) {
+        if (current == null || candidate.distance < current.distance) {
+            return candidate;
+        }
+        return current;
+    }
 
     /**
-     * Adds valid move (no wall collision)
+     * Apply movement and update direction
+     */
+    private void applyMove(MoveOption move) {
+        if (move == null) return;
+
+        this.x = move.nextX;
+        this.y = move.nextY;
+
+        this.lastDirection = move.dir;
+        this.direction.setDirection(move.dir);
+    }
+
+    /**
+     * Adds valid move if no wall collision
      */
     private void addMoveIfValid(List<MoveOption> moves, int nextX, int nextY,
                                MovingEntityDirection.Direction dir,
@@ -110,27 +132,35 @@ public class Enemy extends MovingEntity {
     }
 
     /**
-     * Manhattan distance (grid-friendly)
+     * Manhattan distance (grid movement)
      */
     private int manhattanDistance(int x1, int y1, int x2, int y2) {
         return Math.abs(x1 - x2) + Math.abs(y1 - y2);
     }
 
-    // Compicated statement, refractor
     /**
-     * Prevents immediate reverse movement
+     * Checks if move reverses direction
      */
     private boolean isReverse(MovingEntityDirection.Direction d1,
                               MovingEntityDirection.Direction d2) {
-
-        return (d1 == MovingEntityDirection.Direction.Up && d2 == MovingEntityDirection.Direction.Down) ||
-               (d1 == MovingEntityDirection.Direction.Down && d2 == MovingEntityDirection.Direction.Up) ||
-               (d1 == MovingEntityDirection.Direction.Left && d2 == MovingEntityDirection.Direction.Right) ||
-               (d1 == MovingEntityDirection.Direction.Right && d2 == MovingEntityDirection.Direction.Left);
+        return getOpposite(d1) == d2;
     }
 
     /**
-     * Random fallback (anti-stuck)
+     * Returns opposite direction
+     */
+    private MovingEntityDirection.Direction getOpposite(MovingEntityDirection.Direction dir) {
+        switch (dir) {
+            case Up: return MovingEntityDirection.Direction.Down;
+            case Down: return MovingEntityDirection.Direction.Up;
+            case Left: return MovingEntityDirection.Direction.Right;
+            case Right: return MovingEntityDirection.Direction.Left;
+        }
+        return dir;
+    }
+
+    /**
+     * Random fallback
      */
     private MoveOption getRandomMove(List<MoveOption> moves) {
         return moves.get(random.nextInt(moves.size()));
@@ -151,10 +181,8 @@ public class Enemy extends MovingEntity {
         return direction.getDirection();
     }
 
-
-    // Refractor this, too long
     /**
-     * Helper class
+     * Represents a possible movement option
      */
     private static class MoveOption {
         int nextX;
