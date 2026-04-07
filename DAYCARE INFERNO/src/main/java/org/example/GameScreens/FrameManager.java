@@ -49,7 +49,6 @@ public class FrameManager {
         frame.add(menuScreen);
         frame.revalidate();
         frame.repaint();
-        System.exit(0);
     }
 
     /**
