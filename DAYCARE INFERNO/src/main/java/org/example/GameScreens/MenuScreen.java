@@ -12,9 +12,16 @@ public class MenuScreen extends JPanel {
         YouWin
     }
 
-    // Refractor this 
     private final Image backgroundImage;
 
+    /**
+     * Constructor for the MenuScreen class.
+     * @param mode menu mode game over or you win
+     * @param gameState current game state
+     * @param parentFrame active frame object
+     * @param onReplay action to perform when replay button is clicked
+     * @param onMenu action to perform when menu button is clicked
+     */
     public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay, Runnable onMenu) {
         setLayout(null);
         setPreferredSize(new Dimension(768, 768));
