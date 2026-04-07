@@ -48,7 +48,7 @@ public class Render extends JFrame {
     public void loadSprites(){
         floor = loadImg("assets/Floor.png");
         wall = loadImg("assets/Wall.png");
-        debris = loadImg("assets/Debris.png");
+        debris = loadImg("assets/debris.png");
 
         playerFront = loadImg("assets/DWFront.png");
         playerBack = loadImg("assets/DWBack.png");

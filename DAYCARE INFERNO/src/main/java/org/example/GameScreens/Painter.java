@@ -32,10 +32,9 @@ public class Painter implements Serializable {
     }
 
     void drawDebris(Graphics2D g2d) {
-        g2d.setColor(Color.GRAY);
         for (Debris debris : map.getMapParameters().debrisList) {
             if (!debris.isHit()) {
-                g2d.fill(debris.getBounds());
+                debris.draw(g2d);
             }
         }
     }
