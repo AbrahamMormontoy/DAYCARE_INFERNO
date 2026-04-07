@@ -15,7 +15,7 @@ import org.example.StationaryEntities.Rewards.Reward;
 import org.example.GameState.GameStateSelector;
 import org.example.MovingEntities.Enemy;
 import org.example.MovingEntities.MovingEntityDirection;
-import org.example.MovingEntities.keyboardHandler;
+import org.example.MovingEntities.KeyboardHandler;
 import org.example.Visuals.Render;
 
 public class Map extends JPanel {
@@ -44,7 +44,7 @@ public class Map extends JPanel {
 
         setPreferredSize(new Dimension(PANEL_SIZE, PANEL_SIZE));
         setFocusable(true);
-        addKeyListener(new keyboardHandler(this, STEP));
+        addKeyListener(new KeyboardHandler(this, STEP));
     }
 
     public int StartGame() {

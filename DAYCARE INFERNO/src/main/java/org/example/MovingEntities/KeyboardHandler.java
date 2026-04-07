@@ -9,7 +9,7 @@ import org.example.MovingEntities.MovingEntityDirection.Direction;
 /**
  * Handles the keyboard input for the game. Listens for key presses and releases.
  */
-public class keyboardHandler extends KeyAdapter  {
+public class KeyboardHandler extends KeyAdapter  {
     private Map map;
     private int step;
     
@@ -18,7 +18,7 @@ public class keyboardHandler extends KeyAdapter  {
      * @param map the map object to control the player's movement
      * @param step amount of pixels the player moves determined by the cell size
      */
-    public keyboardHandler(Map map, int step) {
+    public KeyboardHandler(Map map, int step) {
         this.map = map;
         this.step = step;
     }
