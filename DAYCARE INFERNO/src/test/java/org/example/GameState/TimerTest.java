@@ -29,7 +29,7 @@ public class TimerTest {
      */
     @Test
     void getRemainingTime(){
-        assertEquals((long)120, timer.getRemainingTime());
+        assertEquals((long)90, timer.getRemainingTime());
     }
     /**
      * Test pause when pause is intially false
