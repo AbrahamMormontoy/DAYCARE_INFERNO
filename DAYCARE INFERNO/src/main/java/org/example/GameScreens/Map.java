@@ -47,6 +47,11 @@ public class Map extends JPanel {
         addKeyListener(new KeyboardHandler(this, STEP));
     }
 
+    /**
+     * Starts the game loop and updates the game state every 100 milliseconds.
+     * In this loop it will have the main game logic such as the collisions, enemy updates and win or lose conditions.
+     * @return 0 when the game runs correctly
+     */
     public int StartGame() {
         mapParameters.gameState.setCurrentGameStateRunning();
         mapParameters.gameLoopTimer = new javax.swing.Timer(100, e -> {
