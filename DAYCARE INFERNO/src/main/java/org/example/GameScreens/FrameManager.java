@@ -5,6 +5,12 @@ import org.example.GameState.GameStateSelector;
 import javax.swing.*;
 
 public class FrameManager {
+
+    /**
+     * Initializes the frame to the start screen
+     * @param gameState current game state
+     * @param frame active frame object
+     */
     public static void initializeFrame(GameStateSelector gameState, JFrame frame) {
         StartScreen startScreen = new StartScreen(gameState, frame,
                 () -> gameState.setCurrentGameStateRunning());
@@ -14,6 +20,11 @@ public class FrameManager {
         frame.repaint();
     }
 
+    /**
+     * Removes current panel and replaces it with a running game Map
+     * @param gameState current game state
+     * @param frame active frame object
+     */
     public static void switchToGameRunning(JFrame frame, GameStateSelector gameState) {
         frame.getContentPane().removeAll();
         Map panel = new Map(gameState);
@@ -25,6 +36,11 @@ public class FrameManager {
         panel.StartGame();
     }
 
+    /**
+     * Removes current panel and replaces it with an End Screen
+     * @param gameState current game state
+     * @param frame active frame object
+     */
     public static void switchToEndMenu(JFrame frame, MenuScreen.MenuMode menuMode, GameStateSelector gameState) {
         frame.getContentPane().removeAll();
         MenuScreen menuScreen = new MenuScreen(menuMode, gameState, frame,
@@ -35,6 +51,11 @@ public class FrameManager {
         frame.repaint();
     }
 
+    /**
+     * Removes current panel and replaces it with start screen
+     * @param gameState current game state
+     * @param frame active frame object
+     */
     public static void switchToStartScreen(JFrame frame, GameStateSelector gameState) {
         frame.getContentPane().removeAll();
         StartScreen startScreen = new StartScreen(gameState, frame,
@@ -44,6 +65,11 @@ public class FrameManager {
         frame.repaint();
     }
 
+    /**
+     * Removes current panel and replaces it with HowToPlay screen
+     * @param gameState current game state
+     * @param frame active frame object
+     */
     public static void switchToHowToPlay(JFrame frame, GameStateSelector gameState) {
         frame.getContentPane().removeAll();
         HowToPlayScreen howToPlayScreen = new HowToPlayScreen(frame,
