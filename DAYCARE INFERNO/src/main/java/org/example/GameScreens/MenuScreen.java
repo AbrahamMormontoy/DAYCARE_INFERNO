@@ -66,7 +66,7 @@ public class MenuScreen extends JPanel {
 
         replayButton.addActionListener(e -> onReplay.run());
         menuButton.addActionListener(e -> onMenu.run());
-        quitButton.addActionListener(e -> parentFrame.dispose());
+        quitButton.addActionListener(e -> System.exit(0));
 
         add(replayButton);
         add(menuButton);

@@ -66,7 +66,7 @@ public class StartScreen extends JPanel {
 
         playButton.addActionListener(e -> onPlay.run());
         howToPlayButton.addActionListener(e -> gameState.setCurrentGameState(GameStateSelector.GameStates.HowToPlay));
-        quitButton.addActionListener(e -> parentFrame.dispose());
+        quitButton.addActionListener(e -> System.exit(0));
 
         add(playButton);
         add(howToPlayButton);
