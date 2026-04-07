@@ -35,6 +35,10 @@ public class MapParameters implements Serializable {
     ArrayList<Enemy> enemies;
     ArrayList<Debris> debrisList;
 
+    /**
+     * Stores all the basic data needed by the Map.java class
+     * @param currentGameState
+     */
     public MapParameters(GameStateSelector currentGameState) {
 
         this.roomData = new RoomData(PANEL_SIZE);
