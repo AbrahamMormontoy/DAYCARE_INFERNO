@@ -26,6 +26,8 @@ public abstract class MovingEntity {
      * Constructs a moving entity at the specified position.
      * @param x the initial x-coordinate of the entity
      * @param y the initial y-coordinate of the entity
+     * @param width the width of the entity
+     * @param height the height of the entity
      */
     public MovingEntity(int x, int y, int width, int height) {
         this.x = x;

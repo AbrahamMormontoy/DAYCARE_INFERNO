@@ -2,6 +2,9 @@ package org.example.Visuals;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * Class that holds all the data for the rooms and walls in the game, as well as the exit and scoreboard zone
+ */
 public class RoomData {
 
     private final int sq;
@@ -14,7 +17,7 @@ public class RoomData {
     /**
      * RoomData Constructor, sets up an ArrayList of Rooms and Walls and defines the
      * size of a single 'square' game tile.
-     * @param size
+     * @param size the size of the map in pixels, must be a multiple of 64
      */
     public RoomData(int size) {
         this.walls = new  ArrayList<Rectangle>();
@@ -49,6 +52,10 @@ public class RoomData {
         return exit;
     }
 
+    /**
+     * Basic getter for scoreboard zone
+     * @return scoreboard zone rectangle
+     */
     public Rectangle getScoreboard_zone() {
         return scoreboard_zone;
     }

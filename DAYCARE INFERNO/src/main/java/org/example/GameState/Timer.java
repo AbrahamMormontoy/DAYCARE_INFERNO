@@ -83,6 +83,7 @@ public class Timer {
 
     /**
      * getter for paused for testing purposes
+     * @return true if puased and false if not paused
      */
     public boolean getPaused(){
         return paused;

@@ -37,6 +37,8 @@ public class Player extends MovingEntity {
      *
      * @param x the starting x-coordinate of the player
      * @param y the starting y-coordinate of the player
+     * @param width the width of the player's hitbox
+     * @param height the height of the player's hitbox
      */
     public Player(int x, int y, int width, int height) {
         super(x, y, width, height);
@@ -70,6 +72,8 @@ public class Player extends MovingEntity {
     /**
      * Called when the player steps on debris.
      * Reduces the player's local score and causes a stun effect.
+     * 
+     * @param scoreSystem the score system
      */
     public void hitDebris(ScoreSystem scoreSystem) {
         stunned = true;

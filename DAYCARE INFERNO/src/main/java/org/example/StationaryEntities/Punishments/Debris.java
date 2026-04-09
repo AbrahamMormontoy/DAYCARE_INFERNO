@@ -27,6 +27,12 @@ public class Debris extends StationaryEntity {
 
     boolean hit; // Indicates whether the debris has been hit by the player
 
+    /**
+     * Constructor for the Debris class.
+     * @param x the x coordinate of the debris
+     * @param y the y coordinate of the debris
+     * @param size the size of the debris
+     */
     public Debris(int x, int y, int size) {
         super(x, y, size);
         this.hit = false; // Initialize hit status to false

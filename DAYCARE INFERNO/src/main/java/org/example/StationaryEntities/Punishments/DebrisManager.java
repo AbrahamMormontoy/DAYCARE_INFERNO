@@ -7,6 +7,9 @@ import org.example.StationaryEntities.StationaryEntityManager;
 
 import java.awt.Rectangle;
 
+/**
+ * Class that manages the debris, a punishment in the game that blocks the player and must be avoided
+ */
 public class DebrisManager extends StationaryEntityManager {
     private ArrayList<Debris> debrisList;
     private int amountOfDebris = 10;
@@ -20,6 +23,7 @@ public class DebrisManager extends StationaryEntityManager {
      * @param mapHeight the height of the map to spawn the rewards
      * @param cellSize the size of each cell in the grid
      * @param walls the list of walls in the map 
+     * @param rewards the list of rewards in the map
      */
     public DebrisManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Reward> rewards) {
         super(mapWidth, mapHeight, cellSize, walls);

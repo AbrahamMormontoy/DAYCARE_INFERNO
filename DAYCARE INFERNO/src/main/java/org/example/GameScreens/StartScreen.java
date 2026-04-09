@@ -5,6 +5,9 @@ import org.example.GameState.GameStateSelector;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Class that represents the start screen of the game, with buttons to start the game, view the how to play screen, and quit the game
+ */
 public class StartScreen extends JPanel {
 
     private Image backgroundImage;
@@ -12,9 +15,9 @@ public class StartScreen extends JPanel {
     // Refractor this 
     /**
      * Builds the Start Screen
-     * @param gameState
-     * @param parentFrame
-     * @param onPlay
+     * @param gameState the game state selector to switch to the how to play screen 
+     * @param parentFrame the parent JFrame to which this panel belongs
+     * @param onPlay the action to perform when the play button is pressed
      */
     public StartScreen(GameStateSelector gameState, JFrame parentFrame, Runnable onPlay) {
         setLayout(null);
@@ -72,7 +75,11 @@ public class StartScreen extends JPanel {
         add(howToPlayButton);
         add(quitButton);
     }
-
+    
+    /**
+     * Paints the background image of the start screen
+     * @param g the Graphics object to paint on
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

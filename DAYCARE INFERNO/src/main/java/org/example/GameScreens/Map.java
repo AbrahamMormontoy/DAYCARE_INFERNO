@@ -18,6 +18,9 @@ import org.example.MovingEntities.MovingEntityDirection;
 import org.example.MovingEntities.KeyboardHandler;
 import org.example.Visuals.Render;
 
+/**
+ * Class that represents the main game screen where the player moves around, collects rewards, avoids debris and enemies 
+ * */
 public class Map extends JPanel {
 
     private static final int PANEL_SIZE = 768;
@@ -34,6 +37,7 @@ public class Map extends JPanel {
     /**
      * Constructor for the Map class.
      * Initializes the game components and starts the game loop.
+     * @param currentGameState the current game state to initialize the map with
      */
     public Map(GameStateSelector currentGameState) {
 
@@ -187,6 +191,10 @@ public class Map extends JPanel {
         }
     }
     
+    /**
+     * Updates the direction the player is facing based on keyboard input.
+     * @param d the direction the player is facing
+     */
     public void updateDirection(MovingEntityDirection.Direction d){
         mapParameters.direction.setDirection(d);
     }
@@ -232,6 +240,7 @@ public class Map extends JPanel {
 
     /**
      * Displays the win screen if the game is won.
+     * @return true if the game is won and false otherwise
      */
     public boolean winGameScreen() {
         return mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon;
@@ -239,6 +248,7 @@ public class Map extends JPanel {
 
     /**
      * Displays the loss screen if the game is over.
+     * @return true if the game is over and false otherwise
      */
     public boolean loseGameScreen() {
         return mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver;
@@ -261,6 +271,9 @@ public class Map extends JPanel {
         repaint();
     }
 
+    /**
+     * @return the map parameters object containing all game data and state information
+     */
     public MapParameters getMapParameters() {
         return mapParameters;
     }

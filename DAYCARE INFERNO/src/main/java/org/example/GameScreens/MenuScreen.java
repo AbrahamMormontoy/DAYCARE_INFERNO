@@ -5,8 +5,14 @@ import org.example.GameState.GameStateSelector;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Class that represents the menu screen of the game, which is shown when the game is over or when the player wins, with buttons to replay, go to the main menu, or quit
+ */
 public class MenuScreen extends JPanel {
 
+    /**
+     * Enum that represents if win or loss menu displayed
+     */
     public enum MenuMode {
         GameOver,
         YouWin
@@ -80,6 +86,10 @@ public class MenuScreen extends JPanel {
         add(quitButton);
     }
 
+    /**
+     * Paints the background image of the menu screen
+     * @param g the Graphics object to paint on
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

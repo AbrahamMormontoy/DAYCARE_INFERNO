@@ -8,6 +8,9 @@ import org.example.Visuals.Render;
 import java.awt.*;
 import java.io.Serializable;
 
+/**
+ * Class that handles all the drawing for the game, including the rooms, walls, enemies, rewards, debris, and HUD text
+ */
 public class Painter implements Serializable {
 
     private final Map map;

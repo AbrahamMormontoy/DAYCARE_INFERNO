@@ -144,6 +144,7 @@ public class Render extends JFrame {
      * draws Enemy
      * 
      * @param g graphics2d object
+     * @param enemy the enemy to be drawn for directions
      */
     public void drawEnemy(Graphics2D g, Enemy enemy){
         switch (enemy.getCurrentDirection()){

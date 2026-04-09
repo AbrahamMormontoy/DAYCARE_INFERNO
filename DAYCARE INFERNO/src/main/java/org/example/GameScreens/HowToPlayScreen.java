@@ -3,6 +3,9 @@ package org.example.GameScreens;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Class that represents the how to play screen, a static screen that shows the controls and instructions for the game
+ */
 public class HowToPlayScreen extends JPanel {
 
     private final Image backgroundImage;
@@ -10,8 +13,8 @@ public class HowToPlayScreen extends JPanel {
     // Refractor this
     /**
      * Builds the How to Play Screen
-     * @param parentFrame
-     * @param onBack
+     * @param parentFrame the parent JFrame to which this panel belongs
+     * @param onBack the action to perform when the back button is pressed
      */
     public HowToPlayScreen(JFrame parentFrame, Runnable onBack) {
         setLayout(null);
@@ -44,6 +47,10 @@ public class HowToPlayScreen extends JPanel {
         add(menuButton);
     }
 
+    /**
+     * Paints the background image of the how to play screen
+     * @param g the Graphics object to paint on
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);

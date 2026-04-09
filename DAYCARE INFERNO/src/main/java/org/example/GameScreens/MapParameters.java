@@ -14,6 +14,9 @@ import org.example.Visuals.RoomData;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+/**
+ * Class that stores all the parameters for the map, including the player, enemies, debris, rewards, rooms, walls, score system, and timer
+ */
 public class MapParameters implements Serializable {
 
     private static final int PANEL_SIZE = 768;
@@ -37,7 +40,7 @@ public class MapParameters implements Serializable {
 
     /**
      * Stores all the basic data needed by the Map.java class
-     * @param currentGameState
+     * @param currentGameState the game state selector to manage the game states and transitions
      */
     public MapParameters(GameStateSelector currentGameState) {
 

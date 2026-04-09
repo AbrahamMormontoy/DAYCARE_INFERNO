@@ -27,6 +27,7 @@ public class RewardManager extends StationaryEntityManager {
      * @param mapHeight the height of the map to spawn the rewards
      * @param cellSize the size of each cell in the grid
      * @param walls the list of walls in the map 
+     * @param debrisList the list of debris in the map 
      */
     public RewardManager(int mapWidth, int mapHeight, int cellSize, ArrayList<Rectangle> walls, ArrayList<Debris> debrisList) {
         super(mapWidth, mapHeight, cellSize, walls);

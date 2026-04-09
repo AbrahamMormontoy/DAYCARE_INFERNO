@@ -5,6 +5,9 @@ import org.example.GameState.GameStateSelector;
 
 import javax.swing.*;
 
+/**
+ * Main class that initializes the game and manages the game state transitions
+ */
 public class Main {
     public static void main(String[] args) {
         JFrame frame = new JFrame("DAYCARE INFERNO");
