@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RoomData.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.Visuals</a> &gt; <span class="el_source">RoomData.java</span></div><h1>RoomData.java</h1><pre class="source lang-java linenums">package org.example.Visuals;
+import java.awt.*;
+import java.util.ArrayList;
+
+/**
+ * Class that holds all the data for the rooms and walls in the game, as well as the exit and scoreboard zone
+ */
+public class RoomData {
+
+    private final int sq;
+    private final int size;
+    private ArrayList&lt;Rectangle&gt; walls;
+    private ArrayList&lt;Rectangle&gt; rooms;
+    private Rectangle exit;
+    private Rectangle scoreboard_zone;
+
+    /**
+     * RoomData Constructor, sets up an ArrayList of Rooms and Walls and defines the
+     * size of a single 'square' game tile.
+     * @param size the size of the map in pixels, must be a multiple of 64
+     */
+<span class="fc" id="L22">    public RoomData(int size) {</span>
+<span class="fc" id="L23">        this.walls = new  ArrayList&lt;Rectangle&gt;();</span>
+<span class="fc" id="L24">        this.rooms = new ArrayList&lt;Rectangle&gt;();</span>
+<span class="fc" id="L25">        this.exit = new Rectangle(0,0,0,0);</span>
+<span class="fc" id="L26">        this.size = size;</span>
+<span class="fc" id="L27">        this.sq = size / 64;</span>
+<span class="fc" id="L28">        BuildLevelZero();</span>
+<span class="fc" id="L29">    }</span>
+
+    /**
+     * Basic getter for walls
+     * @return ArrayList of all Walls in the current level
+     */
+    public ArrayList&lt;Rectangle&gt; getWalls() {
+<span class="fc" id="L36">        return walls;</span>
+    }
+
+    /**
+     * Basic getter for rooms
+     * @return ArrayList of all Rooms in the current level
+     */
+    public ArrayList&lt;Rectangle&gt; getRooms() {
+<span class="nc" id="L44">        return rooms;</span>
+    }
+
+    /**
+     * Basic getter for exit
+     * @return exit rectangle
+     */
+    public Rectangle getExit() {
+<span class="fc" id="L52">        return exit;</span>
+    }
+
+    /**
+     * Basic getter for scoreboard zone
+     * @return scoreboard zone rectangle
+     */
+    public Rectangle getScoreboard_zone() {
+<span class="nc" id="L60">        return scoreboard_zone;</span>
+    }
+
+    /**
+     * Builds the basic 'Level Zero', the default level.
+     * Hard-coded rooms and walls
+      */
+    private void BuildLevelZero(){
+
+        // BOTTOM OF MAP WALL FOR SCORE AREA
+
+<span class="fc" id="L71">        walls.add(new Rectangle(sq, size - sq * 8, size - sq * 2, sq * 7));</span>
+
+        // OTHER WALLS
+
+<span class="fc" id="L75">        walls.add(new Rectangle(0, 0, size, sq));</span>
+<span class="fc" id="L76">        walls.add(new Rectangle(0, sq, sq, size - sq));</span>
+<span class="fc" id="L77">        walls.add(new Rectangle(0, size - sq, size, sq));</span>
+<span class="fc" id="L78">        walls.add(new Rectangle(size - sq, 0, sq, size - sq));</span>
+
+
+<span class="fc" id="L81">        walls.add(new Rectangle(sq * 4, 0, sq, sq * 24));</span>
+<span class="fc" id="L82">        walls.add(new Rectangle(sq * 8, sq * 23, sq * 10, sq));</span>
+<span class="fc" id="L83">        walls.add(new Rectangle(sq * 17, sq * 14, sq, sq * 10));</span>
+<span class="fc" id="L84">        walls.add(new Rectangle(sq * 17, sq * 9, sq, sq * 2));</span>
+<span class="fc" id="L85">        walls.add(new Rectangle(sq * 4, sq * 8, sq * 14, sq));</span>
+
+<span class="fc" id="L87">        walls.add(new Rectangle(sq * 12, sq * 4, sq * 24, sq));</span>
+<span class="fc" id="L88">        walls.add(new Rectangle(sq * 21, sq * 4, sq, sq * 14));</span>
+<span class="fc" id="L89">        walls.add(new Rectangle(sq * 21, sq * 21, sq, sq * 12));</span>
+<span class="fc" id="L90">        walls.add(new Rectangle(sq * 40, sq * 4, sq * 8, sq));</span>
+
+<span class="fc" id="L92">        walls.add(new Rectangle(sq * 17, sq * 27, sq, sq * 10));</span>
+<span class="fc" id="L93">        walls.add(new Rectangle(0, sq * 27, sq * 10, sq));</span>
+<span class="fc" id="L94">        walls.add(new Rectangle(sq * 13, sq * 27, sq, sq * 12));</span>
+<span class="fc" id="L95">        walls.add(new Rectangle(0, sq * 39, sq * 14, sq));</span>
+<span class="fc" id="L96">        walls.add(new Rectangle(sq * 17, sq * 37, sq * 16, sq));</span>
+
+<span class="fc" id="L98">        walls.add(new Rectangle(sq * 21, sq * 32, sq * 12, sq));</span>
+<span class="fc" id="L99">        walls.add(new Rectangle(sq * 21, sq * 17, sq * 6, sq));</span>
+<span class="fc" id="L100">        walls.add(new Rectangle(sq * 30, sq * 17, sq * 6, sq));</span>
+<span class="fc" id="L101">        walls.add(new Rectangle(sq * 36, sq * 8, sq, sq * 10));</span>
+<span class="fc" id="L102">        walls.add(new Rectangle(sq * 36, sq * 4, sq, sq));</span>
+<span class="fc" id="L103">        walls.add(new Rectangle(sq * 40, sq * 8, sq, sq * 15));</span>
+<span class="fc" id="L104">        walls.add(new Rectangle(sq * 48, sq * 4, sq, sq * 15));</span>
+
+<span class="fc" id="L106">        walls.add(new Rectangle(sq * 48, sq * 9, sq * 6, sq));</span>
+<span class="fc" id="L107">        walls.add(new Rectangle(sq * 57, sq * 9, sq * 6, sq));</span>
+<span class="fc" id="L108">        walls.add(new Rectangle(sq * 48, sq * 19, sq * 6, sq));</span>
+<span class="fc" id="L109">        walls.add(new Rectangle(sq * 57, sq * 19, sq * 6, sq));</span>
+
+<span class="fc" id="L111">        walls.add(new Rectangle(sq * 40, sq * 26, sq, sq * 10));</span>
+<span class="fc" id="L112">        walls.add(new Rectangle(sq * 40, sq * 36, sq * 10, sq));</span>
+<span class="fc" id="L113">        walls.add(new Rectangle(sq * 53, sq * 36, sq * 10, sq));</span>
+<span class="fc" id="L114">        walls.add(new Rectangle(sq * 36, sq * 21, sq, sq * 28));</span>
+<span class="fc" id="L115">        walls.add(new Rectangle(sq * 32, sq * 21, sq, sq * 6));</span>
+<span class="fc" id="L116">        walls.add(new Rectangle(sq * 22, sq * 21, sq * 3, sq));</span>
+<span class="fc" id="L117">        walls.add(new Rectangle(sq * 28, sq * 21, sq * 4, sq));</span>
+<span class="fc" id="L118">        walls.add(new Rectangle(sq * 32, sq * 30, sq, sq * 2));</span>
+
+        // bottom loop-around
+<span class="fc" id="L121">        walls.add(new Rectangle(sq * 4, sq * 43, sq * 20, sq));</span>
+<span class="fc" id="L122">        walls.add(new Rectangle(sq * 4, sq * 43, sq, sq * 10));</span>
+<span class="fc" id="L123">        walls.add(new Rectangle(sq * 4, sq * 52, sq * 8, sq));</span>
+<span class="fc" id="L124">        walls.add(new Rectangle(sq * 15, sq * 52, sq * 45, sq));</span>
+<span class="fc" id="L125">        walls.add(new Rectangle(sq * 59, sq * 40, sq, sq * 12));</span>
+
+<span class="fc" id="L127">        walls.add(new Rectangle(sq * 46, sq * 40, sq * 13, sq));</span>
+<span class="fc" id="L128">        walls.add(new Rectangle(sq * 37, sq * 40, sq * 6, sq));</span>
+<span class="fc" id="L129">        walls.add(new Rectangle(sq * 25, sq * 48, sq * 11, sq));</span>
+<span class="fc" id="L130">        walls.add(new Rectangle(sq * 24, sq * 41, sq, sq * 8));</span>
+
+        // LEVEL ZERO ROOMS
+
+<span class="fc" id="L134">        rooms.add(new Rectangle(sq * 5, sq * 9, sq * 12, sq * 14));</span>
+<span class="fc" id="L135">        rooms.add(new Rectangle(sq * 22, sq * 5, sq * 14, sq * 12));</span>
+<span class="fc" id="L136">        rooms.add(new Rectangle(sq * 22, sq * 22, sq * 10, sq * 10));</span>
+<span class="fc" id="L137">        rooms.add(new Rectangle(sq * 41, sq * 5, sq * 7, sq * 31));</span>
+<span class="fc" id="L138">        rooms.add(new Rectangle(sq * 48, sq * 20, sq * 15, sq * 16));</span>
+<span class="fc" id="L139">        rooms.add(new Rectangle(sq * 49, sq * 10, sq * 14, sq * 9));</span>
+<span class="fc" id="L140">        rooms.add(new Rectangle(sq * 49, sq, sq * 14, sq * 8));</span>
+<span class="fc" id="L141">        rooms.add(new Rectangle(sq, sq * 28, sq * 12, sq * 11));</span>
+<span class="fc" id="L142">        rooms.add(new Rectangle(sq * 5, sq * 44, sq * 19, sq * 8));</span>
+<span class="fc" id="L143">        rooms.add(new Rectangle(sq * 37, sq * 41, sq * 22, sq * 11));</span>
+<span class="fc" id="L144">        rooms.add(new Rectangle(sq * 25, sq * 38, sq * 11, sq * 10));</span>
+
+        // LEVEL ZERO EXIT
+
+<span class="fc" id="L148">        exit = new Rectangle(sq, sq, sq * 3, sq);</span>
+
+        // SCOREBOARD AREA
+
+<span class="fc" id="L152">        scoreboard_zone = new Rectangle(sq, size - sq * 7, size - sq * 2, sq * 6);</span>
+
+<span class="fc" id="L154">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

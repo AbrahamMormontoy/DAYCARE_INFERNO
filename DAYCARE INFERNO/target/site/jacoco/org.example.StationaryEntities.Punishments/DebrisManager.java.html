@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DebrisManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.StationaryEntities.Punishments</a> &gt; <span class="el_source">DebrisManager.java</span></div><h1>DebrisManager.java</h1><pre class="source lang-java linenums">package org.example.StationaryEntities.Punishments;
+import java.util.ArrayList;
+import java.util.Random;
+
+import org.example.StationaryEntities.Rewards.Reward;
+import org.example.StationaryEntities.StationaryEntityManager;
+
+import java.awt.Rectangle;
+
+/**
+ * Class that manages the debris, a punishment in the game that blocks the player and must be avoided
+ */
+public class DebrisManager extends StationaryEntityManager {
+    private ArrayList&lt;Debris&gt; debrisList;
+<span class="fc" id="L15">    private int amountOfDebris = 10;</span>
+    private Debris debris;
+
+    private ArrayList&lt;Reward&gt; rewards;
+
+     /**
+     * Constructor for the debris, storage and spawning system included
+     * @param mapWidth the width of the map to spawn the rewards
+     * @param mapHeight the height of the map to spawn the rewards
+     * @param cellSize the size of each cell in the grid
+     * @param walls the list of walls in the map 
+     * @param rewards the list of rewards in the map
+     */
+    public DebrisManager(int mapWidth, int mapHeight, int cellSize, ArrayList&lt;Rectangle&gt; walls, ArrayList&lt;Reward&gt; rewards) {
+<span class="fc" id="L29">        super(mapWidth, mapHeight, cellSize, walls);</span>
+<span class="fc" id="L30">        debrisList = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L31">        this.random = new Random();</span>
+<span class="fc" id="L32">        this.rewards = rewards;</span>
+<span class="fc" id="L33">        spawnDebris();</span>
+<span class="fc" id="L34">    }</span>
+
+    /**
+     * Spawns 10 debris in the map randomly checking for valid spawn positions
+     */
+    private void spawnDebris() {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        for (int i = 0; i &lt; amountOfDebris; i++) {</span>
+<span class="fc" id="L41">            debris = new Debris(randomX(), randomY(), cellSize);</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">            if (isValidPosition(debris)) {</span>
+<span class="fc" id="L43">                debrisList.add(debris);  </span>
+            } else {
+<span class="fc" id="L45">                i--; </span>
+            }
+        }
+<span class="fc" id="L48">    }</span>
+
+    /**
+     * Checks if the debris spawns on top of a wall, reward or debris
+     * @param debris the debris to check the position of
+     * @return true if the spawn position is valid and false if their is an intersection
+     */
+    private boolean isValidPosition(Debris debris) {
+<span class="fc" id="L56">        Rectangle boundDebris = debris.getBounds();</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        return !intersections(boundDebris, walls) &amp;&amp; </span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        !intersections(boundDebris, rewards) &amp;&amp; </span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        !intersections(boundDebris, debrisList);</span>
+    }
+
+    /**
+     * Get the debris in the map in a ArrayList
+     * @return ArrayList of debris in the map
+     */
+    public ArrayList&lt;Debris&gt; getDebris() {
+<span class="fc" id="L67">        return debrisList;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

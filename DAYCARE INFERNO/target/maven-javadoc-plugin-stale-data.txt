@@ -1,0 +1,58 @@
+@options
+@packages
+-classpath
+'/home/yuca/.m2/repository/org/scala-lang/scala-library/2.13.0/scala-library-2.13.0.jar'
+-encoding
+'UTF-8'
+-protected
+-source
+'21'
+-sourcepath
+'/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/src/main/java:/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/generated-sources/annotations'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'DAYCARE_INFERNO 1.0-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'DAYCARE_INFERNO 1.0-SNAPSHOT API'
+org.example.StationaryEntities.Punishments
+org.example.StationaryEntities
+org.example.StationaryEntities.Rewards
+org.example
+org.example.MovingEntities
+org.example.Visuals
+org.example.GameState
+org.example.GameScreens
+/home/yuca/.m2/repository/org/scala-lang/scala-library/2.13.0/scala-library-2.13.0.jar = 1559905368000
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/src/main/java = 1772131180900
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/generated-sources/annotations = 1775729311817
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/allpackages-index.html = 1775729318017
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/module-search-index.js = 1775729318018
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/search.html = 1775729318037
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/overview-summary.html = 1775729318038
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/allclasses-index.html = 1775729318015
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/stylesheet.css = 1775729318041
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/tag-search-index.js = 1775729318019
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/element-list = 1775729317891
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/help-doc.html = 1775729318040
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/serialized-form.html = 1775729317936
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/type-search-index.js = 1775729318018
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/index.html = 1775729318002
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/member-search-index.js = 1775729318019
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/package-search-index.js = 1775729318018
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/search.js = 1775729318043
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/index-all.html = 1775729318036
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/link.svg = 1775729318042
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/copy.svg = 1775729318042
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/search-page.js = 1775729318043
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/script.js = 1775729318042
+/home/yuca/Projects/CMPT276S26_Group10/DAYCARE INFERNO/target/apidocs/overview-tree.html = 1775729317999

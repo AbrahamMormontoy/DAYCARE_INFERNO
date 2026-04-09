@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Timer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.GameState</a> &gt; <span class="el_source">Timer.java</span></div><h1>Timer.java</h1><pre class="source lang-java linenums">package org.example.GameState;
+
+/**
+ * Timer for the game that checks the game over
+ */
+public class Timer {
+    private long startTime;
+<span class="fc" id="L8">    private long maxTime = 90;</span>
+    private GameStateSelector gameState;
+
+<span class="fc" id="L11">    private boolean paused = false;</span>
+<span class="fc" id="L12">    private long pauseStartTime = 0;</span>
+<span class="fc" id="L13">    private long totalPausedTime = 0;</span>
+
+    /**
+     * Creates a timer and starts it
+     * @param gameState check the game state for game over conditions
+    */
+<span class="fc" id="L19">    public Timer(GameStateSelector gameState) {</span>
+<span class="fc" id="L20">        this.gameState = gameState;</span>
+<span class="fc" id="L21">        this.startTime = System.currentTimeMillis();</span>
+<span class="fc" id="L22">    }</span>
+
+    /**
+     * Get the elapsed active time in seconds, not counting paused time
+     * @return the elapsed active time in seconds
+     */
+    public long elapsedActiveSeconds() {
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">        long now = paused ? pauseStartTime : System.currentTimeMillis();</span>
+<span class="fc" id="L30">        long activeMillis = now - startTime - totalPausedTime;</span>
+<span class="fc" id="L31">        return activeMillis / 1000;</span>
+    }
+
+
+    /**
+     * Get the current time in seconds
+     * @return the current time in seconds
+     */
+    public long getCurrentTimeSeconds() {
+<span class="fc" id="L40">        return System.currentTimeMillis() / 1000;</span>
+    }
+
+    /**
+     * Update the timer and check for game over conditions
+     */
+    public void update() {
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        if (elapsedActiveSeconds() &gt;= maxTime) {</span>
+<span class="nc" id="L48">            gameState.setCurrentGameStateGameOver();</span>
+        }
+<span class="nc" id="L50">    }</span>
+
+    /**
+     * Get the remaining time
+     * @return the remaining time in seconds
+     */
+    public long getRemainingTime() {
+<span class="fc" id="L57">        long timeLeft = maxTime - elapsedActiveSeconds();</span>
+<span class="fc" id="L58">        return Math.max(0, timeLeft);</span>
+    }
+
+    /**
+     * Pause the timer
+     */
+    public void pause() {
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (paused) {</span>
+<span class="fc" id="L66">            return;</span>
+        }
+<span class="fc" id="L68">        paused = true;</span>
+<span class="fc" id="L69">        pauseStartTime = System.currentTimeMillis();</span>
+<span class="fc" id="L70">    }</span>
+
+    /**
+     * Resume the timer
+     */
+    public void resume() {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (!paused) {</span>
+<span class="fc" id="L77">            return;</span>
+        }
+<span class="fc" id="L79">        totalPausedTime += (System.currentTimeMillis() - pauseStartTime);</span>
+<span class="fc" id="L80">        paused = false;</span>
+<span class="fc" id="L81">        pauseStartTime = 0;</span>
+<span class="fc" id="L82">    }</span>
+
+    /**
+     * getter for paused for testing purposes
+     * @return true if puased and false if not paused
+     */
+    public boolean getPaused(){
+<span class="fc" id="L89">        return paused;</span>
+    }
+
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ScoreSystem.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.GameState</a> &gt; <span class="el_source">ScoreSystem.java</span></div><h1>ScoreSystem.java</h1><pre class="source lang-java linenums">package org.example.GameState;
+
+/**
+ * Score system of the rewards
+ * */
+public class ScoreSystem {
+<span class="fc" id="L7">    private int totalScore = 0;</span>
+<span class="fc" id="L8">    private int kidsRescued = 0;</span>
+<span class="fc" id="L9">    private int belongingCollected = 0;</span>
+<span class="fc" id="L10">    private int debrisHit = 0;</span>
+    private final GameStateSelector gameState;
+
+<span class="fc" id="L13">    private final int CHILD_SCORE = 10;</span>
+<span class="fc" id="L14">    private final int BELONGING_SCORE = 20;</span>
+<span class="fc" id="L15">    private final int childrenInMap = 10;</span>
+
+    /**
+     * Constructor for the score system
+     * @param gameState state of the game for the conditions of winning and losing
+     */
+<span class="fc" id="L21">    public ScoreSystem(GameStateSelector gameState) {</span>
+<span class="fc" id="L22">        this.gameState = gameState;</span>
+<span class="fc" id="L23">    }</span>
+
+    /**
+     * Checks if all the kids in the maps were rescued
+     * If kids rescued are more or equal than children in map then gameWon
+     * */
+    public void checkWinning() {
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (kidsRescued &gt;= childrenInMap) {</span>
+<span class="fc" id="L31">            gameState.setCurrentGameStateGameWon();</span>
+        }
+<span class="fc" id="L33">    }</span>
+
+    /**
+     * Rewards for rescuing a kid
+     * Increment the kid count and add points to the current score
+     * Checks after setting score and incrementing the kid count if they win
+     * */
+    public void rewardForKid() {
+<span class="fc" id="L41">        kidsRescued++;</span>
+<span class="fc" id="L42">        totalScore = totalScore + CHILD_SCORE;</span>
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * Rewards for picking up a belonging
+     * Increment the belonging collected to keep record
+     * Increment the current score with the special score of getting a belonging
+     * */
+    public void rewardForBelonging() {
+<span class="fc" id="L51">        belongingCollected++;</span>
+<span class="fc" id="L52">        totalScore = totalScore + BELONGING_SCORE;</span>
+<span class="fc" id="L53">    }</span>
+
+    /**
+     * penalty for the player hiting the Debris
+     * Increment the debrisHit to keep record
+     * Decrement the current score by 10 
+     */
+    public void penaltyForDebris() {
+<span class="fc" id="L61">        debrisHit++;</span>
+<span class="fc" id="L62">        totalScore = totalScore - 10;</span>
+<span class="fc" id="L63">    }</span>
+
+    /**
+     * Gets the player total score
+     * @return the total Score
+     * */
+    public int getTotalScore() {
+<span class="fc" id="L70">        return totalScore;</span>
+    }
+
+    /**
+     * Gets the number of kids rescued
+     * @return the number of kids rescued
+     */
+    public int getKidsRescued() {
+<span class="fc" id="L78">        return kidsRescued;</span>
+    }
+
+    /**
+     * Gets the number of belongings collected
+     * @return the number of belongings collected
+     */
+    public int getBelongingCollected() {
+<span class="fc" id="L86">        return belongingCollected;</span>
+    }
+
+    /**
+     * Gets the number of debris hit
+     * @return the number of debris hit
+     */
+    public int getDebrisHit() {
+<span class="fc" id="L94">        return debrisHit;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

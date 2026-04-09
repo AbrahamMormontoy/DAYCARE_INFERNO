@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Reward.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.StationaryEntities.Rewards</a> &gt; <span class="el_source">Reward.java</span></div><h1>Reward.java</h1><pre class="source lang-java linenums">package org.example.StationaryEntities.Rewards;
+
+import java.awt.Graphics;
+import java.awt.Rectangle;
+
+import org.example.StationaryEntities.StationaryEntity;
+import org.example.Visuals.Render;
+
+/**
+ * Reward system for the game in the map
+*/
+public class Reward extends StationaryEntity{
+    /** 
+     * Rewards category, either a kid or a belonging
+     */
+<span class="fc" id="L16">    public enum RewardType {</span>
+<span class="fc" id="L17">        KID,</span>
+<span class="fc" id="L18">        BELONGING</span>
+    }
+
+    private final int num;
+    private final RewardType type;
+    private boolean collected;
+
+    /***
+     * Constructor for the reward in the map
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param type the type of the reward
+     * @param size the size of the reward
+     */
+    public Reward(int x, int y, RewardType type, int size) {
+<span class="fc" id="L33">        super(x, y, size);</span>
+<span class="fc" id="L34">        this.type = type;</span>
+<span class="fc" id="L35">        this.collected = false;</span>
+<span class="fc" id="L36">        this.num = (int)(Math.random()*3);</span>
+<span class="fc" id="L37">    }</span>
+    
+    /** 
+     * Collision bounds for the reward
+     * @return rectangle representing the bounds of the reward
+     */
+    public Rectangle getBounds() {
+<span class="fc" id="L44">        return new Rectangle(x, y, size, size);</span>
+    }
+
+    /**
+     * Draw the reward on the map
+     * @param g the graphics object to draw on
+     */
+    public void draw(Graphics g) {
+<span class="fc" id="L52">        Render r = new Render();</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (!collected) {</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">            if (type == RewardType.KID) {</span>
+<span class="fc" id="L55">                r.drawReward(g, x, y, RewardType.KID, num);</span>
+            } else {
+<span class="fc" id="L57">                r.drawReward(g, x, y, RewardType.BELONGING, num);</span>
+            }
+        }
+<span class="fc" id="L60">    }</span>
+
+    /**
+     * set the reward as collected or not
+     * @param collected true or false if collected or not
+     */
+    public void setCollected(boolean collected) {
+<span class="fc" id="L67">        this.collected = collected;</span>
+<span class="fc" id="L68">    }</span>
+
+    /** 
+     * @return the type of the reward
+     */
+    public RewardType getType() {
+<span class="fc" id="L74">        return type;</span>
+    }
+
+    /** 
+     * @return if reward was collected or not
+     */
+    public boolean isCollected() {
+<span class="fc" id="L81">        return collected;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Render.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.Visuals</a> &gt; <span class="el_source">Render.java</span></div><h1>Render.java</h1><pre class="source lang-java linenums">package org.example.Visuals;
+
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+
+import javax.imageio.ImageIO;
+import javax.swing.JFrame;
+
+import org.example.MovingEntities.Enemy;
+import org.example.MovingEntities.MovingEntityDirection.Direction;
+import org.example.StationaryEntities.Rewards.Reward;
+
+/**
+ * Render class loads and draws images on map during gameplay
+ */
+public class Render extends JFrame {
+    private BufferedImage playerFront;
+    private BufferedImage playerBack;
+    private BufferedImage playerLeft;
+    private BufferedImage playerRight;
+
+    private BufferedImage enemyFront;
+    private BufferedImage enemyBack;
+    private BufferedImage enemyLeft;
+    private BufferedImage enemyRight;
+
+    private BufferedImage floor;
+    private BufferedImage wall;
+    private BufferedImage debris;
+
+<span class="fc" id="L35">    private ArrayList&lt;BufferedImage&gt; children = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L36">    private ArrayList&lt;BufferedImage&gt; belonging = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * constructor loads all sprite images when called by using the loadSprites method
+     */
+<span class="fc" id="L41">    public Render(){</span>
+<span class="fc" id="L42">        loadSprites();</span>
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * method loads all necessary images for gameplay by using loadImg method
+     */
+    public void loadSprites(){
+<span class="fc" id="L49">        floor = loadImg(&quot;assets/Floor.png&quot;);</span>
+<span class="fc" id="L50">        wall = loadImg(&quot;assets/Wall.png&quot;);</span>
+<span class="fc" id="L51">        debris = loadImg(&quot;assets/debris.png&quot;);</span>
+
+<span class="fc" id="L53">        playerFront = loadImg(&quot;assets/DWFront.png&quot;);</span>
+<span class="fc" id="L54">        playerBack = loadImg(&quot;assets/DWBack.png&quot;);</span>
+<span class="fc" id="L55">        playerLeft = loadImg(&quot;assets/DWLeft.png&quot;);</span>
+<span class="fc" id="L56">        playerRight = loadImg(&quot;assets/DWRight.png&quot;);</span>
+
+<span class="fc" id="L58">        enemyFront = loadImg(&quot;assets/FireFront.png&quot;);</span>
+<span class="fc" id="L59">        enemyBack = loadImg(&quot;assets/FireBack.png&quot;);</span>
+<span class="fc" id="L60">        enemyLeft = loadImg(&quot;assets/FireLeft.png&quot;);</span>
+<span class="fc" id="L61">        enemyRight = loadImg(&quot;assets/FireRight.png&quot;);</span>
+
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        for(int i = 0; i &lt; 3; i++){</span>
+<span class="fc" id="L64">            children.add(loadImg(&quot;assets/Child&quot; + (i+1) + &quot;.png&quot;));</span>
+        }
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        for(int i = 0; i &lt; 3; i++){</span>
+<span class="fc" id="L67">            belonging.add(loadImg(&quot;assets/Belonging&quot; + (i+1) + &quot;.png&quot;));</span>
+        }
+<span class="fc" id="L69">    }</span>
+
+    /**
+     * creates a BufferedImage and attaches an image file 
+     * 
+     * @param s file path to image as a string
+     * @return the BufferedImage with the image specified by the string
+     */
+    public BufferedImage loadImg(String s){
+
+<span class="fc" id="L79">        BufferedImage img = null;</span>
+        try {
+<span class="fc" id="L81">            img = ImageIO.read(new File(s));</span>
+<span class="nc" id="L82">        } catch (IOException e) {</span>
+<span class="fc" id="L83">        }</span>
+<span class="fc" id="L84">    return img;</span>
+    }
+
+    /**
+     * draws floor 
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the floor piece
+     * @param y y-coordinate of the floor piece
+     */
+    public void drawFloor(Graphics2D g, int x, int y){
+<span class="nc" id="L95">        g.drawImage(floor,x,y,12,12,null);</span>
+<span class="nc" id="L96">    }</span>
+
+    /**
+     * draws wall
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the wall piece
+     * @param y y-coordinate of the wall piece
+     */
+    public void drawWall(Graphics2D g, int x, int y){
+<span class="nc" id="L106">        g.drawImage(wall,x,y,12,12,null);</span>
+<span class="nc" id="L107">    }</span>
+
+    /**
+     * draws debris
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the debris piece
+     * @param y y-coordinate of the debris piece
+     */
+    public void drawDebris(Graphics2D g, int x, int y){
+<span class="nc" id="L117">        g.drawImage(debris,x,y,12,12,null);</span>
+<span class="nc" id="L118">    }</span>
+
+    // Refractor this function to make it smaller
+    /**
+     * draws Player 
+     * 
+     * @param g graphics2d object
+     * @param x x-coordinate of the player
+     * @param y y-coordinate of the player
+     * @param d direction player is facing
+     */
+    public void drawPlayer(Graphics2D g, int x, int y, Direction d){
+
+<span class="nc bnc" id="L131" title="All 4 branches missed.">        switch (d){</span>
+<span class="nc" id="L132">            case Direction.Up: g.drawImage(playerBack,x,y,24,36,null);</span>
+<span class="nc" id="L133">            break;</span>
+<span class="nc" id="L134">            case Direction.Left: g.drawImage(playerLeft,x,y,24,36,null);</span>
+<span class="nc" id="L135">            break;</span>
+<span class="nc" id="L136">            case Direction.Right: g.drawImage(playerRight,x,y,24,36,null);</span>
+<span class="nc" id="L137">            break;</span>
+<span class="nc" id="L138">            default: g.drawImage(playerFront,x,y,24,36,null);</span>
+            break;
+        }
+<span class="nc" id="L141">    }</span>
+
+    /**
+     * draws Enemy
+     * 
+     * @param g graphics2d object
+     * @param enemy the enemy to be drawn for directions
+     */
+    public void drawEnemy(Graphics2D g, Enemy enemy){
+<span class="nc bnc" id="L150" title="All 4 branches missed.">        switch (enemy.getCurrentDirection()){</span>
+<span class="nc" id="L151">            case Direction.Up: g.drawImage(enemyBack,enemy.getX(),enemy.getY(),24,24,null);</span>
+<span class="nc" id="L152">            break;</span>
+<span class="nc" id="L153">            case Direction.Left: g.drawImage(enemyLeft,enemy.getX(),enemy.getY(),24,24,null);</span>
+<span class="nc" id="L154">            break;</span>
+<span class="nc" id="L155">            case Direction.Right: g.drawImage(enemyRight,enemy.getX(),enemy.getY(),24,24,null);</span>
+<span class="nc" id="L156">            break;</span>
+<span class="nc" id="L157">            default: g.drawImage(enemyFront,enemy.getX(),enemy.getY(),24,24,null);</span>
+            break;
+        }
+<span class="nc" id="L160">    }</span>
+
+    /**
+     * draws Rewards
+     * 
+     * @param g graphics object
+     * @param x x-coordinate of the reward
+     * @param y y-coordinate of the reward
+     * @param reward type of reward
+     * @param i number value from 0-2 to choose a png
+     */
+    public void drawReward(Graphics g, int x, int y, Reward.RewardType reward, int i){
+<span class="pc bpc" id="L172" title="2 of 4 branches missed.">        if(i &gt; 2 || i &lt; 0){</span>
+<span class="nc" id="L173">            return;</span>
+        }
+<span class="fc bfc" id="L175" title="All 2 branches covered.">            if(reward == Reward.RewardType.KID){</span>
+<span class="fc" id="L176">                g.drawImage(children.get(i),x,y,24,24,null);</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">            }else if(reward == Reward.RewardType.BELONGING){</span>
+<span class="fc" id="L178">                g.drawImage(belonging.get(i),x,y,24,24,null);</span>
+            } 
+        
+        
+
+<span class="fc" id="L183">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

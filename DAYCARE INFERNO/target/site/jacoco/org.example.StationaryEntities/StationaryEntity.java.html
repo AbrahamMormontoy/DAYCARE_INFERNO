@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StationaryEntity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.StationaryEntities</a> &gt; <span class="el_source">StationaryEntity.java</span></div><h1>StationaryEntity.java</h1><pre class="source lang-java linenums">package org.example.StationaryEntities;
+
+/**
+ * Abstract base class representing any stationary object on the game map.
+ * Stationary entities do not move during the game but occupy a fixed position
+ * on the map.
+ * Each stationary entity has an (x, y) coordinate representing its position
+ * on the map grid.
+ * This class is intended to be extended by specific stationary objects.
+ */
+public abstract class StationaryEntity {
+
+    /** The x-coordinate of the entity on the map */
+    protected int x;
+
+    /** The y-coordinate of the entity on the map */
+    protected int y;
+
+    protected int size;
+
+    /**
+     * Constructs a stationary entity at the specified position.
+     *
+     * @param x the x-coordinate of the entity
+     * @param y the y-coordinate of the entity
+     * @param size the size of the entity
+     */
+<span class="fc" id="L28">    public StationaryEntity(int x, int y, int size) {</span>
+<span class="fc" id="L29">        this.x = x;</span>
+<span class="fc" id="L30">        this.y = y;</span>
+<span class="fc" id="L31">        this.size = size;</span>
+<span class="fc" id="L32">    }</span>
+
+    /**
+     * Returns the x-coordinate of the entity.
+     *
+     * @return the x-coordinate
+     */
+    public int getX() {
+<span class="fc" id="L40">        return x;</span>
+    }
+
+    /**
+     * Returns the y-coordinate of the entity.
+     *
+     * @return the y-coordinate
+     */
+    public int getY() {
+<span class="fc" id="L49">        return y;</span>
+    }
+
+    /**
+     * Returns the size of the entity.
+     *
+     * @return the size
+     */
+    public int getSize() {
+<span class="nc" id="L58">        return size;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

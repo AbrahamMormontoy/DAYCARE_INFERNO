@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MenuScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.GameScreens</a> &gt; <span class="el_source">MenuScreen.java</span></div><h1>MenuScreen.java</h1><pre class="source lang-java linenums">package org.example.GameScreens;
+
+import org.example.GameState.GameStateSelector;
+
+import javax.swing.*;
+import java.awt.*;
+
+/**
+ * Class that represents the menu screen of the game, which is shown when the game is over or when the player wins, with buttons to replay, go to the main menu, or quit
+ */
+public class MenuScreen extends JPanel {
+
+    /**
+     * Enum that represents if win or loss menu displayed
+     */
+<span class="fc" id="L16">    public enum MenuMode {</span>
+<span class="fc" id="L17">        GameOver,</span>
+<span class="fc" id="L18">        YouWin</span>
+    }
+
+    private final Image backgroundImage;
+
+    /**
+     * Constructor for the MenuScreen class.
+     * @param mode menu mode game over or you win
+     * @param gameState current game state
+     * @param parentFrame active frame object
+     * @param onReplay action to perform when replay button is clicked
+     * @param onMenu action to perform when menu button is clicked
+     */
+<span class="fc" id="L31">    public MenuScreen(MenuMode mode, GameStateSelector gameState, JFrame parentFrame, Runnable onReplay, Runnable onMenu) {</span>
+<span class="fc" id="L32">        setLayout(null);</span>
+<span class="fc" id="L33">        setPreferredSize(new Dimension(768, 768));</span>
+
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        String bgPath = (mode == MenuMode.GameOver) ? &quot;assets/GameOver.png&quot; : &quot;assets/WinScreen.png&quot;;</span>
+<span class="fc" id="L36">        backgroundImage = new ImageIcon(bgPath).getImage();</span>
+
+<span class="fc" id="L38">        ImageIcon replayIcon = new ImageIcon(&quot;assets/ReplayButton.png&quot;);</span>
+<span class="fc" id="L39">        ImageIcon quitIcon = new ImageIcon(&quot;assets/QuitButton.png&quot;);</span>
+<span class="fc" id="L40">        ImageIcon menuIcon = new ImageIcon(&quot;assets/MenuButton.png&quot;);</span>
+
+<span class="fc" id="L42">        JButton replayButton = new JButton(replayIcon);</span>
+<span class="fc" id="L43">        JButton quitButton = new JButton(quitIcon);</span>
+<span class="fc" id="L44">        JButton menuButton = new JButton(menuIcon);</span>
+
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        for (JButton btn : new JButton[]{replayButton, quitButton, menuButton}) {</span>
+<span class="fc" id="L47">            btn.setBorderPainted(false);</span>
+<span class="fc" id="L48">            btn.setContentAreaFilled(false);</span>
+<span class="fc" id="L49">            btn.setFocusPainted(false);</span>
+<span class="fc" id="L50">            btn.setOpaque(false);</span>
+        }
+
+<span class="fc" id="L53">        int panelWidth = getPreferredSize().width;</span>
+<span class="fc" id="L54">        int panelHeight = getPreferredSize().height;</span>
+<span class="fc" id="L55">        int quarterDown = panelHeight / 4;</span>
+<span class="fc" id="L56">        int buttonY = 400 + quarterDown;</span>
+
+<span class="fc" id="L58">        int replayW = replayIcon.getIconWidth() * 3;</span>
+<span class="fc" id="L59">        int replayH = replayIcon.getIconHeight() * 3;</span>
+<span class="fc" id="L60">        int menuW = menuIcon.getIconWidth() * 3;</span>
+<span class="fc" id="L61">        int menuH = menuIcon.getIconHeight() * 3;</span>
+<span class="fc" id="L62">        int quitW = quitIcon.getIconWidth() * 3;</span>
+<span class="fc" id="L63">        int quitH = quitIcon.getIconHeight() * 3;</span>
+
+<span class="fc" id="L65">        int totalButtonWidth = replayW + menuW + quitW;</span>
+<span class="fc" id="L66">        int gap = (panelWidth - totalButtonWidth) / 4;</span>
+
+<span class="fc" id="L68">        int replayX = gap;</span>
+<span class="fc" id="L69">        int menuX = replayX + replayW + gap;</span>
+<span class="fc" id="L70">        int quitX = menuX + menuW + gap;</span>
+
+<span class="fc" id="L72">        replayButton.setBounds(replayX, buttonY, replayW, replayH);</span>
+<span class="fc" id="L73">        menuButton.setBounds(menuX, buttonY, menuW, menuH);</span>
+<span class="fc" id="L74">        quitButton.setBounds(quitX, buttonY, quitW, quitH);</span>
+
+<span class="fc" id="L76">        replayButton.setIcon(new ImageIcon(replayIcon.getImage().getScaledInstance(replayW, replayH, Image.SCALE_SMOOTH)));</span>
+<span class="fc" id="L77">        menuButton.setIcon(new ImageIcon(menuIcon.getImage().getScaledInstance(menuW, menuH, Image.SCALE_SMOOTH)));</span>
+<span class="fc" id="L78">        quitButton.setIcon(new ImageIcon(quitIcon.getImage().getScaledInstance(quitW, quitH, Image.SCALE_SMOOTH)));</span>
+
+<span class="fc" id="L80">        replayButton.addActionListener(e -&gt; onReplay.run());</span>
+<span class="fc" id="L81">        menuButton.addActionListener(e -&gt; onMenu.run());</span>
+<span class="pc" id="L82">        quitButton.addActionListener(e -&gt; System.exit(0));</span>
+
+<span class="fc" id="L84">        add(replayButton);</span>
+<span class="fc" id="L85">        add(menuButton);</span>
+<span class="fc" id="L86">        add(quitButton);</span>
+<span class="fc" id="L87">    }</span>
+
+    /**
+     * Paints the background image of the menu screen
+     * @param g the Graphics object to paint on
+     */
+    @Override
+    protected void paintComponent(Graphics g) {
+<span class="nc" id="L95">        super.paintComponent(g);</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">        if (backgroundImage != null) {</span>
+<span class="nc" id="L97">            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);</span>
+        }
+<span class="nc" id="L99">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Enemy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.MovingEntities</a> &gt; <span class="el_source">Enemy.java</span></div><h1>Enemy.java</h1><pre class="source lang-java linenums">package org.example.MovingEntities;
+
+import org.example.GameState.GameStateSelector;
+
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Class that represents the enemy in the game, a moving entity that chases the player and causes damage on contact
+ */
+public class Enemy extends MovingEntity {
+
+    private int speed;
+
+<span class="fc" id="L17">    private MovingEntityDirection direction = new MovingEntityDirection();</span>
+<span class="fc" id="L18">    private MovingEntityDirection.Direction lastDirection = MovingEntityDirection.Direction.Down;</span>
+
+<span class="fc" id="L20">    private Random random = new Random();</span>
+
+    /**
+     * Constructor for the enemy
+     * @param x the x coordinate of the enemy
+     * @param y the y coordinate of the enemy
+     * @param speed the speed of the enemy
+     * @param width the width of the enemy
+     * @param height the height of the enemy
+     */
+    public Enemy(int x, int y, int speed, int width, int height) {
+<span class="fc" id="L31">        super(x, y, width, height);</span>
+<span class="fc" id="L32">        this.speed = speed;</span>
+<span class="fc" id="L33">    }</span>
+
+    /**
+     * Updates enemy each frame
+     * @param player the player object to chase
+     * @param gameStateSelector the game state selector to apply damage to the player
+     * @param walls the list of wall rectangles to check for collisions against
+     */
+    public void update(Player player, GameStateSelector gameStateSelector, List&lt;Rectangle&gt; walls) {
+<span class="fc" id="L42">        chasePlayerSmart(player, walls);</span>
+
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (caughtPlayer(player)) {</span>
+<span class="fc" id="L45">            player.hitFire(gameStateSelector);</span>
+        }
+<span class="fc" id="L47">    }</span>
+
+    /**
+     * Main AI movement (clean version)
+     * @param player the player object to chase
+     * @param walls the list of wall rectangles to check for collisions against
+     */
+    public void chasePlayerSmart(Player player, List&lt;Rectangle&gt; walls) {
+<span class="fc" id="L55">        List&lt;MoveOption&gt; moves = getValidMoves(player, walls);</span>
+
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">        if (moves.isEmpty()) return;</span>
+
+<span class="fc" id="L59">        MoveOption chosenMove = chooseMove(moves);</span>
+
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (chosenMove == null) {</span>
+<span class="nc" id="L62">            chosenMove = getRandomMove(moves);</span>
+        }
+
+<span class="fc" id="L65">        applyMove(chosenMove);</span>
+<span class="fc" id="L66">    }</span>
+
+    /**
+     * Generate all valid moves (no wall collision)
+     * @param player the player object to calculate distance to
+     * @param walls the list of wall rectangles to check for collisions against
+     * @return a list of valid move options
+     */
+    private List&lt;MoveOption&gt; getValidMoves(Player player, List&lt;Rectangle&gt; walls) {
+<span class="fc" id="L75">        List&lt;MoveOption&gt; moves = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L77">        addMoveIfValid(moves, x + speed, y, MovingEntityDirection.Direction.Right, player, walls);</span>
+<span class="fc" id="L78">        addMoveIfValid(moves, x - speed, y, MovingEntityDirection.Direction.Left, player, walls);</span>
+<span class="fc" id="L79">        addMoveIfValid(moves, x, y + speed, MovingEntityDirection.Direction.Down, player, walls);</span>
+<span class="fc" id="L80">        addMoveIfValid(moves, x, y - speed, MovingEntityDirection.Direction.Up, player, walls);</span>
+
+<span class="fc" id="L82">        return moves;</span>
+    }
+
+    /**
+     * Choose best move (greedy + no reverse)
+     * @param moves the list of valid move options to choose from
+     * @return the chosen move option
+     */
+    private MoveOption chooseMove(List&lt;MoveOption&gt; moves) {
+<span class="fc" id="L91">        MoveOption best = null;</span>
+<span class="fc" id="L92">        MoveOption reverse = null;</span>
+
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        for (MoveOption move : moves) {</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">            if (isReverse(move.dir, lastDirection)) {</span>
+<span class="fc" id="L96">                reverse = pickCloser(reverse, move);</span>
+            } else {
+<span class="fc" id="L98">                best = pickCloser(best, move);</span>
+            }
+<span class="fc" id="L100">        }</span>
+
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        return (best != null) ? best : reverse;</span>
+    }
+
+    /**
+     * Pick closer move based on distance
+     * @param current the current best move option
+     * @param candidate the new move option to compare against the current best
+     * @return the move option that is closer to the player
+     */
+    private MoveOption pickCloser(MoveOption current, MoveOption candidate) {
+<span class="pc bpc" id="L112" title="1 of 4 branches missed.">        if (current == null || candidate.distance &lt; current.distance) {</span>
+<span class="fc" id="L113">            return candidate;</span>
+        }
+<span class="fc" id="L115">        return current;</span>
+    }
+
+    /**
+     * Apply movement and update direction
+     * @param move the move option to apply
+     */
+    private void applyMove(MoveOption move) {
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">        if (move == null) return;</span>
+
+<span class="fc" id="L125">        this.x = move.nextX;</span>
+<span class="fc" id="L126">        this.y = move.nextY;</span>
+
+<span class="fc" id="L128">        this.lastDirection = move.dir;</span>
+<span class="fc" id="L129">        this.direction.setDirection(move.dir);</span>
+<span class="fc" id="L130">    }</span>
+
+    /**
+     * Adds valid move if no wall collision
+     * @param moves the list of valid moves to add to
+     * @param nextX the x coordinate of the next position if this move is taken
+     * @param nextY the y coordinate of the next position if this move is taken
+     * @param dir the direction of this move
+     * @param player the player object to calculate distance to
+     * @param walls the list of wall rectangles to check for collisions against
+     */
+    private void addMoveIfValid(List&lt;MoveOption&gt; moves, int nextX, int nextY,
+                               MovingEntityDirection.Direction dir,
+                               Player player, List&lt;Rectangle&gt; walls) {
+
+<span class="fc bfc" id="L145" title="All 2 branches covered.">        if (!collides(nextX, nextY, walls)) {</span>
+<span class="fc" id="L146">            int distance = manhattanDistance(nextX, nextY, player.getX(), player.getY());</span>
+<span class="fc" id="L147">            moves.add(new MoveOption(nextX, nextY, dir, distance));</span>
+        }
+<span class="fc" id="L149">    }</span>
+
+    /**
+     * Wall collision check
+     * @param nextX the x coordinate of the next position
+     * @param nextY the y coordinate of the next position
+     * @param walls the list of wall rectangles to check against
+     * @return true if the next position collides with any wall, false otherwise
+     */
+    private boolean collides(int nextX, int nextY, List&lt;Rectangle&gt; walls) {
+<span class="fc" id="L159">        Rectangle nextBounds = new Rectangle(nextX, nextY, width, height);</span>
+
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        for (Rectangle wall : walls) {</span>
+<span class="fc bfc" id="L162" title="All 2 branches covered.">            if (wall.intersects(nextBounds)) {</span>
+<span class="fc" id="L163">                return true;</span>
+            }
+<span class="fc" id="L165">        }</span>
+<span class="fc" id="L166">        return false;</span>
+    }
+
+    /**
+     * Manhattan distance (grid movement)
+     * @param x1 the x coordinate of the first point
+     * @param y1 the y coordinate of the first point
+     * @param x2 the x coordinate of the second point
+     * @param y2 the y coordinate of the second point
+     * @return the Manhattan distance between two points
+     */
+    private int manhattanDistance(int x1, int y1, int x2, int y2) {
+<span class="fc" id="L178">        return Math.abs(x1 - x2) + Math.abs(y1 - y2);</span>
+    }
+
+    /**
+     * Checks if move reverses direction
+     * @param d1 the first direction to compare
+     * @param d2 the second direction to compare
+     * @return true if the move reverses direction, false otherwise
+     */
+    private boolean isReverse(MovingEntityDirection.Direction d1,
+                              MovingEntityDirection.Direction d2) {
+<span class="fc bfc" id="L189" title="All 2 branches covered.">        return getOpposite(d1) == d2;</span>
+    }
+
+    /**
+     * Returns opposite direction
+     * @param dir the direction to find the opposite of
+     * @return the opposite direction of the given direction
+
+     */
+    private MovingEntityDirection.Direction getOpposite(MovingEntityDirection.Direction dir) {
+<span class="pc bpc" id="L199" title="1 of 5 branches missed.">        switch (dir) {</span>
+<span class="fc" id="L200">            case Up: return MovingEntityDirection.Direction.Down;</span>
+<span class="fc" id="L201">            case Down: return MovingEntityDirection.Direction.Up;</span>
+<span class="fc" id="L202">            case Left: return MovingEntityDirection.Direction.Right;</span>
+<span class="fc" id="L203">            case Right: return MovingEntityDirection.Direction.Left;</span>
+        }
+<span class="nc" id="L205">        return dir;</span>
+    }
+
+    /**
+     * Random fallback
+     * @return a random move option from the list of valid moves
+     */
+    private MoveOption getRandomMove(List&lt;MoveOption&gt; moves) {
+<span class="nc" id="L213">        return moves.get(random.nextInt(moves.size()));</span>
+    }
+
+    /**
+     * Player collision
+     * @param player the player object to check collision with
+     * @return true if the enemy's bounds intersect with the player's bounds, false otherwise
+     */
+    public boolean caughtPlayer(Player player) {
+<span class="fc" id="L222">        Rectangle enemyBounds = new Rectangle(x, y, width, height);</span>
+<span class="fc" id="L223">        return enemyBounds.intersects(player.getBounds());</span>
+    }
+
+    /**
+     * For testing/debugging
+     * @return the current direction the enemy is facing
+     */
+    public MovingEntityDirection.Direction getCurrentDirection() {
+<span class="nc" id="L231">        return direction.getDirection();</span>
+    }
+
+    /**
+     * Represents a possible movement option
+     * nextX and nextY are the coordinates if this move is taken
+     */
+    private static class MoveOption {
+        int nextX;
+        int nextY;
+        MovingEntityDirection.Direction dir;
+        int distance;
+
+        MoveOption(int nextX, int nextY,
+                   MovingEntityDirection.Direction dir,
+<span class="fc" id="L246">                   int distance) {</span>
+<span class="fc" id="L247">            this.nextX = nextX;</span>
+<span class="fc" id="L248">            this.nextY = nextY;</span>
+<span class="fc" id="L249">            this.dir = dir;</span>
+<span class="fc" id="L250">            this.distance = distance;</span>
+<span class="fc" id="L251">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

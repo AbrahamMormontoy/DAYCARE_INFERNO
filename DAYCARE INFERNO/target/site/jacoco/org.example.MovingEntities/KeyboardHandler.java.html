@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KeyboardHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.MovingEntities</a> &gt; <span class="el_source">KeyboardHandler.java</span></div><h1>KeyboardHandler.java</h1><pre class="source lang-java linenums">package org.example.MovingEntities;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
+import org.example.GameScreens.Map;
+import org.example.MovingEntities.MovingEntityDirection.Direction;
+
+
+/**
+ * Handles the keyboard input for the game. Listens for key presses and releases.
+ */
+public class KeyboardHandler extends KeyAdapter  {
+    private Map map;
+    private int step;
+    
+    /**
+     * Constructor for the keyboard handler
+     * @param map the map object to control the player's movement
+     * @param step amount of pixels the player moves determined by the cell size
+     */
+<span class="fc" id="L21">    public KeyboardHandler(Map map, int step) {</span>
+<span class="fc" id="L22">        this.map = map;</span>
+<span class="fc" id="L23">        this.step = step;</span>
+<span class="fc" id="L24">    }</span>
+    
+    // Improve the switch case stament and if too
+    /**
+     * Handles key press events to move the player in the corresponding direction.
+     * Uses WASD or arrow keys for movement.
+     */
+    @Override
+public void keyPressed(KeyEvent e) {
+
+<span class="nc" id="L34">    Direction direction = null;</span>
+<span class="nc" id="L35">    int dx = 0;</span>
+<span class="nc" id="L36">    int dy = 0;</span>
+
+<span class="nc bnc" id="L38" title="All 6 branches missed.">    switch (e.getKeyCode()) {</span>
+
+        case KeyEvent.VK_ESCAPE:
+<span class="nc" id="L41">            map.togglePause();</span>
+<span class="nc" id="L42">            return;</span>
+
+        case KeyEvent.VK_UP:
+        case KeyEvent.VK_W:
+<span class="nc" id="L46">            direction = Direction.Up;</span>
+<span class="nc" id="L47">            dy = -step;</span>
+<span class="nc" id="L48">            break;</span>
+
+        case KeyEvent.VK_DOWN:
+        case KeyEvent.VK_S:
+<span class="nc" id="L52">            direction = Direction.Down;</span>
+<span class="nc" id="L53">            dy = step;</span>
+<span class="nc" id="L54">            break;</span>
+
+        case KeyEvent.VK_LEFT:
+        case KeyEvent.VK_A:
+<span class="nc" id="L58">            direction = Direction.Left;</span>
+<span class="nc" id="L59">            dx = -step;</span>
+<span class="nc" id="L60">            break;</span>
+
+        case KeyEvent.VK_RIGHT:
+        case KeyEvent.VK_D:
+<span class="nc" id="L64">            direction = Direction.Right;</span>
+<span class="nc" id="L65">            dx = step;</span>
+<span class="nc" id="L66">            break;</span>
+
+        default:
+<span class="nc" id="L69">            return;</span>
+    }
+
+    // Apply movement once (no duplication)
+<span class="nc" id="L73">    map.updateDirection(direction);</span>
+<span class="nc" id="L74">    map.movePlayer(dx, dy);</span>
+<span class="nc" id="L75">}</span>
+        
+    
+    @Override
+    public void keyReleased(KeyEvent e) {
+        // Handle key release events
+<span class="nc" id="L81">    }</span>
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+        // Not used
+<span class="nc" id="L86">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

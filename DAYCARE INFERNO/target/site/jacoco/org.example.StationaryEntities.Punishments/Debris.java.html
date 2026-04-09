@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Debris.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.StationaryEntities.Punishments</a> &gt; <span class="el_source">Debris.java</span></div><h1>Debris.java</h1><pre class="source lang-java linenums">package org.example.StationaryEntities.Punishments;
+import org.example.MovingEntities.Player;
+import org.example.StationaryEntities.StationaryEntity;
+import org.example.Visuals.Render;
+
+import java.awt.Rectangle;
+import java.awt.Graphics2D;
+
+/**
+ * Represents debris (collapsed furniture) on the game map.
+ *
+ * Debris is a stationary obstacle that the player can step on.
+ * When the player collides with debris, the player receives a penalty
+ * (loses score and becomes stunned).
+ *
+ * This class extends StationaryEntity because debris does not move
+ * and remains at a fixed position on the map.
+ */
+public class Debris extends StationaryEntity {
+
+    /**
+     * Creates a debris object at the specified position.
+     * @param x the x-coordinate of the debris
+     * @param y the y-coordinate of the debris
+     * @param size the size of the debris
+     */
+
+    boolean hit; // Indicates whether the debris has been hit by the player
+
+    /**
+     * Constructor for the Debris class.
+     * @param x the x coordinate of the debris
+     * @param y the y coordinate of the debris
+     * @param size the size of the debris
+     */
+    public Debris(int x, int y, int size) {
+<span class="fc" id="L37">        super(x, y, size);</span>
+<span class="fc" id="L38">        this.hit = false; // Initialize hit status to false</span>
+<span class="fc" id="L39">    }</span>
+
+    /**
+     * Checks if the player is currently colliding with the debris.
+     * @param player the player to check collision with
+     * @return true if the player's position matches the debris position, false otherwise
+     */
+    public boolean checkCollision(Player player) {
+<span class="pc bpc" id="L47" title="1 of 4 branches missed.">        return player.getX() == x &amp;&amp; player.getY() == y;</span>
+    }
+
+    /**
+     * Draw the debris on the map
+     * @param g the graphics object to draw on
+     */
+    public void draw(Graphics2D g) {
+<span class="nc" id="L55">        Render r = new Render();</span>
+<span class="nc" id="L56">        r.drawDebris(g, x, y);</span>
+<span class="nc" id="L57">    }</span>
+
+   /** 
+     * Collision bounds for the debris
+     * @return rectangle representing the bounds of the debris
+     */
+    public Rectangle getBounds() {
+<span class="fc" id="L64">        return new Rectangle(x, y, size, size);</span>
+    }
+
+    /**
+     * Sets the hit status of the debris when the player collides with it.
+     * @param hit the new hit status to set, true or false
+     */
+    public void setHit(boolean hit) {
+<span class="fc" id="L72">        this.hit = hit;</span>
+        
+<span class="fc" id="L74">    }</span>
+
+    /** @return the hit status of the debris*/
+    public boolean isHit() {
+<span class="fc" id="L78">        return hit;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

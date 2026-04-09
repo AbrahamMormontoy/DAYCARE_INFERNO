@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RewardManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example.StationaryEntities.Rewards</a> &gt; <span class="el_source">RewardManager.java</span></div><h1>RewardManager.java</h1><pre class="source lang-java linenums">package org.example.StationaryEntities.Rewards;
+import java.util.ArrayList;
+import java.util.Random;
+
+import org.example.StationaryEntities.Punishments.Debris;
+import org.example.StationaryEntities.*;
+
+import java.awt.Rectangle;
+
+/**
+ * Manager for spawning and storing rewards in the map
+ */
+public class RewardManager extends StationaryEntityManager {
+    private ArrayList&lt;Reward&gt; rewards;
+    private long lastSpawnTime;
+<span class="fc" id="L16">    private long belongingSpawnInterval = 20000;</span>
+<span class="fc" id="L17">    private long belongingDuration = 10000;     </span>
+<span class="fc" id="L18">    private int amountOfChildren = 10;</span>
+    private Reward children;
+    private Reward belonging;
+
+    private ArrayList&lt;Debris&gt; debrisList;
+
+    /**
+     * Constructor for the reward, storage and spawning system included
+     * @param mapWidth the width of the map to spawn the rewards
+     * @param mapHeight the height of the map to spawn the rewards
+     * @param cellSize the size of each cell in the grid
+     * @param walls the list of walls in the map 
+     * @param debrisList the list of debris in the map 
+     */
+    public RewardManager(int mapWidth, int mapHeight, int cellSize, ArrayList&lt;Rectangle&gt; walls, ArrayList&lt;Debris&gt; debrisList) {
+<span class="fc" id="L33">        super(mapWidth, mapHeight, cellSize, walls);</span>
+<span class="fc" id="L34">        rewards = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L35">        this.random = new Random();</span>
+<span class="fc" id="L36">        lastSpawnTime = System.currentTimeMillis();</span>
+<span class="fc" id="L37">        this.debrisList = debrisList;</span>
+<span class="fc" id="L38">        spawnChildren();</span>
+<span class="fc" id="L39">    }</span>
+
+    /**
+     * Spawns 10 children in the map randomly
+     */
+    private void spawnChildren() {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        for (int i = 0; i &lt; amountOfChildren; i++) {</span>
+<span class="fc" id="L46">            children = new Reward(randomX(), randomY(), Reward.RewardType.KID, cellSize);</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">            if (isValidPosition(children)) {</span>
+<span class="fc" id="L48">                rewards.add(children);  </span>
+            } else {
+<span class="fc" id="L50">                i--; </span>
+            } 
+        }
+<span class="fc" id="L53">    }</span>
+
+    /**
+     * Checks if the reward spawns on top of a wall, reward or debris
+     * @param reward the reward to check the position of
+     * @return true if the spawn position is valid and false if their is an intersection
+     */
+    private boolean isValidPosition(Reward reward) {
+<span class="fc" id="L61">        Rectangle boundReward = reward.getBounds();</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        return !intersections(boundReward, walls) &amp;&amp; </span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        !intersections(boundReward, rewards) &amp;&amp; </span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        !intersections(boundReward, debrisList);</span>
+    }
+
+    /**
+     * Spawns a belonging in the map randomly, also makes sure that the belonging does not spawn on top of a wall or another reward
+     */
+    private void spawnBelonging() {
+<span class="fc" id="L71">        boolean spawned = false;</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        while (!spawned) {</span>
+<span class="fc" id="L73">            belonging = new Reward(randomX(), randomY(), Reward.RewardType.BELONGING, cellSize);</span>
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">            if (isValidPosition(belonging)) {</span>
+<span class="fc" id="L75">                rewards.add(belonging);  </span>
+<span class="fc" id="L76">                spawned = true;</span>
+            }
+        }
+<span class="fc" id="L79">    }</span>
+
+    /**
+     * Spawns a belonging in the map every 20 seconds and removes it after 10 seconds
+     */
+    public void belongingInterval() {
+<span class="fc" id="L85">        long currentTime = System.currentTimeMillis();</span>
+        /** Belonging spawns time  */
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (currentTime - lastSpawnTime &gt;= belongingSpawnInterval) {</span>
+<span class="fc" id="L88">            spawnBelonging();</span>
+<span class="fc" id="L89">            lastSpawnTime = currentTime;</span>
+        } 
+        /** Belonging remove time */
+<span class="fc bfc" id="L92" title="All 4 branches covered.">        if (belonging != null &amp;&amp; (currentTime - lastSpawnTime &gt;= belongingDuration)) {</span>
+<span class="fc" id="L93">            rewards.remove(belonging);</span>
+<span class="fc" id="L94">            belonging = null;</span>
+        }
+<span class="fc" id="L96">    }</span>
+
+    /**
+     * Get the rewards in the map in a ArrayList
+     * @return ArrayList of rewards in the map
+     */
+    public ArrayList&lt;Reward&gt; getRewards() {
+<span class="fc" id="L103">        return rewards;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">DAYCARE_INFERNO</a> &gt; <a href="index.source.html" class="el_package">org.example</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package org.example;
+
+import org.example.GameScreens.*;
+import org.example.GameState.GameStateSelector;
+
+import javax.swing.*;
+
+/**
+ * Main class that initializes the game and manages the game state transitions
+ */
+<span class="nc" id="L11">public class Main {</span>
+    public static void main(String[] args) {
+<span class="nc" id="L13">        JFrame frame = new JFrame(&quot;DAYCARE INFERNO&quot;);</span>
+
+<span class="nc" id="L15">        GameStateSelector gameState = new GameStateSelector();</span>
+<span class="nc" id="L16">        GameStateSelector prevState = new GameStateSelector();</span>
+
+<span class="nc" id="L18">        frame.pack();</span>
+<span class="nc" id="L19">        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);</span>
+<span class="nc" id="L20">        frame.setResizable(false);</span>
+<span class="nc" id="L21">        frame.setVisible(true);</span>
+
+<span class="nc" id="L23">        prevState.setCurrentGameState(gameState.getCurrentGameState());</span>
+
+<span class="nc" id="L25">        SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L26">            FrameManager.initializeFrame(gameState, frame);</span>
+<span class="nc" id="L27">        });</span>
+
+        while (true) {
+<span class="nc" id="L30">            GameStateSelector.GameStates state = gameState.getCurrentGameState();</span>
+
+<span class="nc bnc" id="L32" title="All 4 branches missed.">            if (state == GameStateSelector.GameStates.GameRunning &amp;&amp; prevState.getCurrentGameState() != GameStateSelector.GameStates.GameRunning) {</span>
+<span class="nc" id="L33">                prevState.setCurrentGameState(GameStateSelector.GameStates.GameRunning);</span>
+<span class="nc" id="L34">                SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L35">                    FrameManager.switchToGameRunning(frame, gameState);</span>
+<span class="nc" id="L36">                });</span>
+
+<span class="nc bnc" id="L38" title="All 4 branches missed.">            } else if ((state == GameStateSelector.GameStates.GameOver ||</span>
+                    state == GameStateSelector.GameStates.GameWon) &amp;&amp;
+<span class="nc bnc" id="L40" title="All 2 branches missed.">                    (prevState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning)) {</span>
+
+<span class="nc" id="L42">                prevState.setCurrentGameState(gameState.getCurrentGameState());</span>
+<span class="nc bnc" id="L43" title="All 2 branches missed.">                MenuScreen.MenuMode menuMode = (state == GameStateSelector.GameStates.GameOver)</span>
+<span class="nc" id="L44">                        ? MenuScreen.MenuMode.GameOver</span>
+<span class="nc" id="L45">                        : MenuScreen.MenuMode.YouWin;</span>
+
+<span class="nc" id="L47">                SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L48">                    FrameManager.switchToEndMenu(frame, menuMode, gameState);</span>
+<span class="nc" id="L49">                });</span>
+
+<span class="nc bnc" id="L51" title="All 4 branches missed.">            } else if (state == GameStateSelector.GameStates.MainMenu &amp;&amp; !prevState.getCurrentGameState().equals(GameStateSelector.GameStates.MainMenu)) {</span>
+<span class="nc" id="L52">                prevState.setCurrentGameState(GameStateSelector.GameStates.MainMenu);</span>
+<span class="nc" id="L53">                SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L54">                    FrameManager.switchToStartScreen(frame, gameState);</span>
+<span class="nc" id="L55">                });</span>
+
+<span class="nc bnc" id="L57" title="All 4 branches missed.">            } else if (state == GameStateSelector.GameStates.HowToPlay &amp;&amp; !prevState.getCurrentGameState().equals(GameStateSelector.GameStates.HowToPlay)) {</span>
+<span class="nc" id="L58">                prevState.setCurrentGameState(GameStateSelector.GameStates.HowToPlay);</span>
+<span class="nc" id="L59">                SwingUtilities.invokeLater(() -&gt; {</span>
+<span class="nc" id="L60">                    FrameManager.switchToHowToPlay(frame, gameState);</span>
+<span class="nc" id="L61">                });</span>
+            }
+
+            try {
+<span class="nc" id="L65">                Thread.sleep(200);</span>
+<span class="nc" id="L66">            } catch (InterruptedException e) {</span>
+<span class="nc" id="L67">                Thread.currentThread().interrupt();</span>
+<span class="nc" id="L68">                break;</span>
+<span class="nc" id="L69">            }</span>
+<span class="nc" id="L70">        }</span>
+<span class="nc" id="L71">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
