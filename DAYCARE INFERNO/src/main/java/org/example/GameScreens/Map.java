@@ -59,7 +59,9 @@ public class Map extends JPanel {
     public int StartGame() {
         mapParameters.gameState.setCurrentGameStateRunning();
         mapParameters.gameLoopTimer = new javax.swing.Timer(100, e -> {
-            if (mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameRunning && !mapParameters.paused) {
+            if (mapParameters.gameState.getCurrentGameState() 
+                == GameStateSelector.GameStates.GameRunning 
+            && !mapParameters.paused) {
                 mapParameters.gameTimer.update();
                 mapParameters.rewardManager.belongingInterval();
                 updateEnemies();
@@ -69,8 +71,10 @@ public class Map extends JPanel {
                 winGameScreen();
             }
 
-            if (mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameOver ||
-                    mapParameters.gameState.getCurrentGameState() == GameStateSelector.GameStates.GameWon) {
+            if (mapParameters.gameState.getCurrentGameState() 
+                == GameStateSelector.GameStates.GameOver ||
+                    mapParameters.gameState.getCurrentGameState() 
+                    == GameStateSelector.GameStates.GameWon) {
                 mapParameters.gameLoopTimer.stop();
             }
 

@@ -58,6 +58,7 @@ public class Enemy extends MovingEntity {
 
         MoveOption chosenMove = chooseMove(moves);
 
+
         if (chosenMove == null) {
             chosenMove = getRandomMove(moves);
         }
